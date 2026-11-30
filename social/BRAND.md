@@ -88,8 +88,8 @@ Everything renders with Python Playwright into `social/out/` (git-ignored). New 
 
 Suggested times (Baku time; Dubai is the same time zone, UTC+4):
 
-- Instagram: 09:00 to 10:00 or 19:00 to 21:00.
-- LinkedIn: Tuesday to Thursday, 08:00 to 10:00.
+- Each post goes on Instagram and the LinkedIn company page on the same day at the same time: 09:30, Monday, Wednesday and Friday.
+- Stories: 09:30 on Tuesday and Thursday.
 
 ## Articles to link
 
