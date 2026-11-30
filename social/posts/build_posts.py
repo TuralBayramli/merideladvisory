@@ -1,6 +1,6 @@
 """Photo posts for Instagram (Azerbaijani with English) and LinkedIn (English).
 
-  python3 social/posts/build_posts.py
+  python3 social/posts/build_posts.py [slug ...]   (no slugs: build every post)
 
 Each post in POSTS becomes two 1080 x 1350 images in social/out/posts/:
 <n>-<slug>-instagram.png and <n>-<slug>-linkedin.png. Captions are in captions.md
@@ -43,7 +43,56 @@ POSTS = [
         note=('Qərardan əvvəl real məkanları ümumi xərc və xidmətə görə müqayisə edin.',
               'Compare real sites on total cost and service before you decide.'),
     ),
+    dict(
+        slug='cost-per-order', chart=dict(
+            title=('Nümunə: hər sifarişin logistika xərci 15 ₼', 'Example: logistics cost of 15 per order'),
+            sub=('Sifariş dəyərində payı', 'Share of the order value'),
+            unit=('₼', ''),
+            rows=[(50, 30), (100, 15), (250, 6), (500, 3)],
+        ),
+        label=('Xidmət xərci', 'Cost to serve'),
+        head=('Kiçik sifarişlər marjanı sakitcə yeyir.', 'Small orders quietly eat your margin.'),
+        stats=[],
+        note=('Toplama, qablaşdırma və çatdırılma hər sifarişdə təxminən eyni qalır. Sifariş kiçildikcə bu xərcin payı böyüyür.',
+              'Picking, packing and delivery cost about the same for every order. The smaller the order, the bigger their share.'),
+    ),
+    dict(
+        slug='safety-stock', photo='warehouse-4483608.jpg', focus=(50, 50),
+        label=('Ehtiyat', 'Inventory'),
+        head=('Xidməti 95%-dən 99%-ə qaldırmaq ehtiyatı ≈40% artırır.', 'From 95% to 99% service: about 40% more safety stock.'),
+        stats=[('1,65', 'z, 95% xidmət', 'z at 95% service'), ('2,33', 'z, 99% xidmət', 'z at 99% service'), ('+41%', 'Təhlükəsizlik ehtiyatı', 'Safety stock')],
+        stats_en=[('1.65', None, None), ('2.33', None, None), ('+41%', None, None)],
+        stats_caption=('Eyni tələb və eyni çatdırılma müddəti ilə', 'Same demand and same lead time'),
+        note=('Xidmət səviyyəsi texniki rəqəm deyil, biznes qərarıdır. Hər qrup məhsul üçün ayrıca seçin.',
+              'Service level is a business decision, not a technical setting. Choose it for each group of items.'),
+    ),
+    dict(
+        slug='route-transit', photo='barge-9552905.jpg', focus=(50, 45),
+        label=('Daşıma və dəhlizlər', 'Transport and corridors'),
+        head=('Ucuz tarif hələ ucuz yol demək deyil.', 'A cheap freight rate is not a cheap route.'),
+        stats=[('13–17', 'gün: operator', 'days: rail operator'), ('47–50', 'gün: Dünya Bankı', 'days: World Bank'), ('≈45', 'gün: dəniz yolu', 'days: by sea')],
+        stats_caption=('Orta Dəhliz, Çin–Avropa, sentyabr 2026-da dərc olunan rəqəmlər (Trend.az)',
+                       'Middle Corridor, China–Europe, figures published in September 2026 (Trend.az)'),
+        note=('Eyni marşrut, fərqli rəqəmlər. Qərarı tarifə yox, öz yüklərinizin qapıdan qapıya müddətinə və ümumi xərcinə görə verin.',
+              'Same corridor, very different numbers. Decide on your own door-to-door days and total landed cost, not on the rate.'),
+    ),
 ]
+
+
+def chart(c, az):
+    """Horizontal bars: share of the order value taken by a fixed cost per order."""
+    e = html.escape
+    title = e(c['title'][0 if az else 1]) + (f'<i>{e(c["title"][1])}</i>' if az else '')
+    sub = e(c['sub'][0] + ' / ' + c['sub'][1] if az else c['sub'][1])
+    top = max(pct for _, pct in c['rows'])
+    unit = c['unit'][0 if az else 1]
+    word = ('Sifariş', 'Order') if az else ('Order', None)
+    rows = ''.join(
+        f'<li><span class="ov">{word[0]} {v}{(" " + unit) if unit else ""}'
+        + (f'<small>{word[1]} {v}</small>' if word[1] else '') + '</span>'
+        f'<span class="track"><i class="bar" style="width:{pct / top * 600:.0f}px"></i><b class="pct">{pct}%</b></span></li>'
+        for v, pct in c['rows'])
+    return f'<div class="chart"><p class="ct">{title}</p><p class="cs">{sub}</p><ul class="bars">{rows}</ul></div>'
 
 
 def page(p, mode):
@@ -53,16 +102,22 @@ def page(p, mode):
     label = p['label'][0] if az else p['label'][1]
     head = e(p['head'][0] if az else p['head'][1])
     sub = f'<p class="sub">{e(p["head"][1])}</p>' if az else ''
+    stats_src = p['stats'] if az else [(en[0], a, b) for en, (_, a, b) in zip(p.get('stats_en') or p['stats'], p['stats'])]
     stats = ''.join(
         f'<li><b>{e(v)}</b><span>{e(a if az else b)}</span>' + (f'<i>{e(b)}</i>' if az else '') + '</li>'
-        for v, a, b in p['stats']
+        for v, a, b in stats_src
     )
+    stats_html = f'<ul>{stats}</ul>' if stats else ''
     cap = p.get('stats_caption')
     cap_html = f'<p class="cap">{e(cap[0] + " / " + cap[1] if az else cap[1])}</p>' if cap else ''
     note = e(p['note'][0] if az else p['note'][1])
     note_en = f'<p class="note en">{e(p["note"][1])}</p>' if az else ''
-    fx, fy = p['focus']
-    photo = (RAW / p['photo']).as_uri()
+    if p.get('chart'):
+        top = chart(p['chart'], az)
+    else:
+        fx, fy = p['focus']
+        top = (f'<div class="pic"><img src="{(RAW / p["photo"]).as_uri()}" '
+               f'style="object-position: {fx}% {fy}%"></div>')
     return f'''<!doctype html><html lang="{'az' if az else 'en'}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="{(FONTS / 'newsreader/opsz.css').as_uri()}">
 <link rel="stylesheet" href="{(FONTS / 'ibm-plex-sans/wght.css').as_uri()}">
@@ -71,7 +126,7 @@ def page(p, mode):
   body {{ width: 1080px; height: 1350px; overflow: hidden; background: #14213a; color: #efe9dd;
          font-family: 'IBM Plex Sans Variable', sans-serif; display: flex; flex-direction: column; }}
   .pic {{ position: relative; flex: 1; min-height: 560px; }}
-  .pic img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {fx}% {fy}%; }}
+  .pic img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
   .pic::after {{ content: ''; position: absolute; inset: 0;
            background: linear-gradient(180deg, rgba(20,33,58,0) 55%, rgba(20,33,58,.75) 85%, #14213a 100%); }}
   .text {{ position: relative; margin-top: -90px; padding: 0 72px; }}
@@ -87,14 +142,26 @@ def page(p, mode):
   .cap {{ margin: 14px 0 0; font-size: 18px; color: #9aa6bd; }}
   .note {{ margin: 30px 0 0; font-size: 25px; line-height: 1.4; color: #d5dcea; max-width: 880px; }}
   .note.en {{ margin-top: 6px; font-size: 21px; color: #9aa6bd; }}
+  .chart {{ flex: 1; min-height: 560px; padding: 40px 72px 70px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }}
+  .chart .ct {{ margin: 0; font-size: 34px; font-weight: 500; color: #ffffff; }}
+  .chart .ct i {{ display: block; margin-top: 4px; font-style: normal; font-size: 22px; font-weight: 400; color: #9aa6bd; }}
+  .chart .cs {{ margin: 34px 0 18px; font-size: 21px; color: #9aa6bd; letter-spacing: .02em; }}
+  .bars {{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 36px; border: 0; }}
+  .bars li {{ display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 18px; }}
+  .bars .ov {{ margin: 0; font-weight: 400; font-size: 27px; color: #d5dcea; text-align: right; }}
+  .bars .ov small {{ display: block; font-size: 17px; color: #9aa6bd; }}
+  .bars .track {{ margin: 0; display: flex; align-items: center; gap: 18px; }}
+  .bars .bar {{ height: 66px; background: #c2a574; border-radius: 3px; }}
+  .bars .pct {{ font-family: 'Newsreader Variable', serif; font-size: 56px; line-height: 1; color: #c2a574; }}
+  .chart + .text {{ margin-top: 0; }}
   .foot {{ display: flex; justify-content: space-between; align-items: center; padding: 40px 72px 48px; font-size: 22px; color: #b9c2d3; }}
   .foot svg {{ height: 54px; width: auto; display: block; }}
 </style></head><body>
-<div class="pic"><img src="{photo}"></div>
+{top}
 <div class="text">
   <p class="label">{e(label)}</p>
   <h1>{head}</h1>{sub}
-  <ul>{stats}</ul>{cap_html}
+  {stats_html}{cap_html}
   <p class="note">{note}</p>{note_en}
 </div>
 <div class="foot"><div class="logo">{LOGO}</div><span>merideladvisory.com</span></div>
@@ -102,12 +169,16 @@ def page(p, mode):
 
 
 def main():
+    import sys
+    only = set(sys.argv[1:])
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = OUT / '.post.html'
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         pg = browser.new_page(viewport={'width': 1080, 'height': 1350}, device_scale_factor=1)
         for n, p in enumerate(POSTS, 1):
+            if only and p['slug'] not in only:
+                continue
             for mode, name in (('ig', 'instagram'), ('li', 'linkedin')):
                 tmp.write_text(page(p, mode), encoding='utf-8')
                 pg.goto(tmp.as_uri())

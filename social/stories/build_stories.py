@@ -1,7 +1,7 @@
 """Three story frames (WhatsApp Status and Instagram Stories) announcing the company
 to personal contacts: Azerbaijani first, English under it.
 
-  python3 social/stories/build_stories.py
+  python3 social/stories/build_stories.py [frame ...]   (no names: build every frame)
 
 Writes social/out/stories/story-1-intro.png, story-2-services.png and
 story-3-follow.png (1080 x 1920). Text stays between y 250 and 1660, clear of
@@ -117,6 +117,23 @@ FRAMES = {
   <p class="share">Ehtiyacı olan tanışlarınızla paylaşın.<span>Know someone who could use this? Please share it.</span></p>
 </div>
 <div class="lockup">{LOCKUP}</div>''',
+    # Weekly frames: the empty space under the text is left for the Instagram sticker.
+    'story-poll-cost-per-order': f'''
+<div class="block">
+  <p class="label">Sual <span>Question</span></p>
+  <h1 class="left">Bir sifarişin çatdırılması sizə neçəyə başa gəlir?</h1>
+  <p class="en left">What does it cost you to deliver one order?</p>
+  <p class="hint">Toplama, qablaşdırma, daşıma: hamısı birlikdə.<span>Picking, packing and transport, all together.</span></p>
+</div>
+<p class="foot">merideladvisory.com</p>''',
+    'story-teaser-route': f'''
+<div class="block">
+  <p class="label">Cümə günü <span>On Friday</span></p>
+  <h1 class="left">Ən ucuz tarif həmişə ən ucuz yoldurmu?</h1>
+  <p class="en left">Is the cheapest freight rate always the cheapest route?</p>
+  <p class="hint">Marşrut seçəndə nəyə baxırsınız? Yazın.<span>What do you look at when you choose a route? Tell us.</span></p>
+</div>
+<p class="foot">merideladvisory.com</p>''',
 }
 
 CSS = f'''
@@ -160,6 +177,8 @@ CSS = f'''
   .contacts b {{ font-family: 'Newsreader Variable', serif; font-weight: 420; font-size: 50px; color: {IVORY}; }}
   .share {{ margin: 64px 0 0; font-size: 32px; line-height: 1.35; color: #d5dcea; }}
   .share span {{ display: block; margin-top: 6px; font-size: 25px; color: #9aa6bd; }}
+  .hint {{ margin: 56px 0 0; padding-top: 36px; border-top: 1px solid rgba(194,165,116,.4); font-size: 34px; line-height: 1.35; color: #d5dcea; }}
+  .hint span {{ display: block; margin-top: 8px; font-size: 26px; color: #9aa6bd; }}
   .foot {{ position: absolute; bottom: 250px; left: 0; right: 0; margin: 0; text-align: center; font-size: 30px;
           letter-spacing: .04em; color: #d5dcea; }}
   .lockup {{ position: absolute; bottom: 270px; left: 0; right: 0; }}
@@ -168,12 +187,16 @@ CSS = f'''
 
 
 def main():
+    import sys
+    only = set(sys.argv[1:])
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = OUT / '.story.html'
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         pg = b.new_page(viewport={'width': W, 'height': H})
         for name, body in FRAMES.items():
+            if only and name not in only:
+                continue
             tmp.write_text(f'''<!doctype html><html lang="az"><head><meta charset="utf-8">
 <link rel="stylesheet" href="{(FONTS / 'newsreader/opsz.css').as_uri()}">
 <link rel="stylesheet" href="{(FONTS / 'ibm-plex-sans/wght.css').as_uri()}">
