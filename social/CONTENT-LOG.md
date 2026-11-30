@@ -21,4 +21,4 @@ Everything already published on the company accounts, newest first. Add a line f
 
 ## Topics not used yet
 
-Forecast accuracy; freight audit; automated reporting; logistics dashboards; logistics emissions (GLEC, ISO 14083); Middle Corridor routes and transit times; fill rate; dead stock; reorder points; EOQ; warehouse KPIs; supply chain terms; the free mini-analysis offer; the calculators.
+Forecast accuracy; freight audit; automated reporting; logistics dashboards; logistics emissions (GLEC, ISO 14083); fill rate; dead stock; reorder points; EOQ; warehouse KPIs; supply chain terms; the free mini-analysis offer; the calculators.
