@@ -4,7 +4,7 @@ Everything already published on the company accounts, newest first. Add a line f
 
 | Date | Channel | Format | Topic | Headline |
 |---|---|---|---|---|
-| 2026-12-04 | Instagram, LinkedIn | Photo post | Landed cost by route: Middle Corridor transit-time figures (13–17 vs 47–50 days, Trend.az, Sep 2026) | "Ucuz tarif hələ ucuz yol demək deyil." / "A cheap freight rate is not a cheap route." |
+| 2026-12-04 | Instagram (LinkedIn 2026-12-03) | Photo post | Landed cost by route: Middle Corridor transit-time figures (13–17 vs 47–50 days, Trend.az, Sep 2026) | "Ucuz tarif hələ ucuz yol demək deyil." / "A cheap freight rate is not a cheap route." |
 | 2026-12-03 | Instagram Stories | Story frame (question sticker) | Teaser for the route post | "Ən ucuz tarif həmişə ən ucuz yoldurmu?" / "Is the cheapest freight rate always the cheapest route?" |
 | 2026-12-02 | Instagram, LinkedIn | Photo post | Safety stock: 95% → 99% service needs ≈40% more | "Xidməti 95%-dən 99%-ə qaldırmaq ehtiyatı ≈40% artırır." / "From 95% to 99% service: about 40% more safety stock." |
 | 2026-12-01 | Instagram Stories | Story frame (poll sticker) | Cost per order question | "Bir sifarişin çatdırılması sizə neçəyə başa gəlir?" / "What does it cost you to deliver one order?" |
