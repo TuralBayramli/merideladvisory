@@ -51,7 +51,7 @@ Positioning everywhere: we find where logistics eats the margin and fix it, star
 - Numbers must be defensible. Use ranges ("around 80%"), label examples as examples, and never invent statistics or results.
 - No emojis on LinkedIn. At most one or two on Instagram.
 - Azerbaijani must read as if written in Azerbaijani, not translated word for word. Use the service names above. Write "Bakı", "Varşava", "Dubay".
-- On Tural's personal LinkedIn: first person ("I", "we at Meridel"), as the founder sharing what he sees in practice.
+- LinkedIn posts go on the Meridel Advisory company page, not a personal profile: write as the company ("we", "at Meridel"), sharing what we see in practice. Tural can be named as founder where it helps, never as "I".
 
 ## Never
 
@@ -84,7 +84,7 @@ Everything renders with Python Playwright into `social/out/` (git-ignored). New 
 
 **Instagram:** Azerbaijani text first, then a line with "—", then a short English version. 3 to 6 hashtags, for example `#logistika #təchizatzənciri #anbar #supplychain #logistics`. Links aren't clickable in captions, so say "link bioda" / "link in bio".
 
-**LinkedIn:** English, 120 to 220 words. The first line has to make people stop scrolling. Use short paragraphs and one concrete example. Link the matching article and add 3 or 4 hashtags (`#SupplyChain #Logistics #Inventory #MiddleCorridor`).
+**LinkedIn (company page):** English, 120 to 220 words. The first line has to make people stop scrolling. Use short paragraphs and one concrete example. Link the matching article and add 3 or 4 hashtags (`#SupplyChain #Logistics #Inventory #MiddleCorridor`).
 
 Suggested times (Baku time; Dubai is the same time zone, UTC+4):
 
