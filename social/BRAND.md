@@ -27,6 +27,7 @@ Starter offers to mention in posts and messages:
 - **Free mini-analysis:** send 12 months of sales by item; within 5 days we send an ABC-XYZ chart and three findings.
 - **Stock health check:** ABC-XYZ and safety stock review, showing where cash is stuck.
 - **Logistics cost check:** cost per order, per drop and per delivery route, and where it can come down.
+- **Warehouse location check (centre of gravity):** where a warehouse, hub or depot should sit, found from customer locations weighted by volume, then a comparison of the real candidate sites on transport cost and delivery time. It needs only delivery addresses (or towns) and volumes. Article: `/insights/warehouse-location/`.
 - **Route and landed-cost comparison** for one trade lane, only for companies that already ship across borders.
 - **Freight CO₂ baseline** with the GLEC Framework and ISO 14083.
 - **Free first call** (20 minutes).
@@ -100,6 +101,7 @@ First emails to companies Tural doesn't know yet. He sends every one himself.
 - **Sender:** Tural Bayramli <turalbayramli@merideladvisory.com>, sent from the company Gmail (merideladvisory@gmail.com), where replies also arrive.
 - **Tone:** warm and respectful, never pushy. A formal greeting ("Hörmətli Fərhad bəy," / "Dear Mr Garashov,"; "Hörmətli həmkarlar," / "Dear team," when no name is known), one line on who Tural is, a sincere word about what they have achieved, and a thank-you at the end.
 - **Order:** the specific reason you're writing (with what you read), one useful observation about where their logistics cost or margin may leak, what Meridel does (cost to serve first), the line that we don't sell transport, then one small ask: whether they'd like a one-page example for their case, built on illustrative numbers. The free 20-minute call comes after they reply.
+- **Which observation:** cost to serve is the default. For distributors, retailers and producers with several warehouses, a new hub, a planned move or many delivery points, make it about warehouse location instead (centre of gravity: where demand really sits once each customer is weighted by volume, and what a better site would save in transport and delivery time). We don't mention this strength enough.
 - **No data in a first email:** never ask for data at first contact. The free mini-analysis is offered only after a first conversation, under an NDA, with item codes and monthly quantities only (no customer names or prices).
 - **Seminars:** free seminars are only for groups (associations, chambers, trade houses): 30 minutes online, built on a made-up example, where attendees fill in their own numbers privately and share nothing.
 - **Subject:** short and specific to them, for example "Karton qutu: hansı müştəri marjanı azaldır?" or "Surge: which markets really pay back?". No "Partnership opportunity", no capitals, no exclamation marks.
