@@ -95,7 +95,7 @@ Suggested times (Baku time; Dubai is the same time zone, UTC+4):
 
 First emails to companies Tural doesn't know yet. He sends every one himself.
 
-- **Language:** Azerbaijani for Azerbaijani companies, English for UAE and Polish ones.
+- **Language:** Azerbaijani for Azerbaijani companies. English for UAE and Polish companies, and for international groups' branches or plants in Azerbaijan (their managers often don't read Azerbaijani).
 - **Length:** 90 to 150 words. Short paragraphs; no attachments; at most one link (the website, in the signature).
 - **Order:** the specific reason you're writing (with what you read), one useful observation about where their logistics cost or margin may leak, what Meridel does (cost to serve first), the line that we don't sell transport, then one clear ask: a free 20-minute call or the free mini-analysis.
 - **Subject:** short and specific to them, for example "Karton qutu: hansı müştəri marjanı azaldır?" or "Surge: which markets really pay back?". No "Partnership opportunity", no capitals, no exclamation marks.
