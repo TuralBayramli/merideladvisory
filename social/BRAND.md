@@ -103,8 +103,8 @@ First emails to companies Tural doesn't know yet. He sends every one himself.
 - **No data in a first email:** never ask for data at first contact. The free mini-analysis is offered only after a first conversation, under an NDA, with item codes and monthly quantities only (no customer names or prices).
 - **Seminars:** free seminars are only for groups (associations, chambers, trade houses): 30 minutes online, built on a made-up example, where attendees fill in their own numbers privately and share nothing.
 - **Subject:** short and specific to them, for example "Karton qutu: hansı müştəri marjanı azaldır?" or "Surge: which markets really pay back?". No "Partnership opportunity", no capitals, no exclamation marks.
-- **Addresses:** only general business addresses (info@, sales@, office@) published on the company's own website or an official listing (a government agency, chamber or trade-fair page), with a note of where each was found. Never guess an address, never use a personal one, and never take one from contact-data sites or bought lists.
-- **Pace:** 10 to 15 new emails a day at most, each sent on its own (never in CC or BCC). One reminder after 7 days in the same thread, then stop. Anyone who says no is never written to again.
+- **Addresses:** only general business addresses (info@, sales@, office@) published on the company's own website or an official listing (a government agency, chamber or trade-fair page, such as the Economic Zones Development Agency's resident list at economiczones.gov.az/en/rezidentler), with a note of where each was found. Never guess an address, never use a personal one, and never take one from contact-data sites or bought lists.
+- **Pace:** 20 to 25 new emails a day (Tural's decision, from 2 December 2026), each sent on its own (never in CC or BCC) and spaced a few minutes apart from 10:00 Baku time. If bounces or spam complaints appear, slow down. One reminder after 7 days in the same thread, then stop. Anyone who says no is never written to again.
 
 Azerbaijani ending:
 
