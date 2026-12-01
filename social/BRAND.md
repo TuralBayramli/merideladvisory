@@ -91,6 +91,39 @@ Suggested times (Baku time; Dubai is the same time zone, UTC+4):
 - Each post goes on Instagram and the LinkedIn company page on the same day at the same time: 09:30, Monday, Wednesday and Friday.
 - Stories: 09:30 on Tuesday and Thursday.
 
+## Outreach emails
+
+First emails to companies Tural doesn't know yet. He sends every one himself.
+
+- **Language:** Azerbaijani for Azerbaijani companies, English for UAE and Polish ones.
+- **Length:** 90 to 150 words. Short paragraphs; no attachments; at most one link (the website, in the signature).
+- **Order:** the specific reason you're writing (with what you read), one useful observation about where their logistics cost or margin may leak, what Meridel does (cost to serve first), the line that we don't sell transport, then one clear ask: a free 20-minute call or the free mini-analysis.
+- **Subject:** short and specific to them, for example "Karton qutu: hansı müştəri marjanı azaldır?" or "Surge: which markets really pay back?". No "Partnership opportunity", no capitals, no exclamation marks.
+- **Addresses:** only general business addresses published on the company's own website (info@, sales@, office@). Never guess an address, never use a personal one, never buy lists.
+- **Pace:** 10 to 15 new emails a day at most, each sent on its own (never in CC or BCC). One reminder after 7 days in the same thread, then stop. Anyone who says no is never written to again.
+
+Azerbaijani ending:
+
+```
+Bu mövzu sizə aid deyilsə, bildirin, bir daha yazmaram.
+
+Hörmətlə,
+Tural Bayramlı
+Təsisçi, Meridel Advisory
+merideladvisory.com | hello@merideladvisory.com
+```
+
+English ending:
+
+```
+If this isn't relevant, just let me know and I won't write again.
+
+Kind regards,
+Tural Bayramli
+Founder, Meridel Advisory
+merideladvisory.com | hello@merideladvisory.com
+```
+
 ## Articles to link
 
 | Topic | URL path (prefix `/az` for Azerbaijani) |
