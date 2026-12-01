@@ -97,7 +97,11 @@ First emails to companies Tural doesn't know yet. He sends every one himself.
 
 - **Language:** Azerbaijani for Azerbaijani companies. English for UAE and Polish companies, and for international groups' branches or plants in Azerbaijan (their managers often don't read Azerbaijani).
 - **Length:** 90 to 150 words. Short paragraphs; no attachments; at most one link (the website, in the signature).
-- **Order:** the specific reason you're writing (with what you read), one useful observation about where their logistics cost or margin may leak, what Meridel does (cost to serve first), the line that we don't sell transport, then one clear ask: a free 20-minute call or the free mini-analysis.
+- **Sender:** Tural Bayramli <turalbayramli@merideladvisory.com>, sent from the company Gmail (merideladvisory@gmail.com), where replies also arrive.
+- **Tone:** warm and respectful, never pushy. A formal greeting ("Hörmətli Fərhad bəy," / "Dear Mr Garashov,"; "Hörmətli həmkarlar," / "Dear team," when no name is known), one line on who Tural is, a sincere word about what they have achieved, and a thank-you at the end.
+- **Order:** the specific reason you're writing (with what you read), one useful observation about where their logistics cost or margin may leak, what Meridel does (cost to serve first), the line that we don't sell transport, then one small ask: a free 20-minute call.
+- **No data in a first email:** never ask for data at first contact. The free mini-analysis is offered only after a first conversation, under an NDA, with item codes and monthly quantities only (no customer names or prices).
+- **Seminars:** free seminars are only for groups (associations, chambers, trade houses): one hour online, built on a made-up example, where attendees fill in their own numbers privately and share nothing.
 - **Subject:** short and specific to them, for example "Karton qutu: hansı müştəri marjanı azaldır?" or "Surge: which markets really pay back?". No "Partnership opportunity", no capitals, no exclamation marks.
 - **Addresses:** only general business addresses (info@, sales@, office@) published on the company's own website or an official listing (a government agency, chamber or trade-fair page), with a note of where each was found. Never guess an address, never use a personal one, and never take one from contact-data sites or bought lists.
 - **Pace:** 10 to 15 new emails a day at most, each sent on its own (never in CC or BCC). One reminder after 7 days in the same thread, then stop. Anyone who says no is never written to again.
@@ -105,23 +109,23 @@ First emails to companies Tural doesn't know yet. He sends every one himself.
 Azerbaijani ending:
 
 ```
-Bu mövzu sizə aid deyilsə, bildirin, bir daha yazmaram.
+Bu mövzu sizin üçün aktual deyilsə, sadəcə bildirin, bir daha narahat etmərəm. Vaxt ayırdığınız üçün təşəkkür edirəm.
 
 Hörmətlə,
 Tural Bayramlı
 Təsisçi, Meridel Advisory
-merideladvisory.com | hello@merideladvisory.com
+merideladvisory.com
 ```
 
 English ending:
 
 ```
-If this isn't relevant, just let me know and I won't write again.
+If this isn't relevant for you, just let me know and I won't write again. Thank you for your time.
 
 Kind regards,
 Tural Bayramli
 Founder, Meridel Advisory
-merideladvisory.com | hello@merideladvisory.com
+merideladvisory.com
 ```
 
 ## Articles to link
