@@ -1,6 +1,16 @@
-export const languages = { en: 'English', az: 'Azərbaycanca' } as const;
+export const languages = { en: 'English', az: 'Azərbaycanca', tr: 'Türkçe' } as const;
 export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'en';
+export const langList = Object.keys(languages) as Lang[];
+
+/** Turkish has the main pages only; articles, terms and calculators stay in English for it. */
+const TR_PAGES = ['/', '/services', '/about', '/contact'];
+export function pageExists(lang: Lang, path: string): boolean {
+  const clean = path.replace(/\/$/, '') || '/';
+  return lang !== 'tr' || TR_PAGES.includes(clean);
+}
+/** The language whose articles, terms and calculators a page should link to. */
+export const contentLang = (lang: Lang): Lang => (lang === 'tr' ? 'en' : lang);
 
 export const EMAIL = 'hello@merideladvisory.com';
 export const FOUNDER = 'Tural Bayramli';
@@ -1251,7 +1261,471 @@ export const tools = [
   'Databricks',
 ];
 
-export const ui: Record<Lang, Dict> = { en, az };
+// Turkish: the main pages only. Article and animation labels are never shown in Turkish,
+// so they reuse the English ones.
+const tr: Dict = {
+  htmlLang: 'tr',
+  locale: 'tr-TR',
+  skip: 'İçeriğe geç',
+  nav: {
+    services: 'Hizmetler',
+    insights: 'Makaleler',
+    about: 'Hakkımızda',
+    contact: 'İletişim',
+    menu: 'Menü',
+    main: 'Ana menü',
+    close: 'Menüyü kapat',
+    bookCall: 'Görüşme planlayın',
+    allServices: 'Tüm hizmetler',
+    company: 'Şirket',
+  },
+  switchLabel: 'English',
+  switchShort: 'EN',
+  home: {
+    title: 'Meridel Advisory | Tedarik zinciri ve lojistik danışmanlığı',
+    description:
+      'Varşova ve Bakü’den Azerbaycan, BAE, Polonya ve Türkiye’deki şirketlere tedarik zinciri danışmanlığı. Lojistiğin kârınızı nerede erittiğini hizmet maliyetinden başlayarak buluyor; stok, depo yeri, taşıma ve emisyon kararlarının arkasındaki modelleri kuruyoruz.',
+    h1: 'Konumunuzu belirliyoruz. Rotayı birlikte çiziyoruz.',
+    lead:
+      'Meridel Advisory bir tedarik zinciri danışmanlık şirketidir. Lojistiğin kârınızı nerede erittiğini hizmet maliyetinden başlayarak bulup düzeltiyor, ardından sonraki kararlarınızın modellerini kuruyoruz: stok, depo yeri, rotalar ve navlun emisyonları.',
+    ctaPrimary: 'Ücretsiz görüşme planlayın',
+    ctaSecondary: 'Hizmetlerimizi inceleyin',
+    adviseTitle: 'Mallarınızın nasıl taşınacağını biz tasarlarız. Taşımayı biz yapmayız.',
+    adviseText:
+      'Nakliye organizatörü ya da taşıyıcı değiliz; size satacağımız tek şey doğru cevap. Mallarınızı taşımanın ve depolamanın her yolunu maliyet, süre, risk ve karbon açısından karşılaştırır, size uyanı öneririz.',
+    servicesTitle: 'Neler üzerinde çalışıyoruz',
+    servicesLead: 'Altı alan, tek yöntem: gerçekleri netleştir, seçenekleri modelle, tek bir yön öner.',
+    servicesMore: 'Tüm hizmetlerin ayrıntıları',
+    marketsTitle: 'Kimlerle çalışıyoruz',
+    marketsLead:
+      'Distribütörler, toptancılar, perakende zincirleri, e-ticaret satıcıları, gıda üreticileri ve sanayi şirketleri: lojistiğin büyük bir maliyet ya da günlük bir baş ağrısı olduğu her şirket.',
+    marketsNote: 'Ülkeler arası ticaret bir artı, asla bir şart değil.',
+    markets: [
+      { name: 'Azerbaycan', text: 'Bakü’den, yüz yüze veya çevrim içi; Azerbaycan Türkçesi veya İngilizce.' },
+      { name: 'Birleşik Arap Emirlikleri', text: 'Çevrim içi, İngilizce.' },
+      { name: 'Polonya', text: 'Varşova’dan, yüz yüze veya çevrim içi; İngilizce.' },
+      { name: 'Türkiye', text: 'Çevrim içi; Türkçe veya İngilizce.' },
+    ],
+    mapTitle: 'Avrupa’dan Çin’e ve Körfez’e, Kafkasya ve Orta Asya üzerinden',
+    mapLead:
+      'Avrupa’yı Türkiye, Kafkasya, Hazar, Orta Asya, Çin ve Körfez’e bağlayan ticaret yolları üzerinde çalışıyoruz. Bu yollardaki operatörleri ve taşıyıcıları tanıyoruz; bu yüzden modellediğimiz her seçenek gerçekten rezerve edebileceğiniz bir seçenektir.',
+    lanes: {
+      middle: 'Orta Koridor: Çin, Kazakistan, Hazar, Kafkasya, Türkiye ve Avrupa',
+      south: 'Kuzey–Güney: Hazar’dan Körfez’e',
+      europe: 'Avrupa içinde: karayolu, demiryolu ve nehir',
+    },
+    cities: {
+      rotterdam: 'Rotterdam',
+      warsaw: 'Varşova',
+      istanbul: 'İstanbul',
+      tbilisi: 'Tiflis',
+      baku: 'Bakü',
+      aktau: 'Aktau',
+      almaty: 'Almatı',
+      xian: 'Şian',
+      dubai: 'Dubai',
+    },
+    regions: {
+      europe: 'Avrupa',
+      turkiye: 'Türkiye',
+      caucasus: 'Kafkasya',
+      centralAsia: 'Orta Asya',
+      china: 'Çin',
+      gulf: 'Körfez',
+    },
+    dataTitle: 'Ekibinizin harekete geçebileceği veriler',
+    dataText:
+      'Ham operasyon verisini insanların kullanmaya devam ettiği modellere ve canlı panolara dönüştürüyoruz: temiz, belgelenmiş ve kolayca değiştirilebilir; tek seferlik bir tablo değil.',
+    dataPoints: [
+      'Teslimat ve son kilometre performansı: siparişten kapıya kadar siparişlerin nerede yavaşladığı, başarısız olduğu veya iptal edildiği',
+      'Lojistik KPI çerçeveleri ve kontrol kulesi panoları: biri yönetim, biri günlük operasyon için',
+      'ERP, TMS ve tablolardan otomatik veri hazırlığı; böylece aylık rapor kendi kendini hazırlar',
+    ],
+    toolsLabel: 'Kullandığımız araçlar',
+    workshopTitle: 'Atölyeler ve eğitimler',
+    workshopText:
+      'Analistler ve yöneticiler için kendi verileriniz üzerinde uygulamalı oturumlar: pano tasarımı, veri hazırlığı ve modelleme, yapay zekâ ve otomasyonun tedarik zinciri analitiğini nasıl değiştirdiği.',
+    approachTitle: 'Bir proje nasıl ilerler',
+    approachLead: 'Her proje aynı üç aşamadan geçer; böylece nerede olduğumuzu ve sırada ne olduğunu her zaman bilirsiniz.',
+    engagementsTitle: 'Tipik projeler',
+    engagementsLead: 'Üstlendiğimiz işlerden örnekler. Her biri net bir soru, süre ve sabit ücretle planlanır.',
+    insightsTitle: 'Son makaleler',
+    insightsAll: 'Tüm makaleler',
+    founderTitle: 'Biz kimiz',
+    founderText:
+      'Tural Bayramli’nin kurduğu, tedarik zinciri, finans ve veri uzmanlarından oluşan küçük bir ekibiz. Polonya ve Azerbaycan’daki uluslararası şirketlerin içinde bankacılık, sağlık, perakende, yapı malzemeleri üretimi ve hızlı teslimat alanlarında çalıştık; bu yüzden bu kararların içeriden nasıl göründüğünü biliyoruz. Ağ, hizmet maliyeti ve stok modellerimiz yıllık 700.000 avronun üzerinde tasarruf sağladı.',
+    founderMore: 'Hakkımızda daha fazlası',
+    videoPause: 'Arka plan videosunu durdur',
+    videoPlay: 'Arka plan videosunu oynat',
+    bandText: 'Her konteyner, gemi ve tır verilerinizde bir satırdır. Biz bu satırları kararlara dönüştürüyoruz.',
+    bandCta: 'Ücretsiz 20 dakikalık bir görüşmeyle başlayın.',
+  },
+  modes: [
+    {
+      key: 'sea-river',
+      title: 'Deniz ve nehir',
+      text: 'Konteyner hatları, Hazar feribotları ve nehir mavnaları: zaman elverdiğinde ton başına en düşük maliyet.',
+    },
+    {
+      key: 'rail',
+      title: 'Demiryolu',
+      text: 'Orta Asya ve Kafkasya üzerinden, Çin ile Avrupa arasında blok trenler ve vagonlar.',
+    },
+    {
+      key: 'road',
+      title: 'Karayolu',
+      text: 'Hız, esneklik ve müşteriye son kilometre için komple ve parsiyel yükler.',
+    },
+    {
+      key: 'warehouse',
+      title: 'Depolama',
+      text: 'Stokunuzun nerede durduğu, her pazara ne kadar hızlı ve ne kadar ucuza hizmet verebileceğinizi belirler.',
+    },
+  ],
+  services: [
+    {
+      id: 'cost-to-serve',
+      tab: 'Hizmet maliyeti',
+      title: 'Hizmet maliyeti',
+      text: 'Sipariş işleme, depolama, taşıma, iadeler ve ödeme vadeleri hesaba katıldıktan sonra her müşterinin, ürünün ve kanalın gerçek kârı.',
+      questions: [
+        'Hangi müşteriler kazandırdığından fazlasına mal oluyor?',
+        'Hangi asgari sipariş veya teslimat koşulları bunu düzeltir?',
+        'Nerede hizmet seviyesine göre fiyatlandırmalıyız?',
+      ],
+      deliverables: [
+        'Müşteri, ürün ve rota bazında hizmet maliyeti modeli',
+        'Önceliklendirilmiş aksiyonlarla kârlılık haritası',
+        'Fiyatlandırma ve hizmet politikası seçenekleri',
+      ],
+    },
+    {
+      id: 'network',
+      tab: 'Depolar',
+      title: 'Ağlar ve depolar',
+      text: 'Depolarınız, aktarma merkezleriniz ve dağıtım noktalarınız nerede olmalı, kaç tane gerekli ve hangi akışlar bunlardan geçmeli. Ağırlık merkeziyle başlıyoruz: her müşteri hacmine göre ağırlıklandırıldığında talebin gerçekte nerede toplandığı. Ardından gerçek aday lokasyonlarınızı taşıma maliyeti ve teslimat süresine göre test ediyoruz.',
+      questions: [
+        'Depomuz, müşterilerimizin gerçekte bulunduğu yere göre doğru yerde mi?',
+        'Bir sonraki depomuz nerede olmalı?',
+        'Bu bölgeye kendimiz mi, yoksa bir 3PL aracılığıyla mı hizmet vermeliyiz?',
+        'Depo alanımız talebin gittiği yönde mi?',
+      ],
+      deliverables: [
+        'Ağırlık merkezi ve lokasyon senaryolarıyla ağ modeli',
+        'Depo kapasitesi ve akış incelemesi',
+        'Toplam maliyete göre karşılaştırılmış 3PL seçenekleri',
+      ],
+    },
+    {
+      id: 'inventory',
+      tab: 'Stok',
+      title: 'Stok',
+      text: 'Ne kadar stoka, nerede ve hangi ürünlerde ihtiyacınız olduğu. ABC-XYZ analizi ürün yelpazenizi değere ve talebin ne kadar istikrarlı olduğuna göre sınıflandırır; böylece her grup doğru politikayı alır.',
+      questions: [
+        'Hangi ürünler hizmeti korumadan nakit bağlıyor?',
+        'Gerçekte ne kadar emniyet stokuna ihtiyacımız var?',
+        'Hangi ürünleri stokta tutmalı, hangilerini siparişe göre almalıyız?',
+      ],
+      deliverables: [
+        'Ürün yelpazenizin ABC-XYZ segmentasyonu',
+        'Ürün bazında emniyet stoku ve yeniden sipariş noktaları',
+        'Stok ve hizmet seviyesi panosu',
+      ],
+    },
+    {
+      id: 'transport',
+      tab: 'Taşıma',
+      title: 'Taşıma ve koridorlar',
+      text: 'Hangi rota ve hangi mod: deniz, nehir, demiryolu, karayolu ya da bir kombinasyon. Koridorları ve taşıyıcıları varış noktasına kadar toplam maliyet, transit süre, güvenilirlik ve risk açısından karşılaştırır, ardından ihaleye çıkmanıza yardımcı oluruz.',
+      questions: [
+        'Orta Koridor bizim akışlarımız için denizden daha hızlı ve ucuz mu?',
+        'Komple yük, parsiyel, demiryolu ya da nehir: her hatta hangisi uygun?',
+        'Doğru navlun fiyatlarını mı ödüyoruz ve hangi hatları yeniden ihaleye çıkarmalıyız?',
+      ],
+      deliverables: [
+        'Maliyet, süre ve risk açısından koridor ve mod karşılaştırması',
+        'Taşıyıcı kısa listesi, ihale dosyası ve değerlendirme kartları',
+        'Sözleşme fiyatlarına göre navlun faturası denetimi',
+      ],
+    },
+    {
+      id: 'carbon',
+      tab: 'Karbon',
+      title: 'Lojistik emisyonları',
+      text: 'Navlununuzun hat, mod, sevkiyat ve müşteri bazında ne kadar CO₂e saldığı, GLEC Çerçevesi ve ISO 14083 ile hesaplanır; maliyeti artırmadan hangi değişikliklerin bunu azalttığını gösteririz.',
+      questions: [
+        'Taşımacılığımızın karbon ayak izi nedir?',
+        'Karayolundan demiryoluna veya nehre geçmek ne kadar tasarruf sağlar?',
+        'Sevkiyat emisyonlarını soran müşterilere ne söyleriz?',
+      ],
+      deliverables: [
+        'Hat ve mod bazında taşıma emisyonları başlangıç değeri',
+        'Maliyet etkileriyle birlikte azaltım senaryoları',
+        'Müşteri ve sürdürülebilirlik raporlaması için emisyon rakamları',
+      ],
+    },
+    {
+      id: 'data',
+      tab: 'Veri ve panolar',
+      title: 'Veri analizi ve panolar',
+      text: 'Ekibinizin güvenebileceği temiz veri, modeller ve canlı panolar: teslimat hunilerinden kontrol kulelerine kadar, zaten kullandığınız araçlarla kurulur; ekibinizi eğitmek için atölyelerle birlikte.',
+      questions: [
+        'Lojistik raporlarımızdaki rakamlara güvenebilir miyiz?',
+        'Teslimatlar nerede ve neden yavaşlıyor ya da başarısız oluyor?',
+        'Aynı raporu her ay yeniden hazırlamaktan nasıl kurtuluruz?',
+      ],
+      deliverables: [
+        'KPI çerçevesi ve canlı, belgelenmiş bir pano',
+        'Otomatik veri hazırlığı ve modeller',
+        'Kendi verileriniz üzerinde atölyeler ve eğitim',
+      ],
+    },
+  ],
+  questionsLabel: 'Cevapladığımız sorular',
+  deliverablesLabel: 'Size teslim ettiklerimiz',
+  steps: [
+    {
+      title: 'Konumu belirle',
+      text: 'Verilerinizi toplar, malların, maliyetin ve hizmetin bugün gerçekte nasıl aktığını haritalar ve gerçeklerde uzlaşırız.',
+    },
+    {
+      title: 'Seçenekleri modelle',
+      text: 'Önünüzdeki seçimler için senaryolar kurar; maliyet, hizmet, süre ve karbonu yan yana koyarız.',
+    },
+    {
+      title: 'Rotayı çiz',
+      text: 'Tek bir yön, onu hayata geçirecek bir plan ve ekibinizin takip için ihtiyaç duyduğu araçları öneririz.',
+    },
+  ],
+  engagements: [
+    {
+      title: 'Hizmet maliyeti incelemesi',
+      length: '4–6 hafta',
+      text: 'Lojistik maliyetleri sonrası müşteri, ürün ve kanal bazında kârlılık ve önceliklendirilmiş aksiyon listesi.',
+    },
+    {
+      title: 'Depo yeri çalışması',
+      length: '6–10 hafta',
+      text: 'Stoku nerede tutmalı, kaç lokasyon ve hangi akışlar: toplam maliyet ve hizmete göre test edilmiş, yatırım kararına hazır.',
+    },
+    {
+      title: 'Stok segmentasyonu',
+      length: '4–8 hafta',
+      text: 'Ürün yelpazenizin ABC-XYZ analizi; her segment için emniyet stoku ve yeniden sipariş kurallarıyla.',
+    },
+    {
+      title: 'Koridor ve mod çalışması',
+      length: '4–6 hafta',
+      text: 'Bir akış için rota ve modların toplam maliyet, transit süre, güvenilirlik ve CO₂e açısından karşılaştırması; bunları yürütebilecek operatörlerle.',
+    },
+    {
+      title: 'Lojistik karbon ayak izi',
+      length: '3–6 hafta',
+      text: 'GLEC Çerçevesi kapsamında hat, mod ve müşteri bazında taşıma emisyonları ve azaltım senaryoları.',
+    },
+    {
+      title: 'Pano kurulumu ve eğitim',
+      length: '2–6 hafta',
+      text: 'Seçtiğiniz araçta bir KPI çerçevesi ve canlı pano; ekibiniz için bir atölyeyle birlikte teslim edilir.',
+    },
+  ],
+  start: {
+    title: 'Nasıl başlanır',
+    lead: 'Her biri tek bir soruyu hızla cevaplayan, kapsamı baştan belli küçük işler. Daha büyük bir projeden önce iyi bir ilk adım.',
+    items: [
+      {
+        title: 'Hizmet maliyeti özeti',
+        tag: 'Temel hizmetimiz',
+        text: 'Teslimat, depolama ve hizmet maliyetleri hesaba katıldığında hangi müşterilerin, ürünlerin ve kanalların zarar ettirdiği.',
+      },
+      {
+        title: 'Depo yeri kontrolü',
+        tag: 'Sabit ücret',
+        text: 'Bir deponun, aktarma merkezinin veya dağıtım noktasının nerede olması gerektiğini müşterilerinizin hacmine göre buluyor, gerçek aday lokasyonlarınızı taşıma maliyeti ve teslimat süresine göre karşılaştırıyoruz. Yalnızca teslimat adresleri (ya da sadece şehirler) ve hacimler yeterli.',
+      },
+      {
+        title: 'Stok sağlık kontrolü',
+        tag: 'Sabit ücret',
+        text: 'Nakdin stokta nerede sıkıştığını ve nerede stoksuz kalma riskiniz olduğunu gösteren ABC-XYZ ve emniyet stoku incelemesi.',
+      },
+      {
+        title: 'Lojistik maliyet kontrolü',
+        tag: 'Sabit ücret',
+        text: 'Sipariş, teslimat noktası ve dağıtım rotası başına maliyet ve her birinin nerede düşebileceği.',
+      },
+      {
+        title: 'Ürün yelpazenizin mini analizi',
+        tag: 'Ücretsiz',
+        text: 'İlk görüşmeden sonra ve bir gizlilik sözleşmesi (NDA) kapsamında, ürün bazında 12 aylık satışları gönderin: yalnızca ürün kodları ve aylık miktarlar, müşteri adı veya fiyat olmadan. 5 gün içinde bir ABC-XYZ grafiği ve üç bulgu gönderiyoruz.',
+      },
+      {
+        title: 'Dernek ve odalar için seminer',
+        tag: 'Ücretsiz, gruplar için',
+        text: 'Dernekler, ticaret ve sanayi odaları ve ihracatçı birlikleri için: çevrim içi 30 dakika, kurgusal bir örnek üzerinde. Katılımcılar kendi rakamlarıyla kendi başlarına çalışır, hiçbir şey paylaşmaz.',
+      },
+    ],
+  },
+  servicesPage: {
+    title: 'Hizmetler | Meridel Advisory',
+    description:
+      'Tedarik zinciri ve lojistik danışmanlığı: hizmet maliyeti, depo yeri ve ağlar, stok ve ABC-XYZ analizi, taşıma ve koridorlar, lojistik emisyonları, veri analizi ve panolar.',
+    h1: 'Hizmetler',
+    lead: 'Lojistiğin kârınızı nerede erittiğini hizmet maliyetinden başlayarak bulup düzeltiyoruz. Her proje net bir öneri ve ekibinizin kullanmaya devam ettiği araçlarla biter.',
+    independentTitle: 'Bağımsız olmak için kurulduk',
+    independentText:
+      'Navlun, depolama ya da yazılım satmıyoruz. Her seçeneği dürüstçe karşılaştırabilmemizi sağlayan da bu; finans ve operasyon birlikte baktığında önerilerimizin ayakta kalmasının nedeni de.',
+    workshopsTitle: 'Atölyeler ve eğitimler',
+    workshopsText:
+      'Analistler, planlamacılar ve yöneticiler için yarım günden iki güne kadar oturumlar; yüz yüze veya çevrim içi, İngilizce, Azerbaycan Türkçesi veya Türkçe. Kendi verilerinizi kullanırız; böylece oturumda kurulan panolar ve modeller sizde kalır.',
+    workshopTopics: [
+      'İnsanların gerçekten okuduğu pano tasarımı',
+      'Power Query, Alteryx ve Tableau Prep ile veri hazırlığı',
+      'Lojistik KPI’ları: neyi, nasıl ölçmeli',
+      'Tedarik zinciri analitiğinde yapay zekâ ve otomasyon',
+    ],
+    pricingTitle: 'Nasıl fiyatlandırıyoruz',
+    pricingText:
+      'Ücretsiz ilk görüşmeden sonra soruyu, kapsamı, süreyi ve sabit ücreti içeren kısa bir teklif gönderiyoruz. Ucu açık saatlik faturalama yok.',
+  },
+  diagrams: {
+    example: 'Temsili örnek',
+    modes: {
+      title: 'Mod seçimi: maliyet ve süre',
+      x: 'Daha hızlı',
+      y: 'Ton başına daha ucuz',
+      sea: 'Deniz',
+      river: 'Nehir',
+      rail: 'Demiryolu',
+      multimodal: 'Demiryolu + karayolu',
+      road: 'Karayolu',
+    },
+    network: {
+      title: 'En iyi depo yerini bulmak',
+      customers: 'Müşteriler, hacme göre',
+      sites: 'Aday lokasyonlar',
+      best: 'En iyi lokasyon',
+    },
+    abc: {
+      title: 'ABC-XYZ: her grup için bir politika',
+      value: 'Değer',
+      demand: 'Talep',
+      rows: ['A', 'B', 'C'],
+      cols: ['X istikrarlı', 'Y değişken', 'Z düzensiz'],
+      cells: [
+        ['Yalın stok, otomatik sipariş', 'Emniyet stoku, yakın takip', 'Siparişe göre al veya üret'],
+        ['Otomatik sipariş', 'Standart emniyet stoku', 'Küçük tampon veya siparişe göre'],
+        ['Basit min–maks', 'Periyodik gözden geçirme', 'Gözden geçir veya listeden çıkar'],
+      ],
+    },
+    cts: {
+      title: 'Aynı satış, farklı kâr',
+      a: 'Müşteri A',
+      b: 'Müşteri B',
+      margin: 'Brüt marj',
+      costs: 'Hizmet maliyeti',
+      net: 'Net kâr',
+      currency: 'EUR',
+    },
+    carbon: {
+      title: 'Taşınan ton başına CO₂e',
+      note: 'Endeks, tamamen karayolu = 100',
+      rows: [
+        { label: 'Tamamen karayolu', value: 100 },
+        { label: 'Demiryolu, iki uçta karayolu', value: 42 },
+        { label: 'Önce deniz, sonra demiryolu', value: 26 },
+      ],
+    },
+    dash: {
+      title: 'Teslimat performansı',
+      kpis: [
+        { label: 'Tamamlanan', value: '%94,2' },
+        { label: 'Zamanında', value: '%88,6' },
+        { label: 'Ort. teslimat', value: '41 dk' },
+      ],
+      funnelTitle: 'Sipariş hunisi',
+      stages: ['Oluşturuldu', 'Kabul edildi', 'Teslim alındı', 'Teslim edildi'],
+      failTitle: 'Siparişler nerede başarısız oluyor',
+      fails: ['Kurye yok', 'Mağaza gecikmesi', 'Müşteri'],
+    },
+  },
+  insights: en.insights,
+  anim: en.anim,
+  about: {
+    title: 'Hakkımızda | Meridel Advisory',
+    description:
+      'Meridel Advisory, Varşova ve Bakü’den çalışan, tedarik zinciri, finans ve veri uzmanlarından oluşan küçük ve bağımsız bir ekiptir.',
+    h1: 'Hakkımızda',
+    lead: 'Meridyen, denizcilerin konumlarını belirlemek için kullandığı çizgidir. Biz de tedarik zinciriniz için aynısını yapıyoruz: nerede durduğunuzu tespit ediyor, ardından net bir yön belirliyoruz.',
+    bio: [
+      'Meridel Advisory, tedarik zinciri, finans ve veri uzmanlarından oluşan küçük ve bağımsız bir ekiptir. Varşova ve Bakü’den; Azerbaycan, BAE, Polonya ve Türkiye’de lojistiğin büyük bir maliyet olduğu şirketlerle ve Avrupa, Kafkasya, Orta Asya, Çin ve Körfez arasında ticaret yapan şirketlerle çalışıyoruz.',
+      'Deneyimimizi Polonya ve Azerbaycan’daki uluslararası şirketlerin içinde edindik: bankacılık, sağlık ve tıbbi ürünler, perakende, yapı malzemeleri üretimi, hızlı teslimat ve araç çağırma hizmetleri. Lojistik, maliyet ve hizmet kararlarının gerçekte nasıl alındığını ve bir modelin danışmanlar gittikten sonra da kullanılması için ne gerektiğini orada öğrendik.',
+      'Çalışmalarımız lojistik ağ ve hizmet maliyeti modellerini, stok risk simülasyonlarını, depo yeri çalışmalarını, lojistik karbon emisyonu hesaplamalarını, teslimat performansı analitiğini ve bunları izleyen panoları kapsar. Bu modeller birlikte Benelüks, DACH, İberya, İtalya ve daha geniş EMEA bölgesinde yıllık 700.000 avronun üzerinde tasarruf sağladı.',
+      'Geçmişimiz operasyon kadar finansa da dayandığı için her önerimiz yalnızca operasyonel göstergelere değil, kâr-zarar tablosuna da bağlıdır.',
+    ],
+    industriesTitle: 'Çalıştığımız sektörler',
+    industries: [
+      'Bankacılık ve finansal hizmetler',
+      'Sağlık ve tıbbi ürünler',
+      'Perakende',
+      'Yapı malzemeleri üretimi',
+      'Hızlı teslimat ve araç çağırma',
+      'Lojistik ve taşımacılık',
+    ],
+    founderTitle: 'Kurucu',
+    founderRole: 'Kurucu, tedarik zinciri finansı ve ağ optimizasyonu',
+    credentialsTitle: 'Eğitim ve sertifikalar',
+    credentials: [
+      'Veri Bilimi yüksek lisansı (WSB Üniversitesi, Polonya), derece ile',
+      'Muhasebe ve Denetim yüksek lisansı (UNEC, Azerbaycan)',
+      'Finans lisans diploması (UNEC, Azerbaycan)',
+      'Alteryx Designer Core sertifikası',
+      'Alteryx, Tableau ve Python alanında J.P. Morgan Greenbelt sertifikası',
+      'CFA Institute Investment Foundations',
+    ],
+    toolsTitle: 'Kullandığımız araçlar',
+    languagesTitle: 'Diller',
+    languages: 'İngilizce, Azerbaycan Türkçesi ve Türkçe',
+    principlesTitle: 'Nasıl çalışıyoruz',
+    principles: [
+      { title: 'Önce gerçekler, sonra görüşler', text: 'Her öneri kendi verilerinize dayanır ve hesabı açıkça gösteririz.' },
+      { title: 'Tek ve net bir yön', text: 'Seçenekleri karşılaştırır, sonra birini öneririz. Elinizde yalnızca bir olasılıklar listesi kalmamalı.' },
+      { title: 'Kalıcı araçlar', text: 'Modeller ve panolar belgelenerek teslim edilir; ekibiniz onları biz olmadan da çalıştırabilir.' },
+    ],
+  },
+  contact: {
+    title: 'İletişim | Meridel Advisory',
+    description: 'Meridel Advisory ile ücretsiz 20 dakikalık bir görüşme planlayın.',
+    h1: '20 dakikalık bir görüşmeyle başlayın',
+    lead: 'Neye karar vermeye çalıştığınızı bize yazın. İlk görüşme ücretsizdir; size uygun ekip biz değilsek bunu açıkça söyleriz.',
+    emailLabel: 'Bize yazın',
+    whatTitle: 'Eklemeniz faydalı olur',
+    what: [
+      'Karar veya sorun, bir iki cümleyle',
+      'Verilerinizin hangi sistemlerde olduğu (ERP, TMS, planlama araçları, tablolar)',
+      'Varsa, yetiştirmeniz gereken bir tarih',
+    ],
+    locationTitle: 'Neredeyiz',
+    location:
+      'Varşova, Polonya ve Bakü, Azerbaycan. Azerbaycan, BAE, Polonya ve Türkiye’deki şirketlerle çalışıyoruz. Görüşmeler yüz yüze veya çevrim içi.',
+    linkedinLabel: 'LinkedIn’de Tural Bayramli',
+  },
+  cta: {
+    title: 'Tedarik zincirinizde vermeniz gereken bir karar mı var?',
+    text: 'Bize anlatın. İlk görüşme ücretsiz.',
+    button: 'Ücretsiz görüşme planlayın',
+  },
+  footer: {
+    rights: 'Tüm hakları saklıdır.',
+    tagline: 'Avrupa’dan Asya’ya ve Körfez’e tedarik zinciri ve lojistik danışmanlığı.',
+  },
+  notFound: {
+    title: 'Sayfa bulunamadı',
+    text: 'Bu sayfa mevcut değil veya taşındı.',
+    home: 'Ana sayfaya git',
+  },
+};
+
+export const ui: Record<Lang, Dict> = { en, az, tr };
 export const t = (lang: Lang): Dict => ui[lang];
 
 export function formatDate(date: Date, lang: Lang): string {

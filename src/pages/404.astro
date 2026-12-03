@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { t } from '../i18n/ui';
 const en = t('en');
 const az = t('az');
+const tr = t('tr');
 ---
 
 <Base lang="en" title={`${en.notFound.title} | Meridel Advisory`} description={en.notFound.text} path="/" hasAlternate={false}>
@@ -11,6 +12,7 @@ const az = t('az');
       <h1>{en.notFound.title}</h1>
       <p>{en.notFound.text} <a href="/">{en.notFound.home}</a></p>
       <p lang="az">{az.notFound.text} <a href="/az">{az.notFound.home}</a></p>
+      <p lang="tr">{tr.notFound.text} <a href="/tr">{tr.notFound.home}</a></p>
     </div>
   </section>
 </Base>

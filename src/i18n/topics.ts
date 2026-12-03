@@ -41,6 +41,25 @@ const names: Record<Lang, Record<TopicId, { name: string; text: string }>> = {
       text: 'KPI-lar, panellər və logistika qərarlarını sürətləndirən məlumat işi.',
     },
   },
+  // Turkish names label the menu links; the topic pages themselves are in English.
+  tr: {
+    strategy: {
+      name: 'Tedarik zinciri stratejisi',
+      text: 'Ağ tasarımı, depo yeri ve her müşteriye hizmetin gerçekte neye mal olduğu.',
+    },
+    logistics: {
+      name: 'Lojistik ve taşıma',
+      text: 'Navlun maliyetleri, taşıma modları ve koridorlar ile bunların yol açtığı emisyonlar.',
+    },
+    inventory: {
+      name: 'Stok ve planlama',
+      text: 'Hangi üründen ne kadar stok tutulmalı ve tahminleriniz gerçekte ne kadar doğru.',
+    },
+    data: {
+      name: 'Veri ve analitik',
+      text: 'KPI’lar, panolar ve lojistik kararlarını hızlandıran veri çalışması.',
+    },
+  },
 };
 
 export const topic = (lang: Lang, id: TopicId) => names[lang][id];

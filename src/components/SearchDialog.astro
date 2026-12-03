@@ -1,7 +1,7 @@
 ---
 // Site search. The index is built by Pagefind after "astro build" (see the
 // build script), one index per language; this dialog queries it in the browser.
-import type { Lang } from '../i18n/ui';
+import { contentLang, type Lang } from '../i18n/ui';
 import { x } from '../i18n/extra';
 
 interface Props {
@@ -11,7 +11,7 @@ const { lang } = Astro.props;
 const S = x(lang).search;
 ---
 
-<dialog id="site-search" class="search" aria-label={S.title} data-empty={S.empty} data-offline={S.offline}>
+<dialog id="site-search" class="search" aria-label={S.title} data-empty={S.empty} data-offline={S.offline} data-index={contentLang(lang)}>
   <div class="search-inner">
     <div class="search-top" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5l5 5"></path></svg>
@@ -26,7 +26,7 @@ const S = x(lang).search;
 <script>
   type Result = { url: string; excerpt: string; meta: { title?: string }; sub_results?: { url: string; title: string; excerpt: string }[] };
   type Pagefind = {
-    init: () => void;
+    init: () => Promise<void> | void;
     debouncedSearch: (q: string, o?: object, ms?: number) => Promise<{ results: { data: () => Promise<Result> }[] } | null>;
   };
 
@@ -41,7 +41,17 @@ const S = x(lang).search;
     try {
       const path = '/pagefind/pagefind.js';
       pf = (await import(/* @vite-ignore */ path)) as Pagefind;
-      pf.init();
+      // Pagefind picks its index from <html lang>. Pages without their own index
+      // (Turkish) search the English one, so the language is swapped while it starts.
+      const html = document.documentElement;
+      const pageLang = html.lang;
+      const indexLang = dlg?.dataset.index;
+      if (indexLang && indexLang !== pageLang) html.lang = indexLang;
+      try {
+        await pf.init();
+      } finally {
+        html.lang = pageLang;
+      }
     } catch {
       pf = null;
     }

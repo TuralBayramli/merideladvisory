@@ -5,12 +5,12 @@ export default defineConfig({
   site: 'https://merideladvisory.com',
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'az'],
+    locales: ['en', 'az', 'tr'],
     routing: { prefixDefaultLocale: false },
   },
   integrations: [
     sitemap({
-      i18n: { defaultLocale: 'en', locales: { en: 'en', az: 'az' } },
+      i18n: { defaultLocale: 'en', locales: { en: 'en', az: 'az', tr: 'tr' } },
     }),
   ],
 });

@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import ChatWidget from '../components/ChatWidget.astro';
-import { t, localePath, type Lang, EMAIL, SOCIAL } from '../i18n/ui';
+import { t, localePath, type Lang, EMAIL, SOCIAL, languages, langList, pageExists, contentLang } from '../i18n/ui';
 import { x } from '../i18n/extra';
 import { TOPICS, topic, topicPath } from '../i18n/topics';
 import { getArticles } from '../i18n/insights';
@@ -26,17 +26,25 @@ interface Props {
 const { lang, title, description, path, hasAlternate = true, type = 'website', ogImage = '/og.png', jsonLd = [] } = Astro.props;
 const d = t(lang);
 const X = x(lang);
-const other: Lang = lang === 'en' ? 'az' : 'en';
 const site = Astro.site ?? new URL('https://merideladvisory.com');
 const canonical = new URL(localePath(lang, path), site).href;
-const altHref = hasAlternate ? localePath(other, path) : localePath(other, '/');
+// Articles, terms and calculators have no Turkish version: Turkish pages link to the English ones.
+const cl = contentLang(lang);
+// The other languages, each linked to this page in that language when it exists, else to its home page.
+const others = langList
+  .filter((l) => l !== lang)
+  .map((l) => {
+    const exists = pageExists(l, path) && (hasAlternate || lang === 'tr' || l === 'tr');
+    return { lang: l, name: languages[l], short: l.toUpperCase(), href: localePath(l, exists ? path : '/') };
+  });
+const hreflangs = hasAlternate ? langList.filter((l) => pageExists(l, path)) : [];
 const year = new Date().getFullYear();
 const servicesHref = localePath(lang, '/services');
-const insightsHref = localePath(lang, '/insights');
+const insightsHref = localePath(cl, '/insights');
 const aboutHref = localePath(lang, '/about');
 const contactHref = localePath(lang, '/contact');
-const termsHref = localePath(lang, '/insights/terms');
-const toolsHref = localePath(lang, '/insights/tools');
+const termsHref = localePath(cl, '/insights/terms');
+const toolsHref = localePath(cl, '/insights/tools');
 
 const links = [
   { key: 'services', href: servicesHref, label: d.nav.services },
@@ -46,12 +54,12 @@ const links = [
 ];
 const isActive = (key: string) => path.startsWith(`/${key}`);
 
-const articles = await getArticles(lang);
+const articles = await getArticles(cl);
 const latest = articles.slice(0, 2);
 const topics = TOPICS.map((id) => ({
   id,
   name: topic(lang, id).name,
-  href: localePath(lang, topicPath(id)),
+  href: localePath(cl, topicPath(id)),
   count: articles.filter((a) => a.data.topic === id).length,
 })).filter((tp) => tp.count > 0);
 const chevron = 'M4 6.5l4 4 4-4';
@@ -79,7 +87,7 @@ const org = {
     { '@type': 'PostalAddress', addressLocality: 'Warsaw', addressCountry: 'PL' },
     { '@type': 'PostalAddress', addressLocality: 'Baku', addressCountry: 'AZ' },
   ],
-  knowsLanguage: ['en', 'az'],
+  knowsLanguage: langList,
 };
 const ld = [org, ...jsonLd];
 ---
@@ -92,16 +100,9 @@ const ld = [org, ...jsonLd];
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {
-      hasAlternate && (
-        <>
-          <link rel="alternate" hreflang="en" href={new URL(localePath('en', path), site).href} />
-          <link rel="alternate" hreflang="az" href={new URL(localePath('az', path), site).href} />
-          <link rel="alternate" hreflang="x-default" href={new URL(localePath('en', path), site).href} />
-        </>
-      )
-    }
-    <link rel="alternate" type="application/rss+xml" title={X.rss.title} href={localePath(lang, '/rss.xml')} />
+    {hreflangs.map((l) => <link rel="alternate" hreflang={l} href={new URL(localePath(l, path), site).href} />)}
+    {hreflangs.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(localePath('en', path), site).href} />}
+    <link rel="alternate" type="application/rss+xml" title={X.rss.title} href={localePath(cl, '/rss.xml')} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#14213a" />
     <meta property="og:type" content={type} />
@@ -212,7 +213,7 @@ const ld = [org, ...jsonLd];
                       {
                         latest.map((a) => (
                           <li>
-                            <a href={localePath(lang, `/insights/${a.slug}`)}>
+                            <a href={localePath(cl, `/insights/${a.slug}`)} lang={cl === lang ? undefined : cl}>
                               <img src={`/images/${a.data.image}-wide-800.webp`} width="800" height="533" alt="" loading="lazy" decoding="async" />
                               <span>{a.data.title}</span>
                             </a>
@@ -265,10 +266,16 @@ const ld = [org, ...jsonLd];
           <button class="icon-btn" type="button" data-open-search aria-label={X.search.open}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5l5 5"></path></svg>
           </button>
-          <a class="lang" href={altHref} hreflang={other} lang={other} title={d.switchLabel}>
-            <span aria-hidden="true">{d.switchShort}</span>
-            <span class="visually-hidden">{d.switchLabel}</span>
-          </a>
+          <div class="langs">
+            {
+              others.map((o) => (
+                <a class="lang" href={o.href} hreflang={o.lang} lang={o.lang} title={o.name}>
+                  <span aria-hidden="true">{o.short}</span>
+                  <span class="visually-hidden">{o.name}</span>
+                </a>
+              ))
+            }
+          </div>
           <a class="btn btn-solid btn-sm bar-cta" href={contactHref}>{d.nav.bookCall}</a>
         </div>
       </div>
@@ -334,7 +341,15 @@ const ld = [org, ...jsonLd];
               ))
             }
           </ul>
-          <p><a href={altHref} hreflang={other} lang={other}>{d.switchLabel}</a></p>
+          <p class="drawer-langs">
+            {
+              others.map((o) => (
+                <a href={o.href} hreflang={o.lang} lang={o.lang}>
+                  {o.name}
+                </a>
+              ))
+            }
+          </p>
         </div>
       </div>
     </dialog>
@@ -394,9 +409,15 @@ const ld = [org, ...jsonLd];
           <ul>
             <li><a href={aboutHref}>{d.nav.about}</a></li>
             <li><a href={contactHref}>{d.nav.contact}</a></li>
-            <li>
-              <a href={altHref} hreflang={other} lang={other}>{d.switchLabel}</a>
-            </li>
+            {
+              others.map((o) => (
+                <li>
+                  <a href={o.href} hreflang={o.lang} lang={o.lang}>
+                    {o.name}
+                  </a>
+                </li>
+              ))
+            }
           </ul>
         </div>
         <div class="foot-col">
@@ -503,6 +524,18 @@ const ld = [org, ...jsonLd];
   .site-header :global(.bar-logo) {
     color: var(--ivory);
   }
+  /* Narrow phones: a slightly smaller logo leaves room for the menu button and the language links. */
+  @media (max-width: 24rem) {
+    .site-header :global(.bar-logo .logo-svg) {
+      height: 2.2rem;
+    }
+  }
+  /* The smallest phones drop the search icon from the bar. */
+  @media (max-width: 21.5rem) {
+    .bar-actions .icon-btn {
+      display: none;
+    }
+  }
   .bar {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -561,27 +594,39 @@ const ld = [org, ...jsonLd];
     stroke-width: 1.8;
     stroke-linecap: round;
   }
+  /* The other languages share one capsule, so three languages fit a phone header. */
+  .langs {
+    display: inline-flex;
+    align-items: stretch;
+    height: 2.25rem;
+    padding: 0 0.2rem;
+    border: 1px solid var(--line);
+    border-radius: 1.2rem;
+  }
   .lang {
     display: inline-grid;
     place-items: center;
-    min-width: 2.75rem;
-    height: 2.25rem;
-    border: 1px solid var(--line);
-    border-radius: 1.2rem;
+    min-width: 1.9rem;
+    padding: 0 0.3rem;
     color: var(--ink);
     text-decoration: none;
     font-size: 0.85rem;
     font-weight: 500;
     letter-spacing: 0.02em;
   }
+  .lang + .lang {
+    background: linear-gradient(var(--line), var(--line)) left center / 1px 0.9rem no-repeat;
+  }
   .lang:hover {
-    border-color: var(--gold);
     color: var(--gold);
   }
   @media (max-width: 44rem) {
     .menu-label,
     .bar-cta {
       display: none;
+    }
+    .bar {
+      column-gap: 0.5rem;
     }
     .bar-actions {
       gap: 0.35rem;
@@ -938,6 +983,11 @@ const ld = [org, ...jsonLd];
   }
   .drawer-foot p {
     margin: 1rem 0 0;
+  }
+  .drawer-langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
   }
 
   .site-footer {

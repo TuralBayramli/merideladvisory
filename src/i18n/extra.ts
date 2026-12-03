@@ -348,4 +348,74 @@ const az: Extra = {
   },
 };
 
-export const x = (lang: Lang): Extra => (lang === 'az' ? az : en);
+// Turkish has the main pages only: article, terms, calculator and figure labels stay English.
+const tr: Extra = {
+  ...en,
+  menu: {
+    servicesText: 'Avrupa’dan Asya’ya ve Körfez’e, tedarik zinciri ve lojistik kararlarının arkasındaki modelleri kuruyoruz.',
+    insightsText: 'Tedarik zinciri ve lojistik üzerine pratik makaleler, terimler sözlüğü ve hesaplayıcılar (İngilizce).',
+    aboutText: 'Varşova ve Bakü’de tedarik zinciri, finans ve veri uzmanlarından oluşan küçük, bağımsız bir ekip.',
+    workshops: 'Atölyeler ve eğitimler',
+    workshopsText: 'Kendi verileriniz üzerinde uygulamalı oturumlar',
+    blurbs: {
+      transport: 'Avrupa’dan Asya’ya ve Körfez’e modlar, rotalar ve koridorlar',
+      network: 'Depolarınız ve aktarma merkezleriniz nerede olmalı',
+      inventory: 'ABC-XYZ segmentleri ve stok politikaları',
+      'cost-to-serve': 'Her müşterinin ve kanalın gerçek kârı',
+      carbon: 'Hesaplanan ve raporlanan lojistik emisyonları',
+      data: 'Modeller, panolar ve otomatik raporlama',
+    },
+    topics: 'Konular',
+    resources: 'Kaynaklar',
+    latest: 'Son makaleler (İngilizce)',
+    allInsights: 'Tüm makaleler (İngilizce)',
+    allServices: 'Tüm hizmetler',
+    toggle: 'Menüyü göster:',
+    aboutLinks: [
+      { label: 'Biz kimiz', hash: '' },
+      { label: 'Çalıştığımız sektörler', hash: '#industries' },
+      { label: 'Nasıl çalışıyoruz', hash: '#how-we-work' },
+      { label: 'Kurucu', hash: '#founder' },
+    ],
+  },
+  search: {
+    open: 'Ara',
+    title: 'Meridel Advisory’de ara',
+    placeholder: 'Makale ve terimlerde arayın (İngilizce)',
+    hint: 'Örneğin “cost to serve”, “safety stock” veya “OTIF”.',
+    empty: 'Sonuç bulunamadı:',
+    close: 'Aramayı kapat',
+    offline: 'Arama, yayındaki sitede çalışır.',
+    results: 'sonuç',
+  },
+  hub: {
+    ...en.hub,
+    termsTitle: 'Tedarik zinciri terimleri A–Z (İngilizce)',
+    toolsTitle: 'Hesaplayıcılar (İngilizce)',
+  },
+  chat: {
+    open: 'Yapay zekâya sorun',
+    title: 'Meridel AI',
+    subtitle: 'Tedarik zinciri, lojistik ve veri soruları',
+    greeting:
+      'Merhaba! Tedarik zinciri, lojistik ve veri konularını açıklayabilirim: taşıma modları ve koridorlar, depolar, stok, hizmet maliyeti, emisyonlar ve panolar. Ne öğrenmek istersiniz?',
+    suggestions: ['Hizmet maliyeti nedir?', 'Ne kadar emniyet stoku gerekir?', 'Çin’den Avrupa’ya demiryolu mu, deniz mi?'],
+    placeholder: 'Sorunuzu yazın',
+    send: 'Gönder',
+    close: 'Sohbeti kapat',
+    reset: 'Yeni sohbet',
+    thinking: 'Düşünüyor',
+    note: 'Yapay zekâ yanıtları hatalı olabilir. Kendi durumunuzla ilgili tavsiye için',
+    noteLink: 'ücretsiz görüşme planlayın',
+    errRate: 'Kısa sürede çok fazla soru soruldu. Lütfen bir dakika bekleyip tekrar deneyin.',
+    errQuota: 'Asistan bugün yanıtlayabileceği tüm soruları yanıtladı. Lütfen yarın tekrar deneyin ya da bize e-posta gönderin.',
+    errGeneric: 'Bir sorun oluştu. Lütfen tekrar deneyin ya da bize e-posta gönderin.',
+  },
+  social: {
+    title: 'Bizi takip edin',
+    text: 'Makaleler, kısa videolar ve çalışmalarımızdan haberler.',
+  },
+};
+
+const extras: Record<Lang, Extra> = { en, az, tr };
+export const x = (lang: Lang): Extra => extras[lang];
