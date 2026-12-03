@@ -97,7 +97,7 @@ Suggested times (Baku time; Dubai is the same time zone, UTC+4):
 
 First emails to companies Tural doesn't know yet. He sends every one himself.
 
-- **Language:** Azerbaijani for Azerbaijani companies, Turkish for Turkish companies. English for UAE and Polish companies, and for international groups' branches or plants in Azerbaijan or Türkiye (their managers often don't read the local language).
+- **Language:** Azerbaijani for Azerbaijani companies, Turkish for Turkish companies (their signature links to the Turkish site, merideladvisory.com/tr/). English for UAE and Polish companies, and for international groups' branches or plants in Azerbaijan or Türkiye (their managers often don't read the local language).
 - **Length:** 90 to 150 words. Short paragraphs; no attachments; at most one link (the website, in the signature).
 - **Sender:** Tural Bayramli <turalbayramli@merideladvisory.com>, sent from the company Gmail (merideladvisory@gmail.com), where replies also arrive.
 - **Tone:** warm and respectful, never pushy. A formal greeting ("Hörmətli Fərhad bəy," / "Dear Mr Garashov,"; "Hörmətli həmkarlar," / "Dear team," when no name is known), one line on who Tural is, a sincere word about what they have achieved, and a thank-you at the end.
@@ -129,7 +129,7 @@ Bu konu sizin için güncel değilse lütfen bildirin, bir daha rahatsız etmem.
 Saygılarımla,
 Tural Bayramlı
 Kurucu, Meridel Advisory
-merideladvisory.com
+merideladvisory.com/tr/
 ```
 
 English ending:
