@@ -1,0 +1,118 @@
+---
+// Small first pieces of work, plus the free offers. Used on the home and services pages.
+import { t, localePath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** Show the link to the contact page under the list. */
+  showCta?: boolean;
+}
+const { lang, showCta = true } = Astro.props;
+const d = t(lang);
+const s = d.start;
+// The last two offers are free; they get the quieter treatment so the paid checks lead.
+const freeFrom = s.items.length - 2;
+---
+
+<div class="start">
+  <div class="start-head">
+    <h2>{s.title}</h2>
+    <p>{s.lead}</p>
+  </div>
+  <ul class="start-list">
+    {
+      s.items.map((x, i) => (
+        <li class:list={{ core: i === 0, free: i >= freeFrom }}>
+          <p class="start-tag">{x.tag}</p>
+          <h3>{x.title}</h3>
+          <p class="start-text">{x.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    showCta && (
+      <p class="start-cta">
+        <a class="btn btn-solid" href={localePath(lang, '/contact')}>
+          {d.cta.button}
+        </a>
+        <span>{d.home.bandCta}</span>
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .start-head {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 1rem 4rem;
+    align-items: end;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+  .start-head p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 1.1rem;
+    max-width: 34rem;
+  }
+  .start-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 clamp(1.5rem, 1rem + 2vw, 3rem);
+  }
+  .start-list li {
+    padding: 1.4rem 0 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .start-list li.core {
+    border-top: 2px solid var(--gold);
+  }
+  .start-tag {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--gold-ink);
+  }
+  .free .start-tag {
+    color: var(--signal);
+  }
+  .start-list h3 {
+    font-size: 1.3rem;
+    font-weight: 500;
+  }
+  .start-text {
+    margin: 0.55rem 0 0;
+    color: var(--muted);
+    font-size: 0.975rem;
+    max-width: 30rem;
+  }
+  .start-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin: 1.5rem 0 0;
+  }
+  .start-cta span {
+    color: var(--muted);
+  }
+  @media (max-width: 60rem) {
+    .start-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 52rem) {
+    .start-head {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 40rem) {
+    .start-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

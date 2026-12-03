@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Diagram from '../components/diagrams/Diagram.astro';
+import StarterOffers from '../components/StarterOffers.astro';
 import { t, tools, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -47,6 +48,12 @@ const s = d.servicesPage;
     <div class="wrap two-col">
       <h2>{s.independentTitle}</h2>
       <p class="lead-serif">{s.independentText}</p>
+    </div>
+  </section>
+
+  <section class="section" id="start">
+    <div class="wrap">
+      <StarterOffers lang={lang} showCta={false} />
     </div>
   </section>
 

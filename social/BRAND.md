@@ -39,6 +39,7 @@ Starter offers to mention in posts and messages:
 | Azerbaijan (Baku) | Owners and directors of distributors, wholesalers, retail chains, e-commerce sellers, food producers and manufacturers | Azerbaijani first, English underneath | Instagram, WhatsApp, LinkedIn |
 | UAE (Dubai) | Distributors, retailers, e-commerce and trading companies with real delivery and stock costs | English | LinkedIn |
 | Poland | Distributors, manufacturers and e-commerce companies | English (Polish later) | LinkedIn |
+| Türkiye | Food and beverage producers, exporters, manufacturers, distributors and retail chains | Turkish | Email, LinkedIn |
 
 Who we look for: any company where logistics is a big cost or a daily headache, at home or across borders. Trading between countries is a plus, never a requirement.
 
@@ -96,7 +97,7 @@ Suggested times (Baku time; Dubai is the same time zone, UTC+4):
 
 First emails to companies Tural doesn't know yet. He sends every one himself.
 
-- **Language:** Azerbaijani for Azerbaijani companies. English for UAE and Polish companies, and for international groups' branches or plants in Azerbaijan (their managers often don't read Azerbaijani).
+- **Language:** Azerbaijani for Azerbaijani companies, Turkish for Turkish companies. English for UAE and Polish companies, and for international groups' branches or plants in Azerbaijan or Türkiye (their managers often don't read the local language).
 - **Length:** 90 to 150 words. Short paragraphs; no attachments; at most one link (the website, in the signature).
 - **Sender:** Tural Bayramli <turalbayramli@merideladvisory.com>, sent from the company Gmail (merideladvisory@gmail.com), where replies also arrive.
 - **Tone:** warm and respectful, never pushy. A formal greeting ("Hörmətli Fərhad bəy," / "Dear Mr Garashov,"; "Hörmətli həmkarlar," / "Dear team," when no name is known), one line on who Tural is, a sincere word about what they have achieved, and a thank-you at the end.
@@ -105,8 +106,9 @@ First emails to companies Tural doesn't know yet. He sends every one himself.
 - **No data in a first email:** never ask for data at first contact. The free mini-analysis is offered only after a first conversation, under an NDA, with item codes and monthly quantities only (no customer names or prices).
 - **Seminars:** free seminars are only for groups (associations, chambers, trade houses): 30 minutes online, built on a made-up example, where attendees fill in their own numbers privately and share nothing.
 - **Subject:** short and specific to them, for example "Karton qutu: hansı müştəri marjanı azaldır?" or "Surge: which markets really pay back?". No "Partnership opportunity", no capitals, no exclamation marks.
-- **Addresses:** only general business addresses (info@, sales@, office@) published on the company's own website or an official listing (a government agency, chamber or trade-fair page, such as the Economic Zones Development Agency's resident list at economiczones.gov.az/en/rezidentler), with a note of where each was found. Never guess an address, never use a personal one, and never take one from contact-data sites or bought lists.
-- **Pace:** 20 to 25 new emails a day (Tural's decision, from 2 December 2026), each sent on its own (never in CC or BCC) and spaced a few minutes apart from 10:00 Baku time. If bounces or spam complaints appear, slow down. One reminder after 7 days in the same thread, then stop. Anyone who says no is never written to again.
+- **Addresses:** only general business addresses (info@, sales@, office@) published on the company's own website or an official listing (a government agency, chamber, stock-exchange disclosure or trade-fair page), with a note of where each was found. Never guess an address, never use a personal one, and never take one from contact-data sites or bought lists.
+- **Sources (Tural's rule from 3 December 2026):** always use better and newer sources. Prefer the address on the company's own site; use an official listing only when it is recent (older lists, such as the Economic Zones resident list, produced bounces). Check the company is still operating, write only about recent, confirmed news, and never call something "planned" unless the source says so this year.
+- **Pace:** up to 40 new emails a day across Azerbaijan, the UAE, Poland and Türkiye (Tural's decision, from 3 December 2026), each sent on its own (never in CC or BCC) and spaced a few minutes apart from 10:00 Baku time (Polish companies from 10:00 Warsaw time). The mailbox is checked three times each working day, around 10:00, 13:00 and 16:00 Warsaw time. If 3 or more emails bounce in a day, consider going back to 30. One reminder after 7 days in the same thread, then stop. Anyone who says no is never written to again.
 
 Azerbaijani ending:
 
@@ -116,6 +118,17 @@ Bu mövzu sizin üçün aktual deyilsə, sadəcə bildirin, bir daha narahat etm
 Hörmətlə,
 Tural Bayramlı
 Təsisçi, Meridel Advisory
+merideladvisory.com
+```
+
+Turkish ending:
+
+```
+Bu konu sizin için güncel değilse lütfen bildirin, bir daha rahatsız etmem. Zaman ayırdığınız için teşekkür ederim.
+
+Saygılarımla,
+Tural Bayramlı
+Kurucu, Meridel Advisory
 merideladvisory.com
 ```
 

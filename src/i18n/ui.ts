@@ -34,6 +34,8 @@ export type Service = {
 type Mode = { key: 'sea-river' | 'rail' | 'road' | 'warehouse'; title: string; text: string };
 type Step = { title: string; text: string };
 type Engagement = { title: string; length: string; text: string };
+type Market = { name: string; text: string };
+type Starter = { title: string; tag: string; text: string };
 
 export interface Dict {
   htmlLang: string;
@@ -65,6 +67,10 @@ export interface Dict {
     servicesTitle: string;
     servicesLead: string;
     servicesMore: string;
+    marketsTitle: string;
+    marketsLead: string;
+    marketsNote: string;
+    markets: Market[];
     mapTitle: string;
     mapLead: string;
     lanes: { middle: string; south: string; europe: string };
@@ -96,6 +102,7 @@ export interface Dict {
   deliverablesLabel: string;
   steps: Step[];
   engagements: Engagement[];
+  start: { title: string; lead: string; items: Starter[] };
   servicesPage: {
     title: string;
     description: string;
@@ -222,10 +229,10 @@ const en: Dict = {
   home: {
     title: 'Meridel Advisory | Supply chain and logistics consulting',
     description:
-      'Supply chain consulting from Warsaw and Baku. We design transport corridors, warehouse networks and inventory policies, measure cost to serve and logistics emissions, and build the dashboards to run them, from Europe to Asia and the Gulf.',
+      'Supply chain consulting from Warsaw and Baku for companies in Azerbaijan, the UAE, Poland and Türkiye. We find where logistics eats your margin, starting with cost to serve, and build the models behind stock, warehouse location, transport and emissions decisions.',
     h1: 'We find your position. Together, we chart the course.',
     lead:
-      'Meridel Advisory is a supply chain consultancy. We build the models behind better logistics decisions: which corridor and transport mode, where to hold stock, what each customer really costs to serve, and how much carbon your freight emits.',
+      'Meridel Advisory is a supply chain consultancy. We find where logistics eats your margin and fix it, starting with cost to serve, then build the models behind your next decisions: stock, warehouse location, routes and freight emissions.',
     ctaPrimary: 'Book a free call',
     ctaSecondary: 'See our services',
     adviseTitle: 'We design how your goods move. We do not move them.',
@@ -234,6 +241,16 @@ const en: Dict = {
     servicesTitle: 'What we work on',
     servicesLead: 'Six areas, one method: get the facts straight, model the options, recommend one direction.',
     servicesMore: 'All services in detail',
+    marketsTitle: 'Who we work with',
+    marketsLead:
+      'Distributors, wholesalers, retail chains, e-commerce sellers, food producers and manufacturers: any company where logistics is a big cost or a daily headache.',
+    marketsNote: 'Trading across borders is a plus, never a requirement.',
+    markets: [
+      { name: 'Azerbaijan', text: 'From Baku, in person or online, in Azerbaijani or English.' },
+      { name: 'United Arab Emirates', text: 'Online, in English.' },
+      { name: 'Poland', text: 'From Warsaw, in person or online, in English.' },
+      { name: 'Türkiye', text: 'Online, in Turkish or English.' },
+    ],
     mapTitle: 'From Europe to China and the Gulf, through the Caucasus and Central Asia',
     mapLead:
       'We work along the trade routes that connect Europe with Türkiye, the Caucasus, the Caspian, Central Asia, China and the Gulf. We know the operators and carriers on them, so every option we model is one you can actually book.',
@@ -286,7 +303,7 @@ const en: Dict = {
     videoPause: 'Pause background video',
     videoPlay: 'Play background video',
     bandText: 'Every container, ship and truck is a line in your data. We turn those lines into decisions.',
-    bandCta: 'Start with a free 30-minute call.',
+    bandCta: 'Start with a free 20-minute call.',
   },
   modes: [
     {
@@ -312,27 +329,28 @@ const en: Dict = {
   ],
   services: [
     {
-      id: 'transport',
-      tab: 'Transport',
-      title: 'Transport and corridors',
-      text: 'Which route and which mode: sea, river, rail, road or a combination. We compare corridors and carriers on landed cost, transit time, reliability and risk, then help you tender.',
+      id: 'cost-to-serve',
+      tab: 'Cost to serve',
+      title: 'Cost to serve',
+      text: 'The real profit of each customer, product and channel after order handling, warehousing, transport, returns and payment terms.',
       questions: [
-        'Is the Middle Corridor faster and cheaper than sea for our flows?',
-        'Full truckload, groupage, rail or river: which fits each lane?',
-        'Are we paying the right freight rates, and which lanes should we re-tender?',
+        'Which customers cost more than they earn?',
+        'What minimum order or delivery terms would fix it?',
+        'Where should we price by service level?',
       ],
       deliverables: [
-        'Corridor and mode comparison on cost, time and risk',
-        'Carrier shortlist, tender pack and scorecards',
-        'Freight invoice audit against contracted rates',
+        'Cost-to-serve model by customer, product and route',
+        'Profitability map with ranked actions',
+        'Pricing and service-policy options',
       ],
     },
     {
       id: 'network',
       tab: 'Warehouses',
       title: 'Networks and warehouses',
-      text: 'Where your warehouses should be, how many you need and which flows go through them. We model demand, transport cost and service, and test each option.',
+      text: 'Where your warehouses, hubs and depots should be, how many you need and which flows go through them. We start from the centre of gravity, where demand really sits once each customer is weighted by volume, then test your real candidate sites on transport cost and delivery time.',
       questions: [
+        'Is our warehouse in the right place for where our customers really are?',
         'Where should our next warehouse be?',
         'Should we serve this region ourselves or through a 3PL?',
         'Is our space in the right place for where demand is going?',
@@ -360,19 +378,19 @@ const en: Dict = {
       ],
     },
     {
-      id: 'cost-to-serve',
-      tab: 'Cost to serve',
-      title: 'Cost to serve',
-      text: 'The real profit of each customer, product and channel after order handling, warehousing, transport, returns and payment terms.',
+      id: 'transport',
+      tab: 'Transport',
+      title: 'Transport and corridors',
+      text: 'Which route and which mode: sea, river, rail, road or a combination. We compare corridors and carriers on landed cost, transit time, reliability and risk, then help you tender.',
       questions: [
-        'Which customers cost more than they earn?',
-        'What minimum order or delivery terms would fix it?',
-        'Where should we price by service level?',
+        'Is the Middle Corridor faster and cheaper than sea for our flows?',
+        'Full truckload, groupage, rail or river: which fits each lane?',
+        'Are we paying the right freight rates, and which lanes should we re-tender?',
       ],
       deliverables: [
-        'Cost-to-serve model by customer, product and route',
-        'Profitability map with ranked actions',
-        'Pricing and service-policy options',
+        'Corridor and mode comparison on cost, time and risk',
+        'Carrier shortlist, tender pack and scorecards',
+        'Freight invoice audit against contracted rates',
       ],
     },
     {
@@ -426,9 +444,9 @@ const en: Dict = {
   ],
   engagements: [
     {
-      title: 'Corridor and mode study',
+      title: 'Cost-to-serve review',
       length: '4–6 weeks',
-      text: 'Routes and modes for a flow compared on landed cost, transit time, reliability and CO₂e, with operators who can run them.',
+      text: 'Profit by customer, product and channel after logistics cost, with a ranked list of actions.',
     },
     {
       title: 'Warehouse location study',
@@ -441,9 +459,9 @@ const en: Dict = {
       text: 'ABC-XYZ analysis of your range, with safety stock and reorder rules for every segment.',
     },
     {
-      title: 'Cost-to-serve review',
+      title: 'Corridor and mode study',
       length: '4–6 weeks',
-      text: 'Profit by customer, product and channel after logistics cost, with a ranked list of actions.',
+      text: 'Routes and modes for a flow compared on landed cost, transit time, reliability and CO₂e, with operators who can run them.',
     },
     {
       title: 'Logistics carbon footprint',
@@ -456,12 +474,48 @@ const en: Dict = {
       text: 'A KPI framework and a live dashboard in your tool of choice, handed over with a workshop for your team.',
     },
   ],
+  start: {
+    title: 'Ways to start',
+    lead: 'Small, fixed pieces of work that each answer one question quickly. A good first step before a larger project.',
+    items: [
+      {
+        title: 'Cost-to-serve snapshot',
+        tag: 'Our core offer',
+        text: 'Which customers, products and channels lose money once delivery, warehousing and service costs are counted.',
+      },
+      {
+        title: 'Warehouse location check',
+        tag: 'Fixed fee',
+        text: 'Where a warehouse, hub or depot should sit, found from your customers weighted by volume, with your real candidate sites compared on transport cost and delivery time. It needs only delivery addresses, or just towns, and volumes.',
+      },
+      {
+        title: 'Stock health check',
+        tag: 'Fixed fee',
+        text: 'An ABC-XYZ and safety stock review that shows where cash is stuck in stock and where you risk running out.',
+      },
+      {
+        title: 'Logistics cost check',
+        tag: 'Fixed fee',
+        text: 'Cost per order, per drop and per delivery route, and where each of them can come down.',
+      },
+      {
+        title: 'Mini-analysis of your range',
+        tag: 'Free',
+        text: 'After a first conversation, and under an NDA, send 12 months of sales by item: item codes and monthly quantities only, no customer names or prices. Within 5 days we send back an ABC-XYZ chart and three findings.',
+      },
+      {
+        title: 'Seminar for associations',
+        tag: 'Free, for groups',
+        text: 'For associations, chambers and trade houses: 30 minutes online, built on a made-up example. Attendees work with their own numbers privately and share nothing.',
+      },
+    ],
+  },
   servicesPage: {
     title: 'Services | Meridel Advisory',
     description:
-      'Supply chain and logistics consulting: transport and corridors, warehouse networks, inventory and ABC-XYZ analysis, cost to serve, logistics emissions, data analysis and dashboards.',
+      'Supply chain and logistics consulting: cost to serve, warehouse location and networks, inventory and ABC-XYZ analysis, transport and corridors, logistics emissions, data analysis and dashboards.',
     h1: 'Services',
-    lead: 'We build the models behind supply chain and logistics decisions. Each engagement ends with one clear recommendation and tools your team keeps using.',
+    lead: 'We find where logistics eats your margin and fix it, starting with cost to serve. Each engagement ends with one clear recommendation and tools your team keeps using.',
     independentTitle: 'Independent by design',
     independentText:
       'We do not sell freight, storage or software. That is what lets us compare every option honestly, and it is why our recommendations hold up when finance and operations look at them together.',
@@ -600,7 +654,7 @@ const en: Dict = {
     h1: 'About us',
     lead: 'A meridian is the line navigators use to fix their position. We do the same for your supply chain: establish where you stand, then set a clear direction.',
     bio: [
-      'Meridel Advisory is a small, independent team of supply chain, finance and data specialists. We work from Warsaw and Baku with companies that trade across Europe, the Caucasus, Central Asia, China and the Gulf.',
+      'Meridel Advisory is a small, independent team of supply chain, finance and data specialists. We work from Warsaw and Baku with companies in Azerbaijan, the UAE, Poland and Türkiye, wherever logistics is a big cost, and with those that trade across Europe, the Caucasus, Central Asia, China and the Gulf.',
       'We built our experience inside international companies in Poland and Azerbaijan: in banking, healthcare and medical products, retail, building materials manufacturing, and on-demand delivery and ride-hailing. That is where we learned how logistics, cost and service decisions are really made, and what it takes for a model to be used after the consultants leave.',
       'Our work covers logistics network and cost-to-serve models, inventory risk simulations, warehouse location studies, logistics carbon emission calculations, delivery performance analytics and the dashboards that track them. Together these models have delivered over €700,000 in annual savings across Benelux, DACH, Iberia, Italy and the wider EMEA region.',
       'Because our background is in finance as well as operations, every recommendation we make is tied to the profit and loss statement, not only to operational metrics.',
@@ -637,8 +691,8 @@ const en: Dict = {
   },
   contact: {
     title: 'Contact | Meridel Advisory',
-    description: 'Book a free 30-minute call with Meridel Advisory.',
-    h1: 'Start with a 30-minute call',
+    description: 'Book a free 20-minute call with Meridel Advisory.',
+    h1: 'Start with a 20-minute call',
     lead: 'Tell us what you are trying to decide. The first call is free, and if we are not the right fit, we will say so.',
     emailLabel: 'Email us',
     whatTitle: 'Useful to include',
@@ -648,7 +702,8 @@ const en: Dict = {
       'Any deadline you are working to',
     ],
     locationTitle: 'Where we are',
-    location: 'Warsaw, Poland and Baku, Azerbaijan. Meetings in person or online.',
+    location:
+      'Warsaw, Poland and Baku, Azerbaijan. We work with companies in Azerbaijan, the UAE, Poland and Türkiye. Meetings in person or online.',
     linkedinLabel: 'Tural Bayramli on LinkedIn',
   },
   cta: {
@@ -688,10 +743,10 @@ const az: Dict = {
   home: {
     title: 'Meridel Advisory | Təchizat zənciri və logistika üzrə konsaltinq',
     description:
-      'Varşava və Bakıdan təchizat zənciri üzrə konsaltinq. Daşıma dəhlizlərini, anbar şəbəkələrini və ehtiyat siyasətini qurur, xidmət xərcini və logistika emissiyalarını ölçür, onları idarə etmək üçün panellər hazırlayırıq: Avropadan Asiyaya və Körfəzə qədər.',
+      'Varşava və Bakıdan Azərbaycan, BƏƏ, Polşa və Türkiyədəki şirkətlər üçün təchizat zənciri üzrə konsaltinq. Logistikanın mənfəətinizi harada azaltdığını xidmət xərcindən başlayaraq tapır, ehtiyat, anbar yeri, daşıma və emissiya qərarlarının arxasındakı modelləri qururuq.',
     h1: 'Mövqeyinizi müəyyən edirik. İstiqaməti birlikdə qururuq.',
     lead:
-      'Meridel Advisory təchizat zənciri üzrə konsaltinq şirkətidir. Daha yaxşı logistika qərarlarının arxasındakı modelləri qururuq: hansı dəhliz və daşıma növü, ehtiyatı harada saxlamaq, hər müştəriyə xidmətin real xərci və yüklərinizin nə qədər karbon atdığı.',
+      'Meridel Advisory təchizat zənciri üzrə konsaltinq şirkətidir. Logistikanın mənfəətinizi harada azaltdığını xidmət xərcindən başlayaraq tapıb düzəldirik, sonra növbəti qərarlarınız üçün modellər qururuq: ehtiyat, anbar yeri, marşrutlar və yük emissiyaları.',
     ctaPrimary: 'Ödənişsiz görüş təyin edin',
     ctaSecondary: 'Xidmətlərimizə baxın',
     adviseTitle: 'Yüklərinizin necə hərəkət edəcəyini biz qururuq. Daşımanı isə biz etmirik.',
@@ -700,6 +755,16 @@ const az: Dict = {
     servicesTitle: 'Nə üzərində işləyirik',
     servicesLead: 'Altı sahə, bir metod: faktları dəqiqləşdiririk, variantları modelləşdiririk, bir istiqamət tövsiyə edirik.',
     servicesMore: 'Bütün xidmətlər ətraflı',
+    marketsTitle: 'Kimlərlə işləyirik',
+    marketsLead:
+      'Distribyutorlar, topdan satış şirkətləri, pərakəndə şəbəkələr, onlayn satıcılar, qida istehsalçıları və istehsal müəssisələri: logistikanın böyük xərc və ya gündəlik baş ağrısı olduğu istənilən şirkət.',
+    marketsNote: 'Ölkələr arası ticarət üstünlükdür, amma şərt deyil.',
+    markets: [
+      { name: 'Azərbaycan', text: 'Bakıdan, əyani və ya onlayn, Azərbaycan və ya ingilis dilində.' },
+      { name: 'Birləşmiş Ərəb Əmirlikləri', text: 'Onlayn, ingilis dilində.' },
+      { name: 'Polşa', text: 'Varşavadan, əyani və ya onlayn, ingilis dilində.' },
+      { name: 'Türkiyə', text: 'Onlayn, türk və ya ingilis dilində.' },
+    ],
     mapTitle: 'Avropadan Çinə və Körfəzə, Qafqaz və Mərkəzi Asiya üzərindən',
     mapLead:
       'Avropanı Türkiyə, Qafqaz, Xəzər, Mərkəzi Asiya, Çin və Körfəzlə birləşdirən ticarət yolları üzərində işləyirik. Bu yollardakı operatorları və daşıyıcıları tanıyırıq, ona görə modelləşdirdiyimiz hər variant real olaraq sifariş verə biləcəyiniz variantdır.',
@@ -752,7 +817,7 @@ const az: Dict = {
     videoPause: 'Fon videosunu dayandırın',
     videoPlay: 'Fon videosunu oynadın',
     bandText: 'Hər konteyner, gəmi və yük maşını məlumatlarınızda bir sətirdir. Biz bu sətirləri qərarlara çeviririk.',
-    bandCta: 'Ödənişsiz 30 dəqiqəlik görüşlə başlayın.',
+    bandCta: 'Ödənişsiz 20 dəqiqəlik görüşlə başlayın.',
   },
   modes: [
     {
@@ -778,27 +843,28 @@ const az: Dict = {
   ],
   services: [
     {
-      id: 'transport',
-      tab: 'Daşıma',
-      title: 'Daşıma və dəhlizlər',
-      text: 'Hansı marşrut və hansı daşıma növü: dəniz, çay, dəmir yolu, avtomobil yolu və ya onların birləşməsi. Dəhlizləri və daşıyıcıları çatdırılmış xərc, yolda keçən vaxt, etibarlılıq və risk baxımından müqayisə edir, sonra tender keçirməyə kömək edirik.',
+      id: 'cost-to-serve',
+      tab: 'Xidmət xərci',
+      title: 'Xidmət xərci',
+      text: 'Sifarişlərin emalı, anbar, daşıma, qaytarmalar və ödəniş şərtlərindən sonra hər müştərinin, məhsulun və kanalın real mənfəəti.',
       questions: [
-        'Yüklərimiz üçün Orta Dəhliz dənizdən daha sürətli və ucuzdurmu?',
-        'Tam yük, yığma yük, dəmir yolu, yoxsa çay: hər marşruta hansı uyğundur?',
-        'Daşımaya düzgün tarif ödəyirikmi və hansı marşrutları yenidən tenderə çıxarmalıyıq?',
+        'Hansı müştərilər gətirdiyindən çox xərc yaradır?',
+        'Hansı minimum sifariş və ya çatdırılma şərtləri bunu düzəldər?',
+        'Harada xidmət səviyyəsinə görə qiymət qoymalıyıq?',
       ],
       deliverables: [
-        'Dəhliz və daşıma növlərinin xərc, vaxt və risk üzrə müqayisəsi',
-        'Daşıyıcıların qısa siyahısı, tender paketi və reytinqlər',
-        'Hesab-fakturaların müqavilə tarifləri ilə auditi',
+        'Müştəri, məhsul və marşrut üzrə xidmət xərci modeli',
+        'Prioritetə görə sıralanmış addımlarla gəlirlilik xəritəsi',
+        'Qiymət və xidmət siyasəti variantları',
       ],
     },
     {
       id: 'network',
       tab: 'Anbarlar',
       title: 'Şəbəkələr və anbarlar',
-      text: 'Anbarlarınız harada olmalıdır, neçəsi lazımdır və hansı axınlar onlardan keçməlidir. Tələbi, daşıma xərcini və xidmət səviyyəsini modelləşdirir, hər variantı yoxlayırıq.',
+      text: 'Anbarlarınız, hablarınız və depolarınız harada olmalıdır, neçəsi lazımdır və hansı axınlar onlardan keçməlidir. Ağırlıq mərkəzindən başlayırıq: hər müştəri həcminə görə nəzərə alınanda tələbin əslində harada cəmləşdiyi. Sonra real namizəd yerləri daşıma xərci və çatdırılma vaxtı üzrə yoxlayırıq.',
       questions: [
+        'Anbarımız müştərilərimizin əslində olduğu yerə uyğun yerləşirmi?',
         'Növbəti anbarımız harada olmalıdır?',
         'Bu regiona özümüz, yoxsa 3PL vasitəsilə xidmət göstərməliyik?',
         'Anbar sahəmiz tələbin getdiyi istiqamətdə yerləşirmi?',
@@ -826,19 +892,19 @@ const az: Dict = {
       ],
     },
     {
-      id: 'cost-to-serve',
-      tab: 'Xidmət xərci',
-      title: 'Xidmət xərci',
-      text: 'Sifarişlərin emalı, anbar, daşıma, qaytarmalar və ödəniş şərtlərindən sonra hər müştərinin, məhsulun və kanalın real mənfəəti.',
+      id: 'transport',
+      tab: 'Daşıma',
+      title: 'Daşıma və dəhlizlər',
+      text: 'Hansı marşrut və hansı daşıma növü: dəniz, çay, dəmir yolu, avtomobil yolu və ya onların birləşməsi. Dəhlizləri və daşıyıcıları çatdırılmış xərc, yolda keçən vaxt, etibarlılıq və risk baxımından müqayisə edir, sonra tender keçirməyə kömək edirik.',
       questions: [
-        'Hansı müştərilər gətirdiyindən çox xərc yaradır?',
-        'Hansı minimum sifariş və ya çatdırılma şərtləri bunu düzəldər?',
-        'Harada xidmət səviyyəsinə görə qiymət qoymalıyıq?',
+        'Yüklərimiz üçün Orta Dəhliz dənizdən daha sürətli və ucuzdurmu?',
+        'Tam yük, yığma yük, dəmir yolu, yoxsa çay: hər marşruta hansı uyğundur?',
+        'Daşımaya düzgün tarif ödəyirikmi və hansı marşrutları yenidən tenderə çıxarmalıyıq?',
       ],
       deliverables: [
-        'Müştəri, məhsul və marşrut üzrə xidmət xərci modeli',
-        'Prioritetə görə sıralanmış addımlarla gəlirlilik xəritəsi',
-        'Qiymət və xidmət siyasəti variantları',
+        'Dəhliz və daşıma növlərinin xərc, vaxt və risk üzrə müqayisəsi',
+        'Daşıyıcıların qısa siyahısı, tender paketi və reytinqlər',
+        'Hesab-fakturaların müqavilə tarifləri ilə auditi',
       ],
     },
     {
@@ -892,9 +958,9 @@ const az: Dict = {
   ],
   engagements: [
     {
-      title: 'Dəhliz və daşıma növü tədqiqatı',
+      title: 'Xidmət xərcinin təhlili',
       length: '4–6 həftə',
-      text: 'Bir axın üçün marşrut və daşıma növlərinin çatdırılmış xərc, vaxt, etibarlılıq və CO₂e üzrə müqayisəsi, onları icra edə biləcək operatorlarla.',
+      text: 'Logistika xərcləri nəzərə alınmaqla müştəri, məhsul və kanal üzrə mənfəət və prioritetə görə sıralanmış addımlar.',
     },
     {
       title: 'Anbar yeri tədqiqatı',
@@ -907,9 +973,9 @@ const az: Dict = {
       text: 'Çeşidinizin ABC-XYZ təhlili, hər seqment üçün sığorta ehtiyatı və sifariş qaydaları ilə.',
     },
     {
-      title: 'Xidmət xərcinin təhlili',
+      title: 'Dəhliz və daşıma növü tədqiqatı',
       length: '4–6 həftə',
-      text: 'Logistika xərcləri nəzərə alınmaqla müştəri, məhsul və kanal üzrə mənfəət və prioritetə görə sıralanmış addımlar.',
+      text: 'Bir axın üçün marşrut və daşıma növlərinin çatdırılmış xərc, vaxt, etibarlılıq və CO₂e üzrə müqayisəsi, onları icra edə biləcək operatorlarla.',
     },
     {
       title: 'Logistikanın karbon izi',
@@ -922,12 +988,48 @@ const az: Dict = {
       text: 'Seçdiyiniz alətdə KPI sistemi və canlı panel, komandanız üçün seminarla birlikdə təhvil verilir.',
     },
   ],
+  start: {
+    title: 'Necə başlamaq olar',
+    lead: 'Hər biri bir suala tez cavab verən kiçik, həcmi əvvəlcədən müəyyən işlər. Böyük layihədən əvvəl yaxşı ilk addım.',
+    items: [
+      {
+        title: 'Xidmət xərcinə qısa baxış',
+        tag: 'Əsas təklifimiz',
+        text: 'Çatdırılma, anbar və xidmət xərcləri hesablananda hansı müştərilərin, məhsulların və kanalların zərərə işlədiyini göstəririk.',
+      },
+      {
+        title: 'Anbar yerinin yoxlanması',
+        tag: 'Sabit ödəniş',
+        text: 'Anbarın, habın və ya deponun harada olmalı olduğunu müştərilərinizin həcminə görə tapır, real namizəd yerləri daşıma xərci və çatdırılma vaxtı üzrə müqayisə edirik. Yalnız çatdırılma ünvanları (və ya sadəcə şəhərlər) və həcmlər lazımdır.',
+      },
+      {
+        title: 'Ehtiyatın sağlamlıq yoxlaması',
+        tag: 'Sabit ödəniş',
+        text: 'ABC-XYZ və sığorta ehtiyatı təhlili: pulun ehtiyatda harada ilişib qaldığını və malın harada qurtara biləcəyini göstərir.',
+      },
+      {
+        title: 'Logistika xərclərinin yoxlanması',
+        tag: 'Sabit ödəniş',
+        text: 'Sifariş, boşaltma nöqtəsi və çatdırılma marşrutu başına xərc və hər birinin harada azala biləcəyi.',
+      },
+      {
+        title: 'Çeşidinizin mini-təhlili',
+        tag: 'Ödənişsiz',
+        text: 'İlk söhbətdən sonra, NDA əsasında, məhsullar üzrə 12 aylıq satışı göndərin: yalnız məhsul kodları və aylıq miqdarlar, müştəri adları və qiymətlər olmadan. 5 gün ərzində ABC-XYZ qrafikini və üç nəticəni göndəririk.',
+      },
+      {
+        title: 'Assosiasiyalar üçün seminar',
+        tag: 'Ödənişsiz, qruplar üçün',
+        text: 'Assosiasiyalar, palatalar və ticarət evləri üçün: 30 dəqiqə onlayn, uydurma nümunə üzərində. İştirakçılar öz rəqəmləri ilə fərdi işləyir və heç nə paylaşmırlar.',
+      },
+    ],
+  },
   servicesPage: {
     title: 'Xidmətlər | Meridel Advisory',
     description:
-      'Təchizat zənciri və logistika üzrə konsaltinq: daşıma və dəhlizlər, anbar şəbəkələri, ehtiyat və ABC-XYZ təhlili, xidmət xərci, logistika emissiyaları, məlumat təhlili və panellər.',
+      'Təchizat zənciri və logistika üzrə konsaltinq: xidmət xərci, anbar yeri və şəbəkələr, ehtiyat və ABC-XYZ təhlili, daşıma və dəhlizlər, logistika emissiyaları, məlumat təhlili və panellər.',
     h1: 'Xidmətlər',
-    lead: 'Təchizat zənciri və logistika qərarlarının arxasındakı modelləri qururuq. Hər layihə bir aydın tövsiyə və komandanızın istifadə etməyə davam edəcəyi alətlərlə bitir.',
+    lead: 'Logistikanın mənfəətinizi harada azaltdığını tapır və bunu düzəldirik, xidmət xərcindən başlayaraq. Hər layihə bir aydın tövsiyə və komandanızın istifadə etməyə davam edəcəyi alətlərlə bitir.',
     independentTitle: 'Müstəqil yanaşma',
     independentText:
       'Daşıma, anbar xidməti və ya proqram təminatı satmırıq. Məhz buna görə hər variantı obyektiv müqayisə edə bilirik və tövsiyələrimiz maliyyə ilə əməliyyat birlikdə baxanda da özünü doğruldur.',
@@ -1066,7 +1168,7 @@ const az: Dict = {
     h1: 'Haqqımızda',
     lead: 'Meridian dənizçilərin öz mövqelərini müəyyən etmək üçün istifadə etdiyi xətdir. Biz də təchizat zənciriniz üçün eyni şeyi edirik: harada dayandığınızı dəqiqləşdirir, sonra aydın istiqamət təyin edirik.',
     bio: [
-      'Meridel Advisory təchizat zənciri, maliyyə və məlumat üzrə mütəxəssislərdən ibarət kiçik, müstəqil komandadır. Varşava və Bakıdan Avropa, Qafqaz, Mərkəzi Asiya, Çin və Körfəz arasında ticarət edən şirkətlərlə işləyirik.',
+      'Meridel Advisory təchizat zənciri, maliyyə və məlumat üzrə mütəxəssislərdən ibarət kiçik, müstəqil komandadır. Varşava və Bakıdan Azərbaycan, BƏƏ, Polşa və Türkiyədə logistikanın böyük xərc olduğu şirkətlərlə, həmçinin Avropa, Qafqaz, Mərkəzi Asiya, Çin və Körfəz arasında ticarət edən şirkətlərlə işləyirik.',
       'Təcrübəmizi Polşa və Azərbaycanda beynəlxalq şirkətlərin daxilində qazanmışıq: bankçılıq, səhiyyə və tibbi məhsullar, pərakəndə satış, tikinti materialları istehsalı, sifarişlə çatdırılma və taksi xidmətləri. Logistika, xərc və xidmət qərarlarının əslində necə verildiyini və modelin məsləhətçilər gedəndən sonra da istifadə olunması üçün nə lazım olduğunu orada öyrənmişik.',
       'İşimizə logistika şəbəkəsi və xidmət xərci modelləri, ehtiyat risklərinin simulyasiyası, anbar yerləşdirmə tədqiqatları, logistika karbon emissiyalarının hesablanması, çatdırılma performansı analitikası və bunları izləyən panellər daxildir. Bu modellər birlikdə Benilüks, DACH, İberiya, İtaliya və daha geniş EMEA regionunda illik 700 000 avrodan çox qənaət gətirib.',
       'Təcrübəmiz həm maliyyə, həm də əməliyyat sahəsində olduğuna görə hər tövsiyəmiz yalnız əməliyyat göstəriciləri ilə deyil, mənfəət və zərər hesabatı ilə də əlaqələndirilir.',
@@ -1103,8 +1205,8 @@ const az: Dict = {
   },
   contact: {
     title: 'Əlaqə | Meridel Advisory',
-    description: 'Meridel Advisory ilə ödənişsiz 30 dəqiqəlik görüş təyin edin.',
-    h1: '30 dəqiqəlik görüşlə başlayın',
+    description: 'Meridel Advisory ilə ödənişsiz 20 dəqiqəlik görüş təyin edin.',
+    h1: '20 dəqiqəlik görüşlə başlayın',
     lead: 'Nəyə qərar vermək istədiyinizi bizə yazın. İlk görüş ödənişsizdir; uyğun tərəfdaş olmasaq, bunu açıq deyəcəyik.',
     emailLabel: 'Bizə yazın',
     whatTitle: 'Yazmağınız faydalı olar',
@@ -1114,7 +1216,8 @@ const az: Dict = {
       'Əgər varsa, son tarix',
     ],
     locationTitle: 'Harada yerləşirik',
-    location: 'Varşava, Polşa və Bakı, Azərbaycan. Görüşlər əyani və ya onlayn.',
+    location:
+      'Varşava, Polşa və Bakı, Azərbaycan. Azərbaycan, BƏƏ, Polşa və Türkiyədəki şirkətlərlə işləyirik. Görüşlər əyani və ya onlayn.',
     linkedinLabel: 'Tural Bayramli LinkedIn-də',
   },
   cta: {

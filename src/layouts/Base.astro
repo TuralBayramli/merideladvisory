@@ -66,7 +66,15 @@ const org = {
   email: EMAIL,
   sameAs: SOCIAL.map((s) => s.href),
   description: d.home.description,
-  areaServed: ['Europe', 'Caucasus', 'Central Asia', 'China'],
+  areaServed: [
+    { '@type': 'Country', name: 'Azerbaijan' },
+    { '@type': 'Country', name: 'United Arab Emirates' },
+    { '@type': 'Country', name: 'Poland' },
+    { '@type': 'Country', name: 'Türkiye' },
+    'Europe',
+    'Caucasus',
+    'Central Asia',
+  ],
   address: [
     { '@type': 'PostalAddress', addressLocality: 'Warsaw', addressCountry: 'PL' },
     { '@type': 'PostalAddress', addressLocality: 'Baku', addressCountry: 'AZ' },
