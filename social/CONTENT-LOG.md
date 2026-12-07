@@ -4,6 +4,11 @@ Everything already published on the company accounts, newest first. Add a line f
 
 | Date | Channel | Format | Topic | Headline |
 |---|---|---|---|---|
+| 2026-12-11 (planned) | Instagram, LinkedIn | Photo post | Logistics emissions: freight CO₂ baseline (tonne-km × factor, ISO 14083, GLEC) | "Müştəri daşımaların CO₂ hesabatını istəsə, hazırsınız?" / "If a customer asks for your freight CO₂, are you ready?" |
+| 2026-12-10 (planned) | Instagram Stories | Story frame (question sticker) | Teaser for the freight CO₂ post | "Müştəriniz daşımaların CO₂ hesabatını istəyibmi?" / "Has a customer asked you for the CO₂ of your shipments?" |
+| 2026-12-09 (planned) | Instagram, LinkedIn | Chart post | Dead stock: holding cost of unsold stock (example 100,000 at ≈25% a year) | "Satılmayan mal anbarda pulsuz yatmır." / "Stock that does not sell is not free to keep." |
+| 2026-12-08 (planned) | Instagram Stories | Story frame (poll sticker) | Dead stock question, teaser for Wednesday | "Anbarınızda altı aydır satılmayan mal varmı?" / "Any stock that has not sold for six months?" |
+| 2026-12-07 (planned) | Instagram, LinkedIn | Photo post | Freight audit: checking freight invoices against the contract (example 5 × 3,000 shipments) | "Daşıma hesablarını yoxlamadan ödəyirsiniz?" / "Paying freight invoices without checking them?" |
 | 2026-12-04 | Instagram, LinkedIn | Photo post | Landed cost by route: Middle Corridor transit-time figures (13–17 vs 47–50 days, Trend.az, Sep 2026) | "Ucuz tarif hələ ucuz yol demək deyil." / "A cheap freight rate is not a cheap route." |
 | 2026-12-03 | Instagram Stories | Story frame (question sticker) | Teaser for the route post | "Ən ucuz tarif həmişə ən ucuz yoldurmu?" / "Is the cheapest freight rate always the cheapest route?" |
 | 2026-12-02 | Instagram, LinkedIn | Photo post | Safety stock: 95% → 99% service needs ≈40% more | "Xidməti 95%-dən 99%-ə qaldırmaq ehtiyatı ≈40% artırır." / "From 95% to 99% service: about 40% more safety stock." |
@@ -20,4 +25,4 @@ Everything already published on the company accounts, newest first. Add a line f
 
 ## Topics not used yet
 
-Forecast accuracy; freight audit; automated reporting; logistics dashboards; logistics emissions (GLEC, ISO 14083); fill rate; dead stock; reorder points; EOQ; warehouse KPIs; supply chain terms; the free mini-analysis offer; the calculators.
+Forecast accuracy; automated reporting; logistics dashboards; fill rate; reorder points; EOQ; warehouse KPIs; supply chain terms; the free mini-analysis offer; the calculators.

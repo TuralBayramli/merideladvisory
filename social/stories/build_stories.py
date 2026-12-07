@@ -134,6 +134,22 @@ FRAMES = {
   <p class="hint">Marşrut seçəndə nəyə baxırsınız? Yazın.<span>What do you look at when you choose a route? Tell us.</span></p>
 </div>
 <p class="foot">merideladvisory.com</p>''',
+    'story-poll-dead-stock': f'''
+<div class="block">
+  <p class="label">Sual <span>Question</span></p>
+  <h1 class="left">Anbarınızda altı aydır satılmayan mal varmı?</h1>
+  <p class="en left">Any stock that has not sold for six months?</p>
+  <p class="hint">Sabah: belə malın ildə sizə neçəyə başa gəldiyini hesablayırıq.<span>Tomorrow: what that stock costs you each year.</span></p>
+</div>
+<p class="foot">merideladvisory.com</p>''',
+    'story-question-freight-co2': f'''
+<div class="block">
+  <p class="label">Cümə günü <span>On Friday</span></p>
+  <h1 class="left">Müştəriniz daşımaların CO₂ hesabatını istəyibmi?</h1>
+  <p class="en left">Has a customer asked you for the CO₂ of your shipments?</p>
+  <p class="hint">Hesablama necə başlayır, cümə günü göstəririk. Sualınızı yazın.<span>On Friday: where the calculation starts. Send us your question.</span></p>
+</div>
+<p class="foot">merideladvisory.com</p>''',
 }
 
 CSS = f'''

@@ -76,6 +76,40 @@ POSTS = [
         note=('Eyni marşrut, fərqli rəqəmlər. Qərarı tarifə yox, öz yüklərinizin qapıdan qapıya müddətinə və ümumi xərcinə görə verin.',
               'Same corridor, very different numbers. Decide on your own door-to-door days and total landed cost, not on the rate.'),
     ),
+    dict(
+        slug='freight-audit', photo='truck-9195241.jpg', focus=(60, 25),
+        label=('Logistika xərcləri', 'Logistics costs'),
+        head=('Daşıma hesablarını yoxlamadan ödəyirsiniz?', 'Paying freight invoices without checking them?'),
+        stats=[('01', 'Köhnə və ya səhv tarif', 'Old or wrong rate'), ('02', 'Yanacaq əlavəsində səhv', 'Fuel surcharge errors'), ('03', 'İki dəfə yazılan hesab', 'Duplicate invoices')],
+        stats_caption=('Daşıma hesablarında tez-tez rast gəlinən səhvlər', 'Common errors on freight invoices'),
+        note=('Hər hesab sətrini müqavilədəki tariflə müqayisə edin. Bir daşıyıcı və üç aylıq hesablarla başlamaq kifayətdir.',
+              'Check every invoice line against the contracted rate. One carrier and three months of invoices is enough to start.'),
+    ),
+    dict(
+        slug='dead-stock', chart=dict(
+            title=('Nümunə: 100 000 ₼-lik satılmayan mal', 'Example: 100,000 of stock that does not sell'),
+            sub=('Yığılan saxlama xərci, ₼, ildə ≈25%', 'Cumulative holding cost at about 25% a year'),
+            labels=True, bar_max=520,
+            rows=[('6 ay', '6 months', 12500, '12 500', '12,500'),
+                  ('1 il', '1 year', 25000, '25 000', '25,000'),
+                  ('2 il', '2 years', 50000, '50 000', '50,000'),
+                  ('3 il', '3 years', 75000, '75 000', '75,000')],
+        ),
+        label=('Ehtiyat', 'Inventory'),
+        head=('Satılmayan mal anbarda pulsuz yatmır.', 'Stock that does not sell is not free to keep.'),
+        stats=[],
+        note=('Kapital, anbar yeri, sığorta, xarab olma və köhnəlmə: bu xərclər hər ay yazılır, mal satılmasa da.',
+              'Capital, space, insurance, damage and ageing: these costs run every month, whether the stock sells or not.'),
+    ),
+    dict(
+        slug='freight-co2', photo='wind-5569023.jpg', focus=(50, 40),
+        label=('Logistika emissiyaları', 'Logistics emissions'),
+        head=('Müştəri daşımaların CO₂ hesabatını istəsə, hazırsınız?', 'If a customer asks for your freight CO₂, are you ready?'),
+        stats=[('01', 'Çəki, ton', 'Weight, tonnes'), ('02', 'Məsafə, km', 'Distance, km'), ('03', 'Nəqliyyat növü', 'Transport mode')],
+        stats_caption=('CO₂ bazası üçün bir illik daşımalar kifayətdir', 'One year of shipments is enough for a CO₂ baseline'),
+        note=('Tonna-kilometr × emissiya əmsalı. Hesablama ISO 14083 və GLEC Framework-ə əsaslanır.',
+              'Tonne-kilometres × emission factor, calculated under ISO 14083 and the GLEC Framework.'),
+    ),
 ]
 
 
@@ -84,6 +118,8 @@ def chart(c, az):
     e = html.escape
     title = e(c['title'][0 if az else 1]) + (f'<i>{e(c["title"][1])}</i>' if az else '')
     sub = e(c['sub'][0] + ' / ' + c['sub'][1] if az else c['sub'][1])
+    if c.get('labels'):
+        return labelled_chart(c, az, title, sub)
     top = max(pct for _, pct in c['rows'])
     unit = c['unit'][0 if az else 1]
     word = ('Sifariş', 'Order') if az else ('Order', None)
@@ -92,6 +128,22 @@ def chart(c, az):
         + (f'<small>{word[1]} {v}</small>' if word[1] else '') + '</span>'
         f'<span class="track"><i class="bar" style="width:{pct / top * 600:.0f}px"></i><b class="pct">{pct}%</b></span></li>'
         for v, pct in c['rows'])
+    return f'<div class="chart"><p class="ct">{title}</p><p class="cs">{sub}</p><ul class="bars">{rows}</ul></div>'
+
+
+def labelled_chart(c, az, title, sub):
+    """Horizontal bars with their own labels and value texts.
+
+    c['labels'] is True and each row is (label_az, label_en, value, text_az, text_en).
+    """
+    e = html.escape
+    top = max(r[2] for r in c['rows'])
+    width = c.get('bar_max', 440)
+    rows = ''.join(
+        f'<li><span class="ov">{e(la if az else le)}' + (f'<small>{e(le)}</small>' if az else '') + '</span>'
+        f'<span class="track"><i class="bar" style="width:{v / top * width:.0f}px"></i>'
+        f'<b class="pct">{e(ta if az else te)}</b></span></li>'
+        for la, le, v, ta, te in c['rows'])
     return f'<div class="chart"><p class="ct">{title}</p><p class="cs">{sub}</p><ul class="bars">{rows}</ul></div>'
 
 
