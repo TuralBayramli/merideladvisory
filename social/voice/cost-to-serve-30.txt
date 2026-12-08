@@ -4,7 +4,7 @@
 # Write numbers as words.
 # voice: en-US-AndrewMultilingualNeural
 # lang: en-US
-# rate: +6%
+# rate: +12%
 # pitch: 0%
 
 Same product. Same price. Different profit. The reason? Cost to serve.
@@ -13,6 +13,6 @@ Customer A orders once a month. Customer B orders eight times, and pays in ninet
 
 Same margin on paper. But after handling, transport and slow payment, A keeps twenty-four hundred. B loses two hundred.
 
-Don't drop customer B. Set minimum orders, fill the trucks, and price the service.
+Don't drop customer B. Set minimum orders, fill the trucks, and charge for the service.
 
 Meridel Advisory.
