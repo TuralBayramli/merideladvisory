@@ -1,0 +1,2 @@
+gemini:Iapetus (az-AZ)
+Gemini model gemini-3.1-flash-tts-preview, style: Read this aloud in Azerbaijani as a native speaker from Baku, in a calm, confident and warm voice, like a business presenter, with natural Azerbaijani stress and intonation
