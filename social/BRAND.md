@@ -82,6 +82,17 @@ Positioning everywhere: we find where logistics eats the margin and fix it, star
 
 Everything renders with Python Playwright into `social/out/` (git-ignored). New photos: find a Pexels photo ID, then run the **Fetch photos** workflow with `name|pexels-id`.
 
+## Videos
+
+Tural's standard for every new video (8 December 2026), as in `video/cost-to-serve-30.html` and `video/xidmet-xerci-30.html`:
+
+- At most 30 seconds, vertical 1080 × 1920: English for LinkedIn, Azerbaijani for Instagram and WhatsApp.
+- Always a spoken voice-over, with a calm instrumental track quietly underneath (`add_music.py --under-voice`).
+- English voice: Azure `en-US-AndrewMultilingualNeural` at rate +12%. Azerbaijani voice: Google Gemini `gemini:Charon`, with the style line in `voice/xidmet-xerci-30.txt`. Never Azure's Babek for Azerbaijani: Tural found its pronunciation and intonation poor.
+- The Gemini key is free and allows about 10 speech requests a day, one per paragraph, so keep a script to 5 paragraphs and make one voice at a time.
+- Write the script first, one paragraph per scene, numbers as words, about 60 to 70 words in English. Words, table rows and figures appear on screen when the voice says them (see `video/build_cost_to_serve_30.py`), and the voice is sped up only as much as needed to stay under 30 seconds.
+- Label example figures as examples, on screen and in the caption.
+
 ## Captions
 
 **Instagram:** Azerbaijani text first, then a line with "—", then a short English version. 3 to 6 hashtags, for example `#logistika #təchizatzənciri #anbar #supplychain #logistics`. Links aren't clickable in captions, so say "link bioda" / "link in bio".
