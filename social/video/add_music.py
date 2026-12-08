@@ -6,6 +6,9 @@ WORKDIR is the folder render.py leaves next to a video (picture.mp4 and
 timing.json). With --build, the music starts at the point where that moment of
 the track (its first build-up, in seconds) lands on the start of the second
 scene. The music fades in and out and is set to social-media loudness.
+
+With --under-voice, the voice that render.py mixed (voice.m4a in WORKDIR) is
+kept and the music goes quietly underneath it.
 """
 import argparse
 import json
@@ -15,6 +18,7 @@ from pathlib import Path
 FADE_IN = 0.8
 FADE_OUT = 3.0
 LOUDNESS = 'I=-16:TP=-1.5:LRA=11'
+BED = 'I=-31:TP=-9:LRA=11'   # music under a voice, about 15 LU below it
 
 
 def main():
@@ -23,6 +27,7 @@ def main():
     ap.add_argument('track')
     ap.add_argument('outfile')
     ap.add_argument('--build', type=float, default=None, help='seconds into the track where it builds up')
+    ap.add_argument('--under-voice', action='store_true', help='keep the voice in WORKDIR/voice.m4a and put the music under it')
     a = ap.parse_args()
 
     work = Path(a.workdir)
@@ -34,17 +39,28 @@ def main():
              f'afade=t=in:d={FADE_IN},afade=t=out:st={total - FADE_OUT:.3f}:d={FADE_OUT}')
 
     # Measure first, then set the loudness with one even gain change.
+    level = BED if a.under_voice else LOUDNESS
     log = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', a.track, '-af',
-                          f'{chain},loudnorm={LOUDNESS}:print_format=json', '-f', 'null', '-'],
+                          f'{chain},loudnorm={level}:print_format=json', '-f', 'null', '-'],
                          capture_output=True, text=True, check=True).stderr
     m = json.loads(log[log.rindex('{'):log.rindex('}') + 1])
-    norm = (f'loudnorm={LOUDNESS}:measured_I={m["input_i"]}:measured_TP={m["input_tp"]}:measured_LRA={m["input_lra"]}'
+    norm = (f'loudnorm={level}:measured_I={m["input_i"]}:measured_TP={m["input_tp"]}:measured_LRA={m["input_lra"]}'
             f':measured_thresh={m["input_thresh"]}:offset={m["target_offset"]}:linear=true')
 
     out = Path(a.outfile)
     tmp = out.with_name(out.stem + '.part.mp4')
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(work / 'picture.mp4'), '-i', a.track,
-                    '-filter_complex', f'[1:a]{chain},{norm},aresample=48000[a]',
+    if a.under_voice:
+        voice = work / 'voice.m4a'
+        if not voice.exists():
+            raise SystemExit(f'{voice} is missing: render the video with a voice first')
+        inputs = ['-i', str(work / 'picture.mp4'), '-i', a.track, '-i', str(voice)]
+        graph = (f'[1:a]{chain},{norm},aresample=48000[m];[2:a]aresample=48000[v];'
+                 '[v][m]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.84:level=false[a]')
+    else:
+        inputs = ['-i', str(work / 'picture.mp4'), '-i', a.track]
+        graph = f'[1:a]{chain},{norm},aresample=48000[a]'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inputs,
+                    '-filter_complex', graph,
                     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
                     '-shortest', '-movflags', '+faststart', str(tmp)], check=True)
     tmp.rename(out)

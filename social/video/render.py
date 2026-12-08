@@ -2,9 +2,14 @@
 
   python3 social/video/render.py stills PAGE OUTDIR t1 t2 ...
   python3 social/video/render.py video  PAGE OUTFILE [AUDIO_DIR] [--timing TIMING_JSON]
+                                         [--lead S] [--gap S] [--hold S] [--trim]
 
 --timing reuses the scene lengths of an earlier render (its timing.json), so a
 re-drawn video keeps the pacing, and the soundtrack, of the version before.
+
+--lead, --gap and --hold change the pauses around the voice (defaults 0.4, 0.3
+and 1.8 seconds below); smaller values suit short videos with a time limit.
+--trim cuts the silence the speech service leaves before and after each clip.
 
 AUDIO_DIR holds p01.mp3, p02.mp3, ... with one paragraph per scene (made by
 the "Make voiceover" workflow). Each scene is then slowed down until its
@@ -12,6 +17,7 @@ paragraph fits, and the voice is mixed in. Needs Chrome, Playwright and ffmpeg.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -42,6 +48,25 @@ def audio_length(path):
     out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(path)],
                          capture_output=True, text=True, check=True)
     return float(out.stdout.strip())
+
+
+def trim_clips(clips, work, pre=0.03, post=0.08):
+    """Copies of the clips without the silence before and after the speech."""
+    out = []
+    for c in clips:
+        log = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(c), '-af', 'silencedetect=noise=-38dB:d=0.1',
+                              '-f', 'null', '-'], capture_output=True, text=True).stderr
+        total = audio_length(c)
+        sil = list(zip([float(x) for x in re.findall(r'silence_start: ([\d.]+)', log)],
+                       [float(x) for x in re.findall(r'silence_end: ([\d.]+)', log)] + [total]))
+        on = sil[0][1] if sil and sil[0][0] < 0.01 else 0.0
+        off = sil[-1][0] if sil and sil[-1][1] >= total - 0.01 else total
+        t = work / f'trim-{c.name}'
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(c), '-af',
+                        f'atrim={max(on - pre, 0):.3f}:{min(off + post, total):.3f},asetpts=PTS-STARTPTS',
+                        '-c:a', 'libmp3lame', '-q:a', '0', str(t)], check=True)
+        out.append(t)
+    return out
 
 
 def plan(scenes, voice):
@@ -82,7 +107,7 @@ def mix_voice(clips, starts, total, outfile):
     subprocess.run(cmd, check=True)
 
 
-def video(page_path, outfile, audio_dir=None, timing=None):
+def video(page_path, outfile, audio_dir=None, timing=None, trim=False):
     outfile = Path(outfile)
     work = outfile.with_suffix('')
     os.makedirs(work, exist_ok=True)
@@ -92,6 +117,8 @@ def video(page_path, outfile, audio_dir=None, timing=None):
         clips = voice = None
         if audio_dir:
             clips = sorted(Path(audio_dir).glob('p*.mp3'))
+            if trim:
+                clips = trim_clips(clips, work)
             if len(clips) != len(scenes):
                 raise SystemExit(f'{len(clips)} voice paragraphs for {len(scenes)} scenes')
             voice = [audio_length(c) for c in clips]
@@ -146,9 +173,17 @@ if __name__ == '__main__':
         stills(sys.argv[2], sys.argv[3], sys.argv[4:])
     else:
         args = sys.argv[2:]
+        for flag, name in (('--lead', 'LEAD'), ('--gap', 'GAP'), ('--hold', 'END_HOLD')):
+            if flag in args:
+                k = args.index(flag)
+                globals()[name] = float(args[k + 1])
+                del args[k:k + 2]
+        trim = '--trim' in args
+        if trim:
+            args.remove('--trim')
         timing = None
         if '--timing' in args:
             k = args.index('--timing')
             timing = args[k + 1]
             del args[k:k + 2]
-        video(args[0], args[1], args[2] if len(args) > 2 else None, timing)
+        video(args[0], args[1], args[2] if len(args) > 2 else None, timing, trim)

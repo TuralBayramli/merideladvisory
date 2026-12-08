@@ -15,8 +15,8 @@ Vertical (1080×1920) animated videos for Instagram Reels and LinkedIn, in the s
 
 ## Making a video with a voice
 
-1. Edit or add a script in `voice/`. Keep one paragraph per scene, separated by a blank line. Write numbers as words and English names as they sound (`Meridel Ədvayzori`).
-2. Run **Actions → Make voiceover → Run workflow**. It uses the `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` repository secrets and saves MP3s in `audio/<script>/<voice>/`.
+1. Edit or add a script in `voice/`. Keep one paragraph per scene, separated by a blank line. Write numbers as words and English names as they sound (`Meridel Ədvayzori`). A script can name its own voice, language, rate and pitch in comment lines at the top (see `voice/cost-to-serve-30.txt`); without them it is read in Azerbaijani by `az-AZ-BabekNeural`.
+2. Push it to `main`: the **Make voiceover** workflow runs by itself for the scripts that changed. It can also be run by hand (**Actions → Make voiceover → Run workflow**). It uses the `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` repository secrets and saves MP3s in `audio/<script>/<voice>/`.
 3. Render, from the repository root, with Node, Python Playwright, Chrome and ffmpeg installed:
 
    ```
@@ -26,6 +26,15 @@ Vertical (1080×1920) animated videos for Instagram Reels and LinkedIn, in the s
    ```
 
 Each scene is slowed down until its paragraph fits, then the voice is mixed in at social-media loudness.
+
+For short videos with a time limit, `--trim` removes the silence around each clip and `--lead`, `--gap` and `--hold` shorten the pauses. The 30-second English video is made with:
+
+```
+python3 social/video/render.py video social/video/cost-to-serve-30.html social/out/cost-to-serve-30.mp4 social/audio/cost-to-serve-30/en-US-AndrewMultilingualNeural --trim --lead 0.3 --gap 0.2 --hold 1.9
+python3 social/video/add_music.py social/out/cost-to-serve-30 social/music/elegant.mp3 social/out/cost-to-serve-30-final.mp4 --build 16.4 --under-voice
+```
+
+`--under-voice` keeps the voice and puts the music quietly underneath it.
 
 `video/map.mjs` rebuilds the trade-lane map in `video/map.js` if the cities or routes change (`node social/video/map.mjs`).
 
