@@ -84,14 +84,19 @@ Everything renders with Python Playwright into `social/out/` (git-ignored). New 
 
 ## Videos
 
-Tural's standard for every new video (8 December 2026), as in `video/cost-to-serve-30.html` and `video/xidmet-xerci-30.html`:
+Tural's standard for every new video (8 and 9 December 2026), as in `video/ftl-ltl-en.html` and `video/ftl-ltl-az.html`:
 
-- At most 30 seconds, vertical 1080 × 1920: English for LinkedIn, Azerbaijani for Instagram and WhatsApp.
-- Always a spoken voice-over, with a calm instrumental track quietly underneath (`add_music.py --under-voice`).
+- Vertical 1080 × 1920. Make both versions of every video: English for LinkedIn, Azerbaijani for Instagram (as a Reel) and WhatsApp.
+- As long as the topic needs, usually 30 to 60 seconds. There is no 30-second limit, and the voice is not sped up.
+- Always a spoken voice-over, with a calm instrumental track quietly underneath (`add_music.py --under-voice`; `explainer.mp3` suits the illustrated videos).
 - English voice: Azure `en-US-AndrewMultilingualNeural` at rate +12%. Azerbaijani voice: Google Gemini `gemini:Charon`, with the style line in `voice/xidmet-xerci-30.txt`. Never Azure's Babek for Azerbaijani: Tural found its pronunciation and intonation poor.
-- The Gemini key is free and allows about 10 speech requests a day, one per paragraph, so keep a script to 5 paragraphs and make one voice at a time.
-- Write the script first, one paragraph per scene, numbers as words, about 60 to 70 words in English. Words, table rows and figures appear on screen when the voice says them (see `video/build_cost_to_serve_30.py`), and the voice is sped up only as much as needed to stay under 30 seconds.
-- Label example figures as examples, on screen and in the caption.
+- The Gemini key is free and allows about 10 speech requests a day (one per paragraph), so keep a script to about 5 paragraphs and make one Azerbaijani voice a day. The limit resets at midnight Pacific time (09:00 Warsaw).
+- Look: light and illustrated, not dark navy. Ivory paper, navy ink, gold for "yours", sky and grey-blue for shared or other companies, madder for cost; cartoon people, trucks and pallets drawn in the page; the series label at the top ("Supply chain explained" / "Təchizat zənciri sadə dillə").
+- Teach, don't only sell: explain one supply chain idea simply (FTL and LTL, ABC-XYZ, safety stock, reorder point, OTIF, Incoterms, cross-docking), with a worked example. The Azerbaijani audience comes first.
+- Write the script first, one paragraph per scene, numbers as words. Time the page to the voice with `video/time_to_voice.py` (see `README.md`), so words, rows and figures appear when the voice says them.
+- Label example figures as examples, on screen and in the caption. In the Azerbaijani version, use manat (AZN).
+- Every video comes with its captions: Instagram (Azerbaijani first, "—", then English) and LinkedIn (English), as below.
+- Every video also goes on the website: the matching article in `src/content/insights/en/` and `az/` (a new article if there is none) gets a 720p copy and a poster in `public/videos/` through its `video` field.
 
 ## Captions
 
@@ -102,6 +107,7 @@ Tural's standard for every new video (8 December 2026), as in `video/cost-to-ser
 Suggested times (Baku time; Dubai is the same time zone, UTC+4):
 
 - Each post goes on Instagram and the LinkedIn company page on the same day at the same time: 09:30, Monday, Wednesday and Friday.
+- Videos: 09:30 on Tuesday and Thursday, the Azerbaijani version as an Instagram Reel and the English version on the LinkedIn company page. On Instagram, videos come first; pictures continue on LinkedIn.
 - Stories: 09:30 on Tuesday and Thursday.
 
 ## Outreach emails

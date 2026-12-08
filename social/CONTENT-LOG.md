@@ -4,8 +4,9 @@ Everything already published on the company accounts, newest first. Add a line f
 
 | Date | Channel | Format | Topic | Headline |
 |---|---|---|---|---|
-| 2026-12 (ready, not posted yet) | Instagram | Video, 30 s, Gemini voice (Charon) | Cost to serve: customer A earns 2,400 AZN, customer B loses 200 AZN (example figures) | "Hansı müştəri sizə zərər gətirir?" / "Which customer is losing you money?" |
-| 2026-12 (ready, not posted yet) | LinkedIn | Video, 30 s, English voice (Azure Andrew) | Cost to serve: customer A earns $2,400, customer B loses $200 (example figures) | "Two customers buy the same product at the same price." |
+| 2026-12 (ready, not posted yet) | LinkedIn, Instagram | Video, 28 s, illustrated, "Supply chain explained" | FTL vs LTL: full truck €800 vs €60 a shared pallet, full truck cheaper from 14 pallets (example figures); article /insights/ftl-vs-ltl/ | "Full truck or shared truck?" / "Tam maşın, yoxsa yığma yük?" |
+| 2026-12-08 | Instagram | Video, 30 s, Gemini voice (Charon) | Cost to serve: customer A earns 2,400 AZN, customer B loses 200 AZN (example figures) | "Hansı müştəri sizə zərər gətirir?" / "Which customer is losing you money?" |
+| 2026-12-08 | LinkedIn | Video, 30 s, English voice (Azure Andrew) | Cost to serve: customer A earns $2,400, customer B loses $200 (example figures) | "Two customers buy the same product at the same price." |
 | 2026-12-11 (planned) | Instagram, LinkedIn | Photo post | Logistics emissions: freight CO₂ baseline (tonne-km × factor, ISO 14083, GLEC) | "Müştəri daşımaların CO₂ hesabatını istəsə, hazırsınız?" / "If a customer asks for your freight CO₂, are you ready?" |
 | 2026-12-10 (planned) | Instagram Stories | Story frame (question sticker) | Teaser for the freight CO₂ post | "Müştəriniz daşımaların CO₂ hesabatını istəyibmi?" / "Has a customer asked you for the CO₂ of your shipments?" |
 | 2026-12-09 (planned) | Instagram, LinkedIn | Chart post | Dead stock: holding cost of unsold stock (example 100,000 at ≈25% a year) | "Satılmayan mal anbarda pulsuz yatmır." / "Stock that does not sell is not free to keep." |
