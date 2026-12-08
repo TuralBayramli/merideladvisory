@@ -1,0 +1,18 @@
+# Voiceover for social/video/ftl-ltl-en.html (English, at most 30 seconds): FTL vs LTL, illustrated style
+# One paragraph per scene, separated by a blank line. Lines starting with # are ignored,
+# except the settings below, which the "Make voiceover" workflow uses when it runs on a push.
+# Write numbers as words.
+# voice: en-US-AndrewMultilingualNeural
+# lang: en-US
+# rate: +12%
+# pitch: 0%
+
+Full truck or shared truck? It decides your cost per pallet.
+
+FTL, full truckload: the whole truck is yours. Faster, but you pay for empty space too.
+
+LTL, less than truckload: you share the truck and pay per pallet. Cheaper for small loads, but slower.
+
+Here, a full truck costs eight hundred euros, a shared pallet sixty. From fourteen pallets, the full truck wins.
+
+Meridel Advisory.
