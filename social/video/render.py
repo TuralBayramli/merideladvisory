@@ -2,14 +2,15 @@
 
   python3 social/video/render.py stills PAGE OUTDIR t1 t2 ...
   python3 social/video/render.py video  PAGE OUTFILE [AUDIO_DIR] [--timing TIMING_JSON]
-                                         [--lead S] [--gap S] [--hold S] [--trim]
+                                         [--lead S] [--gap S] [--hold S] [--trim] [--max-pause S]
 
 --timing reuses the scene lengths of an earlier render (its timing.json), so a
 re-drawn video keeps the pacing, and the soundtrack, of the version before.
 
 --lead, --gap and --hold change the pauses around the voice (defaults 0.4, 0.3
 and 1.8 seconds below); smaller values suit short videos with a time limit.
---trim cuts the silence the speech service leaves before and after each clip.
+--trim cuts the silence the speech service leaves before and after each clip;
+--max-pause (with --trim) also shortens longer pauses inside a clip to S seconds.
 
 AUDIO_DIR holds p01.mp3, p02.mp3, ... with one paragraph per scene (made by
 the "Make voiceover" workflow). Each scene is then slowed down until its
@@ -30,6 +31,7 @@ LEAD = 0.4       # picture before the voice starts in each scene
 GAP = 0.3        # silence after the voice before the scene fades out
 FADE = 0.45      # scene fade-out length on the page timeline
 END_HOLD = 1.8   # time the closing scene stays after the voice ends
+MAX_PAUSE = None # with --trim: longest pause kept inside a clip (None keeps them all)
 
 
 def open_page(p, page_path):
@@ -50,20 +52,34 @@ def audio_length(path):
     return float(out.stdout.strip())
 
 
-def trim_clips(clips, work, pre=0.03, post=0.08):
-    """Copies of the clips without the silence before and after the speech."""
+def keep_intervals(clip, pre=0.03, post=0.08, max_pause=None):
+    """The parts of a clip that --trim keeps, as (start, end) in seconds: the speech with a
+    little silence around it and, with max_pause, at most max_pause of each pause inside it."""
+    log = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(clip), '-af', 'silencedetect=noise=-38dB:d=0.1',
+                          '-f', 'null', '-'], capture_output=True, text=True).stderr
+    total = audio_length(clip)
+    sil = list(zip([float(x) for x in re.findall(r'silence_start: ([\d.]+)', log)],
+                   [float(x) for x in re.findall(r'silence_end: ([\d.]+)', log)] + [total]))
+    on = sil[0][1] if sil and sil[0][0] < 0.01 else 0.0
+    off = sil[-1][0] if sil and sil[-1][1] >= total - 0.01 else total
+    keep = [(max(on - pre, 0), min(off + post, total))]
+    if max_pause:
+        for a, b in sil:
+            if a > on and b < off and b - a > max_pause:
+                start, end = keep.pop()
+                keep += [(start, a + max_pause / 2), (b - max_pause / 2, end)]
+    return keep
+
+
+def trim_clips(clips, work, pre=0.03, post=0.08, max_pause=None):
+    """Copies of the clips without the silence before and after the speech (see keep_intervals)."""
     out = []
     for c in clips:
-        log = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(c), '-af', 'silencedetect=noise=-38dB:d=0.1',
-                              '-f', 'null', '-'], capture_output=True, text=True).stderr
-        total = audio_length(c)
-        sil = list(zip([float(x) for x in re.findall(r'silence_start: ([\d.]+)', log)],
-                       [float(x) for x in re.findall(r'silence_end: ([\d.]+)', log)] + [total]))
-        on = sil[0][1] if sil and sil[0][0] < 0.01 else 0.0
-        off = sil[-1][0] if sil and sil[-1][1] >= total - 0.01 else total
+        keep = keep_intervals(c, pre, post, max_pause)
+        graph = ''.join(f'[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS[k{i}];' for i, (a, b) in enumerate(keep))
+        graph += ''.join(f'[k{i}]' for i in range(len(keep))) + f'concat=n={len(keep)}:v=0:a=1[out]'
         t = work / f'trim-{c.name}'
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(c), '-af',
-                        f'atrim={max(on - pre, 0):.3f}:{min(off + post, total):.3f},asetpts=PTS-STARTPTS',
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(c), '-filter_complex', graph, '-map', '[out]',
                         '-c:a', 'libmp3lame', '-q:a', '0', str(t)], check=True)
         out.append(t)
     return out
@@ -118,7 +134,7 @@ def video(page_path, outfile, audio_dir=None, timing=None, trim=False):
         if audio_dir:
             clips = sorted(Path(audio_dir).glob('p*.mp3'))
             if trim:
-                clips = trim_clips(clips, work)
+                clips = trim_clips(clips, work, max_pause=MAX_PAUSE)
             if len(clips) != len(scenes):
                 raise SystemExit(f'{len(clips)} voice paragraphs for {len(scenes)} scenes')
             voice = [audio_length(c) for c in clips]
@@ -173,7 +189,7 @@ if __name__ == '__main__':
         stills(sys.argv[2], sys.argv[3], sys.argv[4:])
     else:
         args = sys.argv[2:]
-        for flag, name in (('--lead', 'LEAD'), ('--gap', 'GAP'), ('--hold', 'END_HOLD')):
+        for flag, name in (('--lead', 'LEAD'), ('--gap', 'GAP'), ('--hold', 'END_HOLD'), ('--max-pause', 'MAX_PAUSE')):
             if flag in args:
                 k = args.index(flag)
                 globals()[name] = float(args[k + 1])
