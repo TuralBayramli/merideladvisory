@@ -1,0 +1,18 @@
+# Voiceover for social/video/cost-to-serve-30.html (English, at most 30 seconds)
+# One paragraph per scene, separated by a blank line. Lines starting with # are ignored,
+# except the settings below, which the "Make voiceover" workflow uses when it runs on a push.
+# Write numbers as words.
+# voice: en-US-AndrewMultilingualNeural
+# lang: en-US
+# rate: +6%
+# pitch: 0%
+
+Same product. Same price. Different profit. The reason? Cost to serve.
+
+Customer A orders once a month. Customer B orders eight times, and pays in ninety days.
+
+Same margin on paper. But after handling, transport and slow payment, A keeps twenty-four hundred. B loses two hundred.
+
+Don't drop customer B. Set minimum orders, fill the trucks, and price the service.
+
+Meridel Advisory.
