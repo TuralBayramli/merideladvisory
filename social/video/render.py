@@ -2,7 +2,7 @@
 
   python3 social/video/render.py stills PAGE OUTDIR t1 t2 ...
   python3 social/video/render.py video  PAGE OUTFILE [AUDIO_DIR] [--timing TIMING_JSON]
-                                         [--lead S] [--gap S] [--hold S] [--trim] [--max-pause S]
+                                         [--lead S] [--gap S] [--hold S] [--trim] [--max-pause S] [--tempo X]
 
 --timing reuses the scene lengths of an earlier render (its timing.json), so a
 re-drawn video keeps the pacing, and the soundtrack, of the version before.
@@ -10,7 +10,8 @@ re-drawn video keeps the pacing, and the soundtrack, of the version before.
 --lead, --gap and --hold change the pauses around the voice (defaults 0.4, 0.3
 and 1.8 seconds below); smaller values suit short videos with a time limit.
 --trim cuts the silence the speech service leaves before and after each clip;
---max-pause (with --trim) also shortens longer pauses inside a clip to S seconds.
+--max-pause (with --trim) also shortens longer pauses inside a clip to S seconds,
+and --tempo (with --trim) speeds the voice up by X (e.g. 1.06) without changing its pitch.
 
 AUDIO_DIR holds p01.mp3, p02.mp3, ... with one paragraph per scene (made by
 the "Make voiceover" workflow). Each scene is then slowed down until its
@@ -32,6 +33,7 @@ GAP = 0.3        # silence after the voice before the scene fades out
 FADE = 0.45      # scene fade-out length on the page timeline
 END_HOLD = 1.8   # time the closing scene stays after the voice ends
 MAX_PAUSE = None # with --trim: longest pause kept inside a clip (None keeps them all)
+TEMPO = 1.0      # with --trim: speed of the voice
 
 
 def open_page(p, page_path):
@@ -71,14 +73,15 @@ def keep_intervals(clip, pre=0.03, post=0.08, max_pause=None):
     return keep
 
 
-def trim_clips(clips, work, pre=0.03, post=0.08, max_pause=None):
+def trim_clips(clips, work, pre=0.03, post=0.08, max_pause=None, tempo=1.0):
     """Copies of the clips without the silence before and after the speech (see keep_intervals)."""
     out = []
     for c in clips:
         keep = keep_intervals(c, pre, post, max_pause)
         graph = ''.join(f'[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS[k{i}];' for i, (a, b) in enumerate(keep))
-        graph += ''.join(f'[k{i}]' for i in range(len(keep))) + f'concat=n={len(keep)}:v=0:a=1[out]'
-        t = work / f'trim-{c.name}'
+        graph += ''.join(f'[k{i}]' for i in range(len(keep))) + f'concat=n={len(keep)}:v=0:a=1'
+        graph += f',atempo={tempo:.3f}[out]' if abs(tempo - 1) > 1e-6 else '[out]'
+        t = work / f'trim-{c.stem}.mp3'
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(c), '-filter_complex', graph, '-map', '[out]',
                         '-c:a', 'libmp3lame', '-q:a', '0', str(t)], check=True)
         out.append(t)
@@ -134,7 +137,7 @@ def video(page_path, outfile, audio_dir=None, timing=None, trim=False):
         if audio_dir:
             clips = sorted([*Path(audio_dir).glob('p*.mp3'), *Path(audio_dir).glob('p*.wav')])
             if trim:
-                clips = trim_clips(clips, work, max_pause=MAX_PAUSE)
+                clips = trim_clips(clips, work, max_pause=MAX_PAUSE, tempo=TEMPO)
             if len(clips) != len(scenes):
                 raise SystemExit(f'{len(clips)} voice paragraphs for {len(scenes)} scenes')
             voice = [audio_length(c) for c in clips]
@@ -189,7 +192,7 @@ if __name__ == '__main__':
         stills(sys.argv[2], sys.argv[3], sys.argv[4:])
     else:
         args = sys.argv[2:]
-        for flag, name in (('--lead', 'LEAD'), ('--gap', 'GAP'), ('--hold', 'END_HOLD'), ('--max-pause', 'MAX_PAUSE')):
+        for flag, name in (('--lead', 'LEAD'), ('--gap', 'GAP'), ('--hold', 'END_HOLD'), ('--max-pause', 'MAX_PAUSE'), ('--tempo', 'TEMPO')):
             if flag in args:
                 k = args.index(flag)
                 globals()[name] = float(args[k + 1])

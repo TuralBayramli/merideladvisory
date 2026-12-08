@@ -28,13 +28,14 @@ Vertical (1080×1920) animated videos for Instagram Reels and LinkedIn, in the s
 
 Each scene is slowed down until its paragraph fits, then the voice is mixed in at social-media loudness.
 
-For short videos with a time limit, `--trim` removes the silence around each clip, `--max-pause` shortens long pauses inside a clip, and `--lead`, `--gap` and `--hold` shorten the pauses between scenes.
+For short videos with a time limit, `--trim` removes the silence around each clip, `--max-pause` shortens long pauses inside a clip, `--tempo` speeds the voice up a little without changing its pitch, and `--lead`, `--gap` and `--hold` shorten the pauses between scenes.
 
-The 30-second cost-to-serve videos (`cost-to-serve-30.html` in English, `xidmet-xerci-30.html` in Azerbaijani) are built from their voice clips, so the words, rows and trucks appear when the voice says them. After the voice changes, build the page again; it prints the render command:
+The 30-second cost-to-serve videos (`cost-to-serve-30.html` in English, `xidmet-xerci-30.html` in Azerbaijani) are built from their voice clips, so the words, rows and trucks appear when the voice says them; the Azerbaijani page is timed from the words of its script, so any voice in `audio/xidmet-xerci-30/` can be used, and the voice is sped up just enough to stay under 30 seconds. After the voice changes, build the page again; it prints the render command:
 
 ```
-python3 social/video/build_cost_to_serve_30.py en az
-python3 social/video/render.py video social/video/xidmet-xerci-30.html social/out/xidmet-xerci-30.mp4 social/audio/xidmet-xerci-30/az-AZ-BabekNeural --trim --lead 0.3 --gap 0.2 --hold 1.9 --max-pause 0.5
+python3 social/video/build_cost_to_serve_30.py en
+python3 social/video/build_cost_to_serve_30.py az gemini-Charon
+python3 social/video/render.py video social/video/xidmet-xerci-30.html social/out/xidmet-xerci-30.mp4 social/audio/xidmet-xerci-30/gemini-Charon --trim --lead 0.2 --gap 0.1 --hold 1.4 --max-pause 0.4 --tempo 1.08
 python3 social/video/add_music.py social/out/xidmet-xerci-30 social/music/elegant.mp3 social/out/xidmet-xerci-30-final.mp4 --build 16.4 --under-voice
 ```
 

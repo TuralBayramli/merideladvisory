@@ -1,16 +1,22 @@
 """Build the 30-second cost-to-serve pages, timed to their voiceover clips.
 
-  python3 social/video/build_cost_to_serve_30.py en    -> social/video/cost-to-serve-30.html
-  python3 social/video/build_cost_to_serve_30.py az    -> social/video/xidmet-xerci-30.html
+  python3 social/video/build_cost_to_serve_30.py en          -> social/video/cost-to-serve-30.html
+  python3 social/video/build_cost_to_serve_30.py az [VOICE]  -> social/video/xidmet-xerci-30.html
+                                                    (VOICE: a folder in social/audio/xidmet-xerci-30)
 
 Each scene lasts exactly as long as its paragraph of speech needs (with the
 pauses given to render.py as --lead, --gap and --hold), and the words, rows and
 trucks appear when the voice says them. The moments come from the pauses in
-the clips, so build again after the voice changes, then render with:
+the clips and, for the Azerbaijani page, from the words of the script: each
+moment is placed by the syllables before it and snapped to the nearest pause at
+a sentence or clause break, so any voice works, a recorded one too. When a
+target length is set, the voice is sped up just enough to fit it. Build again
+after the voice changes, then render with the command it prints:
 
   python3 social/video/render.py video PAGE OUT.mp4 AUDIO_DIR --trim --lead L --gap G --hold H [--max-pause P]
 """
 import json
+import math
 import re
 import subprocess
 import sys
@@ -41,6 +47,52 @@ def segments(path):
     return segs
 
 
+VOWELS = set('aeəıioöuüAEƏIİOÖUÜ')
+WORD = re.compile(r'[^\W\d_]+')
+
+
+def paragraphs(text):
+    """The paragraphs of a voice script, as social/voice/tts.py reads them."""
+    lines = [l for l in text.splitlines() if not l.lstrip().startswith('#')]
+    return [' '.join(b.split()) for b in re.split(r'\n\s*\n', '\n'.join(lines)) if b.strip()]
+
+
+def align(text, segs, sub, end=False):
+    """When, in the clip, the voice reaches the start (or end) of `sub` in `text`."""
+    off = text.find(sub)
+    if off < 0:
+        raise SystemExit(f'"{sub}" is not in the script paragraph: {text}')
+    if end:
+        off += len(sub)
+    tokens = [(m.start(), sum(ch in VOWELS for ch in m.group()) or 1) for m in WORD.finditer(text)]
+    units = sum(u for _, u in tokens)
+    # Syllables are spread evenly over the time the voice is speaking (pauses left out).
+    spoken, acc = [], 0.0
+    for a, b in segs:
+        spoken.append((acc, a, b))
+        acc += b - a
+    goal = acc * sum(u for st, u in tokens if st < off) / units
+    est = segs[-1][1]
+    for done, a, b in spoken:
+        if goal <= done + (b - a):
+            est = a + goal - done
+            break
+    # At a sentence or clause break, use the pause the voice actually makes there.
+    if end:
+        nxt = text[off:].lstrip()[:1]
+        boundary = nxt == '' or nxt in '.?!:;,'
+        marks = [(done + (b - a), b) for done, a, b in spoken]
+    else:
+        prev = text[:off].rstrip()[-1:]
+        boundary = prev == '' or prev in '.?!:;,'
+        marks = [(done, a) for done, a, b in spoken]
+    # Elsewhere, a pause very close to the estimate is still the better guess (a word starts after it).
+    at, clip_time = min(marks, key=lambda m: abs(m[0] - goal))
+    if abs(at - goal) <= (0.6 if boundary else 0.25):
+        return clip_time
+    return est
+
+
 def en_cues(c):
     c1, c2, c3, c4 = c[:4]
     return {
@@ -53,21 +105,19 @@ def en_cues(c):
     }
 
 
-def az_cues(c):
-    c1, c2, c3, c4 = c[:4]
-    span = lambda s, f: s[0] + (s[1] - s[0]) * f   # a moment part-way through a stretch of speech
+def az_cues(when):
+    """Moments in the Azerbaijani script; when(paragraph, words) is the page time the voice says them."""
+    rows_from, rows_to = when(2, 'Amma'), when(2, 'A iki min')
     return {
-        'hook': [c1[0][0], c1[1][0], c1[2][0]], 'reason': c1[3][0], 'term': c1[4][0],
-        # "Müştəri A ayda bir sifariş verir." / "Müştəri B isə səkkiz sifariş verir və doxsan günə ödəyir."
-        'card_a': c2[0][0], 'truck_a': span(c2[0], 0.45), 'card_b': c2[1][0], 'trucks_b': span(c2[1], 0.28),
-        'pay_b': span(c2[1], 0.66),
-        # "Kağızda marja eynidir." / "Amma xidmət xərclərindən sonra A ... qazandırır," / "B isə zərər gətirir."
-        'gross': c3[0][0],
-        'rows': [span(c3[1], f) for f in (0.0, 0.09, 0.18, 0.27, 0.36)],
-        'net': span(c3[1], 0.47), 'net_b': c3[2][0],
-        # "Müştərini itirməyin:" / "minimum sifariş, dolu maşınlar, xidmətə görə qiymət."
-        'fix': c4[0][0], 'fix_sub': c4[0][1],
-        'bullets': [c4[1][0], span(c4[1], 0.35), span(c4[1], 0.63), c4[1][1] + 0.1],
+        'hook': [when(0, 'Eyni məhsul'), when(0, 'Eyni qiymət'), when(0, 'Fərqli')],
+        'reason': when(0, 'Səbəb'), 'term': when(0, 'Xidmət xərci'),
+        'card_a': when(1, 'Müştəri A'), 'truck_a': when(1, 'ayda bir'), 'card_b': when(1, 'Müştəri B'),
+        'trucks_b': when(1, 'səkkiz'), 'pay_b': when(1, 'doxsan'),
+        'gross': when(2, 'Kağızda'),
+        'rows': [rows_from + (rows_to - rows_from) * f for f in (0.0, 0.17, 0.34, 0.51, 0.68)],
+        'net': rows_to, 'net_b': when(2, 'B isə'),
+        'fix': when(3, 'Müştərini'), 'fix_sub': when(3, 'itirməyin', end=True),
+        'bullets': [when(3, 'minimum'), when(3, 'dolu'), when(3, 'xidmətə'), when(3, 'qiymət', end=True) + 0.1],
     }
 
 
@@ -88,8 +138,8 @@ LANGS = {
         'end': 'Supply chain consulting',
     },
     'az': {
-        'page': 'xidmet-xerci-30.html', 'script': 'xidmet-xerci-30', 'voice': 'az-AZ-BabekNeural',
-        'lead': 0.3, 'gap': 0.2, 'hold': 1.9, 'max_pause': 0.5, 'segments': [5, 2, 3, 2, 1], 'cues': az_cues,
+        'page': 'xidmet-xerci-30.html', 'script': 'xidmet-xerci-30', 'voice': 'gemini-Charon',
+        'lead': 0.2, 'gap': 0.1, 'hold': 1.4, 'max_pause': 0.4, 'target': 29.6, 'text_cues': True, 'cues': az_cues,
         'lang': 'az', 'title': 'Xidmət xərci', 'sep': '&nbsp;',
         'hook': ['Eyni məhsul.', 'Eyni qiymət.', 'Fərqli mənfəət.'], 'reason': 'Səbəb:&nbsp;', 'term': 'xidmət xərci.',
         'customers': 'İki müştəri.<br>Eyni hesab-faktura.', 'a': 'Müştəri A', 'b': 'Müştəri B', 'tag': 'Ay ərzində çatdırılmalar',
@@ -108,20 +158,35 @@ LANGS = {
 COSTS = [(-50, -400), (-200, -900), (-250, -1300), (0, -300), (-100, -300)]
 
 
-def build(code):
+def build(code, voice=None):
     L = LANGS[code]
     lead, gap, hold, fade, max_pause = L['lead'], L['gap'], L['hold'], render.FADE, L.get('max_pause')
-    audio = ROOT / 'social/audio' / L['script'] / L['voice']
+    voice = voice or L['voice']
+    audio = ROOT / 'social/audio' / L['script'] / voice
     clips = sorted([*audio.glob('p*.mp3'), *audio.glob('p*.wav')])
+    if not clips:
+        raise SystemExit(f'no voice clips in {audio.relative_to(ROOT)}')
     segs = [segments(c) for c in clips]
-    if [len(s) for s in segs] != L['segments']:
+    if L.get('segments') and [len(s) for s in segs] != L['segments']:
         raise SystemExit(f'expected {L["segments"]} stretches of speech per clip, found {[len(s) for s in segs]}: '
                          'the voice changed, so check the moments in the cue map')
-    with tempfile.TemporaryDirectory() as tmp:
-        lengths = [render.audio_length(t) for t in render.trim_clips(clips, Path(tmp), max_pause=max_pause)]
+    overhead = (len(clips) - 1) * (lead + gap + fade + 0.01) + lead + hold
+
+    def trimmed(tempo):
+        with tempfile.TemporaryDirectory() as tmp:
+            return [render.audio_length(t) for t in render.trim_clips(clips, Path(tmp), max_pause=max_pause, tempo=tempo)]
+
+    tempo, lengths = 1.0, trimmed(1.0)
+    target = L.get('target')
+    if target and sum(lengths) + overhead > target:
+        tempo = math.ceil(sum(lengths) / (target - overhead) * 100) / 100
+        lengths = trimmed(tempo)
+        while sum(lengths) + overhead > target:
+            tempo = round(tempo + 0.01, 2)
+            lengths = trimmed(tempo)
     keeps = [render.keep_intervals(c, max_pause=max_pause) for c in clips]
-    # a moment in the original clip -> the same moment in the trimmed clip
-    moved = lambda keep, x: sum(max(0.0, min(b, x) - a) for a, b in keep if a < x)
+    # a moment in the original clip -> the same moment in the trimmed (and sped up) clip
+    moved = lambda keep, x: sum(max(0.0, min(b, x) - a) for a, b in keep if a < x) / tempo
 
     starts, scene_len, cue, t = [], [], [], 0.0
     for i, (v, sg, keep) in enumerate(zip(lengths, segs, keeps)):
@@ -132,7 +197,15 @@ def build(code):
         t += n
     total = t
     S = starts
-    q = L['cues'](cue)
+    if L.get('text_cues'):
+        texts = paragraphs((ROOT / 'social/voice' / f"{L['script']}.txt").read_text(encoding='utf-8'))
+        if len(texts) != len(clips):
+            raise SystemExit(f'{len(texts)} paragraphs in the script, {len(clips)} voice clips')
+        q = L['cues'](lambda i, sub, end=False: S[i] + lead + moved(keeps[i], align(texts[i], segs[i], sub, end)))
+    else:
+        q = L['cues'](cue)
+    pace = f'--trim --lead {lead} --gap {gap} --hold {hold}' + (f' --max-pause {max_pause}' if max_pause else '') \
+        + (f' --tempo {tempo:.2f}' if tempo != 1.0 else '')
     r = lambda x: f'{x:.2f}'
     sep = L['sep']
     fmt = lambda v: ('−' if v < 0 else '') + f'{abs(v):,}'.replace(',', sep)
@@ -230,7 +303,7 @@ def build(code):
 {brand}
 
 <!-- Built by build_cost_to_serve_30.py, timed to the voiceover in social/voice/{L['script']}.txt
-     (render with: --trim --lead {lead} --gap {gap} --hold {hold}{f' --max-pause {max_pause}' if max_pause else ''}; see social/README.md). -->
+     read by {voice} (render with: {pace}; see social/README.md). -->
 
 <!-- 1. Hook -->
 <section class="scene" data-start="{r(S[0])}" data-end="{r(S[1])}">
@@ -411,10 +484,13 @@ def build(code):
     out = HERE / L['page']
     out.write_text(page, encoding='utf-8')
     print(f'wrote {out.relative_to(ROOT)}: {total:.2f}s, scenes start at {[round(s, 2) for s in S]}')
-    print('render: python3 social/video/render.py video', out.relative_to(ROOT), f'OUT.mp4 {audio.relative_to(ROOT)}',
-          f'--trim --lead {lead} --gap {gap} --hold {hold}' + (f' --max-pause {max_pause}' if max_pause else ''))
+    print('render: python3 social/video/render.py video', out.relative_to(ROOT), f'OUT.mp4 {audio.relative_to(ROOT)}', pace)
 
 
 if __name__ == '__main__':
-    for code in sys.argv[1:] or ['en', 'az']:
-        build(code)
+    args = sys.argv[1:]
+    if len(args) == 2 and args[0] in LANGS and args[1] not in LANGS:
+        build(args[0], args[1])
+    else:
+        for code in args or ['en', 'az']:
+            build(code)
