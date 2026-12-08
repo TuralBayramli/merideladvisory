@@ -112,7 +112,7 @@ def build(code):
     L = LANGS[code]
     lead, gap, hold, fade, max_pause = L['lead'], L['gap'], L['hold'], render.FADE, L.get('max_pause')
     audio = ROOT / 'social/audio' / L['script'] / L['voice']
-    clips = sorted(audio.glob('p*.mp3'))
+    clips = sorted([*audio.glob('p*.mp3'), *audio.glob('p*.wav')])
     segs = [segments(c) for c in clips]
     if [len(s) for s in segs] != L['segments']:
         raise SystemExit(f'expected {L["segments"]} stretches of speech per clip, found {[len(s) for s in segs]}: '

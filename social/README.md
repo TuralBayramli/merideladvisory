@@ -16,6 +16,7 @@ Vertical (1080×1920) animated videos for Instagram Reels and LinkedIn, in the s
 ## Making a video with a voice
 
 1. Edit or add a script in `voice/`. Keep one paragraph per scene, separated by a blank line. Write numbers as words and English names as they sound (`Meridel Ədvayzori`). A script can name its own voice, language, rate and pitch in comment lines at the top (see `voice/cost-to-serve-30.txt`); without them it is read in Azerbaijani by `az-AZ-BabekNeural`.
+   Besides Azure voices, a script can use Google Gemini voices (`gemini:Charon`, with a `# style:` line saying how to read it) or ElevenLabs voices (`elevenlabs:George`); these need the `GEMINI_API_KEY` or `ELEVENLABS_API_KEY` repository secret. Gemini voices are saved as WAV.
 2. Push it to `main`: the **Make voiceover** workflow runs by itself for the scripts that changed. It can also be run by hand (**Actions → Make voiceover → Run workflow**). It uses the `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` repository secrets and saves MP3s in `audio/<script>/<voice>/`.
 3. Render, from the repository root, with Node, Python Playwright, Chrome and ffmpeg installed:
 

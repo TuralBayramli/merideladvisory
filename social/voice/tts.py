@@ -1,8 +1,11 @@
-"""Turn voice scripts into speech with Azure AI Speech (one MP3 per paragraph).
+"""Turn voice scripts into speech, one file per paragraph: Azure AI Speech by
+default, or Google Gemini (voice "gemini:Charon") or ElevenLabs
+(voice "elevenlabs:George") when their keys are set.
 
 Run by the "Make voiceover" GitHub workflow, which supplies the key from the
 repository secrets. Settings come from environment variables:
   AZURE_SPEECH_KEY, AZURE_SPEECH_REGION   (secrets)
+  GEMINI_API_KEY, ELEVENLABS_API_KEY      (secrets, only for those voices)
   SCRIPTS  comma-separated names in social/voice/ without .txt
   VOICES   comma-separated Azure voice names, e.g. az-AZ-BabekNeural
   RATE     speaking rate, e.g. 0% or +8%
@@ -14,25 +17,31 @@ when the variable is empty (as it is when the workflow runs on a push):
   # lang: en-US        (language of the text; default az-AZ)
   # rate: +6%
   # pitch: 0%
-Output: social/audio/<script>/<voice>[-<label>]/p01.mp3, p02.mp3, ...
+  # style: Say calmly and confidently, like a business presenter   (Gemini only)
+Output: social/audio/<script>/<voice>[-<label>]/p01.mp3, p02.mp3, ... (WAV for
+Gemini voices; the folder for "gemini:Charon" is "gemini-Charon").
 """
+import base64
+import io
+import json
 import os
 import re
 import sys
 import time
 import urllib.error
 import urllib.request
+import wave
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[2]
 NAME = re.compile(r'^[a-z0-9-]+$')
-VOICE = re.compile(r'^[a-z]{2,3}-[A-Z]{2}-[A-Za-z]+Neural$')
+VOICE = re.compile(r'^([a-z]{2,3}-[A-Z]{2}-[A-Za-z]+Neural|(gemini|elevenlabs):[A-Za-z0-9_-]{2,40})$')
 RATE = re.compile(r'^[+-]?\d{1,2}%$')
 LABEL = re.compile(r'^[a-z0-9-]{0,20}$')
 LANG = re.compile(r'^[a-z]{2,3}-[A-Z]{2}$')
-SETTING = re.compile(r'^#\s*(voice|lang|rate|pitch)\s*:\s*(.+?)\s*$', re.M)
-DEFAULTS = {'voice': 'az-AZ-BabekNeural', 'lang': 'az-AZ', 'rate': '+6%', 'pitch': '+6%'}
+SETTING = re.compile(r'^#\s*(voice|lang|rate|pitch|style)\s*:\s*(.+?)\s*$', re.M)
+DEFAULTS = {'voice': 'az-AZ-BabekNeural', 'lang': 'az-AZ', 'rate': '+6%', 'pitch': '+6%', 'style': ''}
 
 
 def paragraphs(text: str) -> list[str]:
@@ -77,11 +86,85 @@ def synth(text: str, voice: str, rate: str, pitch: str, key: str, region: str, l
     raise SystemExit('Azure kept refusing requests')
 
 
+def post(url: str, body: dict, headers: dict, who: str, tries: int = 8):
+    """POST JSON and return the raw answer, waiting and trying again when the service is busy."""
+    req = urllib.request.Request(url, data=json.dumps(body).encode('utf-8'),
+                                 headers={'Content-Type': 'application/json', 'User-Agent': 'meridel-voiceover', **headers})
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503) and attempt < tries - 1:
+                time.sleep(15 * (attempt + 1))
+                continue
+            raise RuntimeError(f'{who} returned {e.code}: {e.read()[:400]!r}')
+    raise RuntimeError(f'{who} kept refusing requests')
+
+
+def gemini(text: str, voice: str, style: str, lang: str, key: str) -> bytes:
+    """Speech from a Gemini TTS model, as WAV. The style line tells the model how to say it."""
+    model = os.environ.get('GEMINI_TTS_MODEL', '').strip() or 'gemini-3.1-flash-tts-preview'
+    prompt = f'{style}:\n{text}' if style else text
+    speech = {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': voice}}, 'languageCode': lang}
+    url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
+    for attempt in (1, 2):
+        body = {'contents': [{'parts': [{'text': prompt}]}],
+                'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': speech}}
+        try:
+            data = json.loads(post(url, body, {'x-goog-api-key': key}, f'Gemini ({model}, {voice})'))
+            break
+        except RuntimeError as e:
+            if attempt == 1 and ' 400:' in str(e) and 'languageCode' in speech:
+                speech.pop('languageCode')      # some models choose the language from the text themselves
+                continue
+            raise
+    part = data['candidates'][0]['content']['parts'][0]['inlineData']
+    m = re.search(r'rate=(\d+)', part.get('mimeType', ''))
+    buf = io.BytesIO()
+    with wave.open(buf, 'wb') as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(int(m.group(1)) if m else 24000)
+        w.writeframes(base64.b64decode(part['data']))
+    return buf.getvalue()
+
+
+_eleven_ids = {}
+
+
+def elevenlabs(text: str, voice: str, rate: str, lang: str, key: str) -> bytes:
+    """Speech from ElevenLabs, as MP3. The voice is a name from the account's voices, or a voice ID."""
+    if voice not in _eleven_ids:
+        if re.fullmatch(r'[A-Za-z0-9]{20}', voice):
+            _eleven_ids[voice] = voice
+        else:
+            req = urllib.request.Request('https://api.elevenlabs.io/v1/voices', headers={'xi-api-key': key, 'User-Agent': 'meridel-voiceover'})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                voices = json.load(r)['voices']
+            found = [v['voice_id'] for v in voices if re.split(r'\s+-\s+|\s', v['name'].strip())[0].lower() == voice.lower()]
+            if not found:
+                raise RuntimeError(f'no ElevenLabs voice called {voice} in this account')
+            _eleven_ids[voice] = found[0]
+    model = os.environ.get('ELEVENLABS_MODEL', '').strip() or 'eleven_v4'
+    speed = max(0.7, min(1.2, 1 + int(rate.rstrip('%')) / 100))
+    url = f'https://api.elevenlabs.io/v1/text-to-speech/{_eleven_ids[voice]}?output_format=mp3_44100_128'
+    body = {'text': text, 'model_id': model, 'language_code': lang.split('-')[0], 'voice_settings': {'speed': speed}}
+    try:
+        return post(url, body, {'xi-api-key': key, 'Accept': 'audio/mpeg'}, f'ElevenLabs ({model}, {voice})')
+    except RuntimeError as e:
+        if ' 400:' not in str(e):
+            raise
+        body.pop('voice_settings')               # a model that does not take a speed setting
+        return post(url, body, {'xi-api-key': key, 'Accept': 'audio/mpeg'}, f'ElevenLabs ({model}, {voice})')
+
+
 def main():
     key = os.environ.get('AZURE_SPEECH_KEY', '').strip()
     region = os.environ.get('AZURE_SPEECH_REGION', '').strip().lower()
-    if not key or not re.fullmatch(r'[a-z0-9]+', region):
-        raise SystemExit('Add AZURE_SPEECH_KEY and AZURE_SPEECH_REGION as repository secrets first.')
+    keys = {'gemini': os.environ.get('GEMINI_API_KEY', '').strip(),
+            'elevenlabs': os.environ.get('ELEVENLABS_API_KEY', '').strip()}
+    failed = []
     scripts = [s.strip() for s in os.environ.get('SCRIPTS', '').split(',') if s.strip()]
     env_voices = os.environ.get('VOICES', '').strip()
     env_rate = os.environ.get('RATE', '').strip()
@@ -98,7 +181,7 @@ def main():
         text = (ROOT / 'social/voice' / f'{s}.txt').read_text(encoding='utf-8')
         own = {**DEFAULTS, **settings(text)}
         voices = [v.strip() for v in (env_voices or own['voice']).split(',') if v.strip()]
-        rate, pitch, lang = env_rate or own['rate'], env_pitch or own['pitch'], own['lang']
+        rate, pitch, lang, style = env_rate or own['rate'], env_pitch or own['pitch'], own['lang'], own['style']
         for v in voices:
             if not VOICE.fullmatch(v):
                 raise SystemExit(f'Bad voice name: {v}')
@@ -108,15 +191,39 @@ def main():
             raise SystemExit(f'Bad language: {lang}')
         paras = paragraphs(text)
         for v in voices:
-            out = ROOT / 'social/audio' / s / (f'{v}-{label}' if label else v)
+            engine, _, name = v.partition(':') if ':' in v else ('azure', '', v)
+            if engine == 'azure' and (not key or not re.fullmatch(r'[a-z0-9]+', region)):
+                failed.append(f'{v}: add the AZURE_SPEECH_KEY and AZURE_SPEECH_REGION secrets')
+                continue
+            if engine != 'azure' and not keys[engine]:
+                failed.append(f'{v}: add the {engine.upper()}_API_KEY secret')
+                continue
+            folder = v.replace(':', '-')
+            out = ROOT / 'social/audio' / s / (f'{folder}-{label}' if label else folder)
+            try:
+                made = []
+                for i, p in enumerate(paras, 1):
+                    if engine == 'gemini':
+                        made.append((f'p{i:02d}.wav', gemini(p, name, style, lang, keys['gemini'])))
+                    elif engine == 'elevenlabs':
+                        made.append((f'p{i:02d}.mp3', elevenlabs(p, name, rate, lang, keys['elevenlabs'])))
+                    else:
+                        made.append((f'p{i:02d}.mp3', synth(p, v, rate, pitch, key, region, lang)))
+                    chars += len(p)
+            except (RuntimeError, KeyError, IndexError) as e:
+                failed.append(f'{v}: {e}')
+                continue
             out.mkdir(parents=True, exist_ok=True)
-            for old in out.glob('p*.mp3'):
+            for old in [*out.glob('p*.mp3'), *out.glob('p*.wav')]:
                 old.unlink()
-            for i, p in enumerate(paras, 1):
-                (out / f'p{i:02d}.mp3').write_bytes(synth(p, v, rate, pitch, key, region, lang))
-                chars += len(p)
+            for fname, audio in made:
+                (out / fname).write_bytes(audio)
             print(f'{s} / {out.name}: {len(paras)} paragraphs ({lang}, rate {rate}, pitch {pitch})', flush=True)
     print(f'about {chars} characters used', flush=True)
+    for f in failed:
+        print(f'NOT MADE  {f}', flush=True)
+    if failed and not chars:
+        raise SystemExit('No speech was made.')
 
 
 if __name__ == '__main__':

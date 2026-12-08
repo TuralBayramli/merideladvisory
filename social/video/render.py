@@ -132,7 +132,7 @@ def video(page_path, outfile, audio_dir=None, timing=None, trim=False):
         scenes = page.evaluate('window.SCENES')
         clips = voice = None
         if audio_dir:
-            clips = sorted(Path(audio_dir).glob('p*.mp3'))
+            clips = sorted([*Path(audio_dir).glob('p*.mp3'), *Path(audio_dir).glob('p*.wav')])
             if trim:
                 clips = trim_clips(clips, work, max_pause=MAX_PAUSE)
             if len(clips) != len(scenes):

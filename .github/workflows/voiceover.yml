@@ -17,7 +17,7 @@ on:
         default: xidmet-xerci,tanitim
         required: true
       voices:
-        description: Azure voices (comma separated)
+        description: Voices, comma separated (Azure names, or gemini:Charon, elevenlabs:George)
         default: az-AZ-BabekNeural
         required: true
       rate:
@@ -77,6 +77,8 @@ jobs:
         env:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           SCRIPTS: ${{ inputs.scripts || steps.changed.outputs.scripts }}
           VOICES: ${{ inputs.voices }}
           RATE: ${{ inputs.rate }}
