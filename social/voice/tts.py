@@ -102,23 +102,38 @@ def post(url: str, body: dict, headers: dict, who: str, tries: int = 8):
     raise RuntimeError(f'{who} kept refusing requests')
 
 
+GEMINI_MODELS = ['gemini-3.1-flash-tts-preview', 'gemini-2.5-pro-preview-tts', 'gemini-2.5-flash-preview-tts']
+used_model = {}
+
+
 def gemini(text: str, voice: str, style: str, lang: str, key: str) -> bytes:
-    """Speech from a Gemini TTS model, as WAV. The style line tells the model how to say it."""
-    model = os.environ.get('GEMINI_TTS_MODEL', '').strip() or 'gemini-3.1-flash-tts-preview'
+    """Speech from a Gemini TTS model, as WAV. The style line tells the model how to say it.
+    The first model in GEMINI_MODELS (or GEMINI_TTS_MODEL) that this key can use is taken."""
     prompt = f'{style}:\n{text}' if style else text
-    speech = {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': voice}}, 'languageCode': lang}
-    url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
-    for attempt in (1, 2):
-        body = {'contents': [{'parts': [{'text': prompt}]}],
-                'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': speech}}
-        try:
-            data = json.loads(post(url, body, {'x-goog-api-key': key}, f'Gemini ({model}, {voice})'))
+    wanted = os.environ.get('GEMINI_TTS_MODEL', '').strip()
+    models = [used_model['gemini']] if 'gemini' in used_model else ([wanted] if wanted else GEMINI_MODELS)
+    data, errors = None, []
+    for model in models:
+        speech = {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': voice}}, 'languageCode': lang}
+        url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
+        while data is None:
+            body = {'contents': [{'parts': [{'text': prompt}]}],
+                    'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': speech}}
+            try:
+                data = json.loads(post(url, body, {'x-goog-api-key': key}, f'Gemini ({model}, {voice})'))
+                used_model['gemini'] = model
+            except RuntimeError as e:
+                if ' 400:' in str(e) and 'languageCode' in speech:
+                    speech.pop('languageCode')  # some models choose the language from the text themselves
+                    continue
+                if ' 404:' in str(e) or ' 403:' in str(e):
+                    errors.append(str(e))       # this key cannot use that model: try the next one
+                    break
+                raise
+        if data is not None:
             break
-        except RuntimeError as e:
-            if attempt == 1 and ' 400:' in str(e) and 'languageCode' in speech:
-                speech.pop('languageCode')      # some models choose the language from the text themselves
-                continue
-            raise
+    if data is None:
+        raise RuntimeError(' / '.join(errors) or 'no Gemini model answered')
     part = data['candidates'][0]['content']['parts'][0]['inlineData']
     m = re.search(r'rate=(\d+)', part.get('mimeType', ''))
     buf = io.BytesIO()
@@ -218,6 +233,10 @@ def main():
                 old.unlink()
             for fname, audio in made:
                 (out / fname).write_bytes(audio)
+            how = {'gemini': f'Gemini model {used_model.get("gemini", "?")}, style: {style or "none"}',
+                   'elevenlabs': f'ElevenLabs model {os.environ.get("ELEVENLABS_MODEL", "").strip() or "eleven_v4"}, rate {rate}',
+                   'azure': f'Azure, rate {rate}, pitch {pitch}'}[engine]
+            (out / 'about.txt').write_text(f'{v} ({lang})\n{how}\n', encoding='utf-8')
             print(f'{s} / {out.name}: {len(paras)} paragraphs ({lang}, rate {rate}, pitch {pitch})', flush=True)
     print(f'about {chars} characters used', flush=True)
     for f in failed:

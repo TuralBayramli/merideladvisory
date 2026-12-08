@@ -2,10 +2,11 @@
 # One paragraph per scene, separated by a blank line. Lines starting with # are ignored,
 # except the settings below, which the "Make voiceover" workflow uses when it runs on a push.
 # Write numbers as words and English names as they sound (Meridel Ədvayzori).
-# voice: az-AZ-BabekNeural
+# Babek (az-AZ-BabekNeural, rate +15%, pitch +6%) read it first; his stress and intonation were not good
+# enough, so these Gemini voices are being compared.
+# voice: gemini:Charon, gemini:Iapetus, gemini:Kore
 # lang: az-AZ
-# rate: +15%
-# pitch: +6%
+# style: Read this aloud in Azerbaijani as a native speaker from Baku, in a calm, confident and warm voice, like a business presenter, with natural Azerbaijani stress and intonation
 
 Eyni məhsul. Eyni qiymət. Fərqli mənfəət. Səbəb? Xidmət xərci.
 
