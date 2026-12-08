@@ -1,0 +1,18 @@
+# Voiceover for social/video/xidmet-xerci-30.html (Azerbaijani, at most 30 seconds)
+# One paragraph per scene, separated by a blank line. Lines starting with # are ignored,
+# except the settings below, which the "Make voiceover" workflow uses when it runs on a push.
+# Write numbers as words and English names as they sound (Meridel Ədvayzori).
+# voice: az-AZ-BabekNeural
+# lang: az-AZ
+# rate: +15%
+# pitch: +6%
+
+Eyni məhsul. Eyni qiymət. Fərqli mənfəət. Səbəb? Xidmət xərci.
+
+Müştəri A ayda bir sifariş verir. Müştəri B isə səkkiz sifariş verir və doxsan günə ödəyir.
+
+Kağızda marja eynidir. Amma xidmət xərclərindən sonra A iki min dörd yüz manat qazandırır, B isə zərər gətirir.
+
+Müştərini itirməyin: minimum sifariş, dolu maşınlar, xidmətə görə qiymət.
+
+Meridel Ədvayzori.
