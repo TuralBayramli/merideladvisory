@@ -189,7 +189,7 @@ const share = {
                 <source src={data.video.src} type="video/mp4" />
               </video>
               <figcaption>
-                <strong>{d.insights.watch}</strong>
+                <strong>{data.video.title ?? d.insights.watch}</strong>
                 <span>{d.insights.watchText}</span>
                 <span class="len">{data.video.length}</span>
               </figcaption>

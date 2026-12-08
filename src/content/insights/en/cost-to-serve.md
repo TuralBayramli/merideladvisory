@@ -9,6 +9,11 @@ takeaways:
   - 'The fix is rarely dropping customers: minimum orders, fuller deliveries, service tiers and payment terms usually close the gap.'
 figure: cts
 figureBefore: 1
+video:
+  src: /videos/cost-to-serve-30-720.mp4
+  poster: /videos/cost-to-serve-30-poster.webp
+  length: '0:29'
+  title: 'Cost to serve in 30 seconds'
 topic: "strategy"
 terms:
   - "cost-to-serve"

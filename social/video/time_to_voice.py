@@ -1,6 +1,6 @@
 """Time a video page to its voiceover.
 
-  python3 social/video/time_to_voice.py PAGE SCRIPT VOICE [--target 29.6]
+  python3 social/video/time_to_voice.py PAGE SCRIPT VOICE [--target SECONDS]
                                         [--lead 0.2] [--gap 0.1] [--hold 1.4] [--max-pause 0.4]
 
 PAGE is a page in social/video/ whose scenes (the .scene elements, in order) match the
@@ -10,10 +10,11 @@ words; "2|words|end" for when it finishes them) or data-rel="0.3" (seconds after
 scene starts), and the page's script asks T.cue('2|words') (see timing.js).
 
 This writes window.TIMING into the page: each scene lasts as long as its paragraph needs
-(with the pauses below), each cue sits where the voice says its words (placed by the
-syllables before it and snapped to the voice's pauses), and the voice is sped up only as
-much as needed to stay under --target seconds. It prints the render command, which uses
-the same pauses. Run it again whenever the voice or the script changes.
+(with the pauses below) and each cue sits where the voice says its words (sentences are
+matched to the voice's pauses, then words placed inside them by their syllables). Videos
+take as long as the voice needs; only with --target is the voice sped up, just enough to
+stay under that many seconds. It prints the render command, which uses the same pauses.
+Run it again whenever the voice or the script changes.
 """
 import argparse
 import json
@@ -130,7 +131,7 @@ def main():
     ap.add_argument('page')
     ap.add_argument('script')
     ap.add_argument('voice')
-    ap.add_argument('--target', type=float, default=29.6, help='longest the video may be, in seconds')
+    ap.add_argument('--target', type=float, default=None, help='longest the video may be, in seconds (speeds the voice up)')
     ap.add_argument('--lead', type=float, default=0.2)
     ap.add_argument('--gap', type=float, default=0.1)
     ap.add_argument('--hold', type=float, default=1.4)
@@ -160,7 +161,7 @@ def main():
             return [render.audio_length(t) for t in render.trim_clips(clips, Path(tmp), max_pause=a.max_pause, tempo=tempo)]
 
     tempo, lengths = 1.0, trimmed(1.0)
-    if sum(lengths) + overhead > a.target:
+    if a.target and sum(lengths) + overhead > a.target:
         tempo = math.ceil(sum(lengths) / (a.target - overhead) * 100) / 100
         lengths = trimmed(tempo)
         while sum(lengths) + overhead > a.target:

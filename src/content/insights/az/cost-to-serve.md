@@ -10,9 +10,10 @@ takeaways:
 figure: cts
 figureBefore: 1
 video:
-  src: /videos/xidmet-xerci-720.mp4
-  poster: /videos/xidmet-xerci-poster.webp
-  length: '1:27'
+  src: /videos/xidmet-xerci-30-720.mp4
+  poster: /videos/xidmet-xerci-30-poster.webp
+  length: '0:30'
+  title: 'Xidmət xərci 30 saniyədə'
 topic: "strategy"
 terms:
   - "cost-to-serve"

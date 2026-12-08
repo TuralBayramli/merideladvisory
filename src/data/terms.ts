@@ -178,6 +178,7 @@ export const terms: Term[] = [
   },
   {
     id: 'ftl-ltl',
+    article: 'ftl-vs-ltl',
     en: {
       term: 'FTL and LTL',
       text: 'Full truckload: one shipper uses the whole truck. Less than truckload: several shippers share it, usually at a higher cost per pallet but a lower cost per shipment.',

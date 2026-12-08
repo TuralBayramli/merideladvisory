@@ -27,8 +27,8 @@ const insights = defineCollection({
       .optional(),
     /** The figure goes just before this section heading (1 = the first "##" heading). */
     figureBefore: z.number().int().positive().default(1),
-    /** Short video in public/videos, with a poster image and its length, e.g. "1:27". */
-    video: z.object({ src: z.string(), poster: z.string(), length: z.string() }).optional(),
+    /** Short video in public/videos, with a poster image, its length (e.g. "0:28") and an optional title for the card. */
+    video: z.object({ src: z.string(), poster: z.string(), length: z.string(), title: z.string().optional() }).optional(),
     /** A short summary shown in a box at the end. */
     bottomLine: z.string().optional(),
     /** Questions and answers at the end (also given to search engines). */
