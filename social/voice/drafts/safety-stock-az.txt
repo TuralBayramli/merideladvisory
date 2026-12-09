@@ -1,0 +1,18 @@
+# Voiceover for social/video/safety-stock-az.html (Azerbaijani): safety stock, illustrated style
+# Kept in drafts until the Gemini quota resets (09:00 Warsaw); move to social/voice/ to make the voice.
+# One paragraph per scene, separated by a blank line. Write numbers as words.
+# voice: gemini:Charon
+# lang: az-AZ
+# style: Read this aloud in Azerbaijani as a native speaker from Baku, in a calm, confident and warm voice, like a business presenter, with natural Azerbaijani stress and intonation
+
+Vaxtında sifariş versəniz də, mal niyə qurtarır? Çünki satış da, çatdırılma da heç vaxt plana tam uyğun getmir.
+
+Sığorta ehtiyatı bu dəyişkənliyə qarşı buferdir. O, iki şeydən asılıdır: gündəlik satışın nə qədər enib-qalxmasından və təchizatçının malı neçə günə çatdırmasından.
+
+Nümunə: gündə təxminən yüz qutu satırsınız. Bəzi günlər yetmiş, bəzi günlər yüz otuz, yəni adi dəyişkənlik təxminən iyirmi qutudur. Çatdırılma doqquz gün çəkir.
+
+Doqquz gün ərzində bu dəyişkənliklər bir-birini qismən kompensasiya edir. Ona görə iyirmini doqquzun kvadrat kökünə vururuq: iyirmi vur üç, altmış. Yüz haldan doxsan beşində kifayət etməsi üçün bir tam yüzdə altmış beşə vururuq: təxminən yüz qutu.
+
+Deməli, ehtiyat min qutuya düşəndə yenidən sifariş verirsiniz: doqquz günlük satış üçün doqquz yüz, üstəgəl yüz qutu bufer. Ehtiyat az olsa, rəflər boşalır. Çox olsa, pul anbarda yatıb qalır.
+
+Meridel Ədvayzori.
