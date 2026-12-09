@@ -10,6 +10,11 @@ takeaways:
   - "Bir illik tələb məlumatlarından istifadə edin, çeşidinizə uyğun hədlər seçin və təhlili hər rüb yeniləyin."
 figure: abc
 figureBefore: 4
+video:
+  src: /videos/abc-xyz-az-720.mp4
+  poster: /videos/abc-xyz-az-poster.webp
+  length: '1:06'
+  title: 'ABC-XYZ təhlili qısa videoda'
 bottomLine: "ABC-XYZ təhlili üçün bir Excel faylı və bir illik məlumat kifayətdir; o, harada ehtiyat saxlamalı, harada sifarişlə işləməli və planlaşdırıcıların vaxtını hara sərf etməli olduğunu göstərir."
 faq:
   - q: "ABC satış dəyərinə, yoxsa həcmə görə qurulmalıdır?"

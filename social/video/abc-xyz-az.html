@@ -42,7 +42,7 @@
     position: absolute; left: 30px; top: 40px; width: 136px; height: 136px; border-radius: 50%;
     border: 3px solid var(--ink); font: 500 92px/128px var(--serif); text-align: center;
   }
-  .card h3 { position: absolute; left: 196px; top: 52px; margin: 0; font: 500 48px/1.1 var(--sans); }
+  .card h3 { position: absolute; left: 196px; top: 54px; margin: 0; font: 500 42px/1.1 var(--sans); }
   .card p { position: absolute; left: 196px; top: 122px; margin: 0; font: 400 32px/1.2 var(--sans); color: var(--ink-2); }
   .card svg { position: absolute; right: 30px; top: 40px; width: 330px; height: 140px; }
   .result {
@@ -79,7 +79,7 @@
   <p class="abs acro-sub" data-cue="2|ABC" data-shift="0.15" style="top:440px">Dəyərə görə sıralama</p>
   <div class="art" id="pareto" style="left:0;top:0;width:1080px"></div>
   <p class="abs cap" data-cue="2|Az sayda A" style="top:1250px">Az sayda məhsul satışın çoxunu gətirir.</p>
-  <p class="abs small" data-rel="0.6" style="top:1400px">Nümunə bölgüdür. Həddləri öz çeşidinizə görə seçin.</p>
+  <p class="abs small" data-rel="0.6" style="top:1450px">Nümunə bölgüdür. Həddləri öz çeşidinizə görə seçin.</p>
 </section>
 
 <!-- 3. XYZ: by how steady demand is -->
@@ -91,7 +91,7 @@
   <div class="card" id="card-y" data-cue="3|Y məhsullarının" style="top:810px">
     <div class="letter" style="background:var(--gold-t)">Y</div><h3>Enib-qalxır</h3><p>Mövsüm və trendlər</p><svg id="spark-y"></svg></div>
   <div class="card" id="card-z" data-cue="3|Z məhsullarını" style="top:1060px">
-    <div class="letter" style="background:var(--madder-t)">Z</div><h3>Proqnozu çətindir</h3><p>Çox həftə satış olmur</p><svg id="spark-z"></svg></div>
+    <div class="letter" style="background:var(--madder-t)">Z</div><h3>Proqnoz çətindir</h3><p>Çox həftə satış olmur</p><svg id="spark-z"></svg></div>
   <p class="abs small" data-cue="3|Z məhsullarını" data-shift="0.6" style="top:1320px">Tələbin variasiya əmsalı ilə ölçülür: X 0,5-dən aşağı, Y 0,5 ilə 1 arası, Z 1-dən yuxarı.</p>
 </section>
 
@@ -126,7 +126,57 @@
   <p class="abs end-url" data-rel="1.05">merideladvisory.com</p>
 </section>
 
-<script id="timing">window.TIMING = null; /* written by time_to_voice.py */</script>
+<script id="timing">window.TIMING = {
+   "voice": "social/audio/abc-xyz-az/gemini-Charon",
+   "render": "--trim --lead 0.2 --gap 0.1 --hold 1.4 --max-pause 0.4",
+   "scenes": [
+    [
+     0.0,
+     9.088
+    ],
+    [
+     9.088,
+     24.296
+    ],
+    [
+     24.296,
+     36.384
+    ],
+    [
+     36.384,
+     55.72
+    ],
+    [
+     55.72,
+     62.768
+    ],
+    [
+     62.768,
+     65.976
+    ]
+   ],
+   "total": 65.976,
+   "cues": {
+    "1|Minlərlə": 0.23,
+    "1|hamısı üçün bir qayda": 1.903,
+    "1|artıq ehtiyat": 4.933,
+    "1|mal qurtarır": 7.775,
+    "2|ABC": 9.318,
+    "2|Az sayda A": 13.117,
+    "3|XYZ": 24.526,
+    "3|X məhsulları": 28.153,
+    "3|Y məhsullarının": 30.659,
+    "3|Z məhsullarını": 33.163,
+    "4|Dəyərli və sabit": 40.074,
+    "4|Dəyərli, amma qeyri-sabit": 44.929,
+    "4|Ucuz və qeyri-sabit": 51.199,
+    "5|az hərəkət edən": 57.041,
+    "5|vacib mallarda": 59.97,
+    "4|İkisini birləşdirəndə": 36.614,
+    "2|B məhsulları": 18.222,
+    "2|uzun C siyahısı": 20.634
+   }
+  };</script>
 <script src="engine.js"></script>
 <script src="timing.js"></script>
 <script>

@@ -4,7 +4,7 @@ Everything already published on the company accounts, newest first. Add a line f
 
 | Date | Channel | Format | Topic | Headline |
 |---|---|---|---|---|
-| 2026-12 (ready for Tue 15 Dec, not posted yet) | LinkedIn (English, 49 s); Instagram (Azerbaijani, from 10 Dec) | Video, illustrated, "Supply chain explained" | ABC-XYZ analysis: 80/15/5 by value, steady/variable/erratic demand, rules for AX, AZ, CZ; article /insights/abc-xyz-analysis/ | "Thousands of products, one rule for all?" / "Minlərlə məhsul, hamısı üçün bir qayda?" |
+| 2026-12 (ready for Tue 15 Dec, not posted yet) | LinkedIn (English, 49 s); Instagram (Azerbaijani, 66 s, Gemini Charon) | Video, illustrated, "Supply chain explained" | ABC-XYZ analysis: 80/15/5 by value, steady/variable/erratic demand, rules for AX, AZ, CZ; article /insights/abc-xyz-analysis/ | "Thousands of products, one rule for all?" / "Minlərlə məhsul, hamısı üçün bir qayda?" |
 | 2026-12 (ready for Thu 10 Dec, not posted yet) | LinkedIn (English, 28 s), Instagram (Azerbaijani, 39 s, Gemini Charon, manat) | Video, illustrated, "Supply chain explained" | FTL vs LTL: full truck €800 vs €60 a shared pallet, full truck cheaper from 14 pallets (example figures); article /insights/ftl-vs-ltl/ | "Full truck or shared truck?" / "Tam maşın, yoxsa yığma yük?" |
 | 2026-12-08 | Instagram | Video, 30 s, Gemini voice (Charon) | Cost to serve: customer A earns 2,400 AZN, customer B loses 200 AZN (example figures) | "Hansı müştəri sizə zərər gətirir?" / "Which customer is losing you money?" |
 | 2026-12-08 | LinkedIn | Video, 30 s, English voice (Azure Andrew) | Cost to serve: customer A earns $2,400, customer B loses $200 (example figures) | "Two customers buy the same product at the same price." |
