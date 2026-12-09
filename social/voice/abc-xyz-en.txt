@@ -1,0 +1,20 @@
+# Voiceover for social/video/abc-xyz-en.html (English): ABC-XYZ analysis, illustrated style
+# One paragraph per scene, separated by a blank line. Lines starting with # are ignored,
+# except the settings below, which the "Make voiceover" workflow uses when it runs on a push.
+# Write numbers as words. Letter codes like AZ are described in words, so the voice cannot misread them.
+# voice: en-US-AndrewMultilingualNeural
+# lang: en-US
+# rate: +12%
+# pitch: 0%
+
+Thousands of products, and one rule for all of them? Then you waste stock on some and run out of others.
+
+ABC sorts them by value. A small group of A items brings about eighty percent of sales, B items fifteen percent, and the long tail of C items just five.
+
+XYZ sorts them by how steady demand is. X items sell evenly, Y items go up and down, and Z items are hard to predict.
+
+Combine the two, and every group gets its own rule. Valuable and steady: keep stock lean, reorder automatically. Valuable but erratic: hold safety stock, review closely. Cheap and erratic: order on demand, or drop it.
+
+The result: less money tied up in stock that hardly moves, and fewer shortages on the items that matter.
+
+Meridel Advisory.
