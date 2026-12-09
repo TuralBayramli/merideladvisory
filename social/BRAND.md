@@ -77,6 +77,7 @@ Positioning everywhere: we find where logistics eats the margin and fix it, star
 |---|---|---|
 | Photo post (Instagram AZ+EN, LinkedIn EN) | 1080 × 1350 | `posts/build_posts.py` (add an entry to `POSTS`) |
 | Pinned Instagram row | 3 × 1080 × 1440 | `posts/build_pinned.py` |
+| Contact card ("where to find us"), post and story, Azerbaijani and English | 1080 × 1350 and 1080 × 1920 | `posts/build_contact.py` |
 | Story frame | 1080 × 1920; keep text between y 250 and 1660 | `stories/build_stories.py` |
 | Reel / video | 1080 × 1920 | `video/` (see `README.md`) |
 
