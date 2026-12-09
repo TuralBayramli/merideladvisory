@@ -10,6 +10,11 @@ takeaways:
   - "Use a year of demand data, choose cut-offs that fit your range, and refresh the analysis every quarter."
 figure: abc
 figureBefore: 4
+video:
+  src: /videos/abc-xyz-en-720.mp4
+  poster: /videos/abc-xyz-en-poster.webp
+  length: '0:49'
+  title: 'ABC-XYZ analysis in under a minute'
 bottomLine: "ABC-XYZ analysis needs a spreadsheet and a year of data, and it tells you where to hold stock, where to order on demand and where your planners should spend their time."
 faq:
   - q: "Should ABC be based on sales value or on volume?"
