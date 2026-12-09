@@ -161,6 +161,8 @@ Founder, Meridel Advisory
 merideladvisory.com
 ```
 
+**Check every draft before saving it.** Type the website line fresh (`merideladvisory.com`, or `merideladvisory.com/tr/` for Turkish), never copied from an earlier email: a copy can carry a long `https://www.google.com/url?q=http://merideladvisory.com&…` redirect, which reads like a phishing link to people and spam filters. That redirect went out in 66 emails between 3 and 8 December 2026. Search each finished draft for `google.com/url` and fix it before saving.
+
 ## Articles to link
 
 | Topic | URL path (prefix `/az` for Azerbaijani) |
