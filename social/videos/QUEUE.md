@@ -1,15 +1,15 @@
 # Video queue
 
-Finished videos waiting to be posted, in date order. Each goes out at 09:30 Baku time on its day (Tuesday or Thursday): the Azerbaijani version as an Instagram Reel, the English version on the LinkedIn company page. Tural posts both by hand, then shares the Reel to the Instagram story. (Typefully can't upload video from the cloud sessions, and its free plan has only 10 posts a month, which the Monday and Friday picture posts use.)
+Finished videos waiting to be posted, in date order. Each goes out at 09:30 Baku time on its day (Monday, Wednesday or Friday, Tural's decision of 9 December 2026): the Azerbaijani version as an Instagram Reel, the English version on the LinkedIn company page. Tural posts both by hand. (Typefully can't upload video from the cloud sessions, and its free plan has only 10 posts a month, which the Tuesday and Thursday picture posts use.)
 
 The "Meridel daily content" task sends Tural the day's two files and texts at about 07:20 Baku. Files are in this folder, named `<date>-<slug>-az.mp4` and `<date>-<slug>-en.mp4` (1080×1920). The Monday planning run deletes the files and the section of every video whose date has passed; its row in `../CONTENT-LOG.md` stays.
 
 New videos are made to the standard in `../BRAND.md` ("Videos"), at least a few days before their date. Add each one here with both captions.
 
-## Thu 2026-12-10: FTL vs LTL
+## Fri 2026-12-11: FTL vs LTL
 
-- Instagram Reel: `2026-12-10-ftl-ltl-az.mp4` (39 s, Azerbaijani, manat)
-- LinkedIn video: `2026-12-10-ftl-ltl-en.mp4` (28 s, English)
+- Instagram Reel: `2026-12-11-ftl-ltl-az.mp4` (39 s, Azerbaijani, manat)
+- LinkedIn video: `2026-12-11-ftl-ltl-en.mp4` (28 s, English)
 
 Instagram caption:
 
@@ -50,10 +50,10 @@ https://merideladvisory.com/insights/ftl-vs-ltl/
 #Logistics #Transport #SupplyChain #FreightCost
 ```
 
-## Tue 2026-12-15: ABC-XYZ analysis
+## Mon 2026-12-14: ABC-XYZ analysis
 
-- Instagram Reel: `2026-12-15-abc-xyz-az.mp4` (66 s, Azerbaijani)
-- LinkedIn video: `2026-12-15-abc-xyz-en.mp4` (49 s, English)
+- Instagram Reel: `2026-12-14-abc-xyz-az.mp4` (66 s, Azerbaijani)
+- LinkedIn video: `2026-12-14-abc-xyz-en.mp4` (49 s, English)
 
 Instagram caption:
 
@@ -101,11 +101,16 @@ https://merideladvisory.com/insights/abc-xyz-analysis/
 
 ## Still to make
 
+One a working day is enough to stay ahead (the Gemini voice allows about 10 lines a day). Make them in this order:
+
 | Date | Topic | Article to link |
 |---|---|---|
-| Thu 2026-12-17 | Safety stock: working it out from demand swings and lead time, with a worked example (the 95% vs 99% angle was already a picture post on 2 December) | `/insights/safety-stock/` |
-| Tue 2026-12-22 | OTIF: how to measure it per order and per line, and why one delivery can score 100% or 60% ("On time. But in full?" was already a picture post on 25 November) | `/insights/logistics-kpis/` |
-| Thu 2026-12-24 | Incoterms: who pays for what, and where the risk passes to the buyer | none yet (write one) |
-| Tue 2026-12-29 | Cross-docking: goods that go through the warehouse without being stored | none yet (write one) |
+| Wed 2026-12-16 | Safety stock: working it out from demand swings and lead time, with a worked example (the 95% vs 99% angle was already a picture post on 2 December) | `/insights/safety-stock/` |
+| Fri 2026-12-18 | OTIF: how to measure it per order and per line, and why one delivery can score 100% or 60% ("On time. But in full?" was already a picture post on 25 November) | `/insights/logistics-kpis/` |
+| Mon 2026-12-21 | Incoterms: who pays for what, and where the risk passes to the buyer | none yet (write one) |
+| Wed 2026-12-23 | Cross-docking: goods that go through the warehouse without being stored | none yet (write one) |
+| Fri 2026-12-25 | Reorder point: when to order, from demand during the lead time plus safety stock | `/insights/safety-stock/` (or a new one) |
+| Mon 2026-12-28 | EOQ: how much to order at a time, ordering cost against holding cost | `/insights/tools/` (EOQ calculator) |
+| Wed 2026-12-30 | Forecast accuracy: measuring it, and why bias matters more than the average error | `/insights/forecast-accuracy/` |
 
 No posts on Thursday 31 December or Friday 1 January (New Year and World Azerbaijanis Solidarity Day).

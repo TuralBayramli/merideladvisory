@@ -111,14 +111,15 @@ The weekly schedule (Tural's decision, 9 December 2026), every slot at 09:30:
 
 | Day | Instagram (Tural posts) | LinkedIn company page |
 |---|---|---|
-| Monday | Picture post (Azerbaijani, English underneath) | Picture post (English), posted by the "Meridel LinkedIn posting" task through Typefully |
-| Tuesday | Reel (Azerbaijani video), then shared to the story | Video (English), uploaded by Tural |
-| Wednesday | Story: a poll, question or teaser for Friday | — |
-| Thursday | Reel (Azerbaijani video), then shared to the story | Video (English), uploaded by Tural |
-| Friday | Picture post | Picture post, through Typefully |
+| Monday | Reel (Azerbaijani video) | Video (English), uploaded by Tural |
+| Tuesday | Picture post (Azerbaijani, English underneath) | Picture post (English), posted by the "Meridel LinkedIn posting" task through Typefully |
+| Wednesday | Reel (Azerbaijani video) | Video (English), uploaded by Tural |
+| Thursday | Picture post | Picture post, through Typefully |
+| Friday | Reel (Azerbaijani video) | Video (English), uploaded by Tural |
 
+- Three videos a week. Finished videos and their captions wait in `videos/` (see `videos/QUEUE.md`); make each one at least a few days before its date.
 - Two picture posts a week, because the Typefully free plan allows 10 posts a month. Typefully can't upload images or videos from the cloud sessions, so the LinkedIn picture posts go out with the article's link preview until that is fixed.
-- Two videos a week. Finished videos and their captions wait in `videos/` (see `videos/QUEUE.md`); make each one at least a few days before its date.
+- No stories for now (Tural, 9 December 2026: not worth it until there are more followers).
 - A week's picture posts and videos are on different topics.
 - No posts on public holidays in Azerbaijan (31 December and 1 January, Novruz, Ramadan and Gurban holidays).
 
