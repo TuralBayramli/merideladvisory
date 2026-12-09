@@ -1,0 +1,8 @@
+[
+ "Why does a product run out, even when you reorder on time? Because sales and deliveries never follow the plan exactly.",
+ "Safety stock is the buffer for those swings. It depends on two things: how much daily sales go up and down, and how long the supplier takes to deliver.",
+ "An example: you sell about a hundred boxes a day. Some days seventy, some days a hundred and thirty, so a typical swing of about twenty. Delivery takes nine days.",
+ "Over nine days, the swings partly cancel out. So the swing grows with the square root of nine: twenty times three, sixty. To be covered in ninety-five cases out of a hundred, multiply by one point six five: about a hundred boxes.",
+ "So you reorder at a thousand boxes: nine hundred for the nine days of sales, plus the hundred as a buffer. Too little, and the shelves run empty. Too much, and cash sits in the warehouse.",
+ "Meridel Advisory."
+]
