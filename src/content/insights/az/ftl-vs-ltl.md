@@ -7,6 +7,11 @@ takeaways:
   - 'FTL (tam yük): bütün maşın sizindir. Yük birbaşa gedir və az toxunulur, amma boş qalan yer də daxil olmaqla bütün maşının pulunu ödəyirsiniz.'
   - 'LTL (yığma yük): maşını başqa şirkətlərlə bölüşür və hər palet üçün ödəyirsiniz. Kiçik yüklər üçün ucuzdur, amma dayanacaqlar və yükləmə-boşaltma çox olduğuna görə daha yavaşdır.'
   - 'Sərfəlilik həddi tam maşının qiymətinin yığma yükdə bir paletin qiymətinə bölünməsidir. Bu həddən yuxarı tam maşın daha ucuzdur.'
+video:
+  src: /videos/ftl-ltl-az-720.mp4
+  poster: /videos/ftl-ltl-az-poster.webp
+  length: '0:39'
+  title: 'FTL, yoxsa LTL: qısa izah'
 topic: "logistics"
 terms:
   - "ftl-ltl"

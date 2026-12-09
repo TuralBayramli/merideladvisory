@@ -115,7 +115,51 @@
   <p class="abs end-url" data-rel="1.05">merideladvisory.com</p>
 </section>
 
-<script id="timing">window.TIMING = null; /* written by time_to_voice.py */</script>
+<script id="timing">window.TIMING = {
+   "voice": "social/audio/ftl-ltl-az/gemini-Charon",
+   "render": "--trim --lead 0.2 --gap 0.1 --hold 1.4 --max-pause 0.4",
+   "scenes": [
+    [
+     0.0,
+     7.336
+    ],
+    [
+     7.336,
+     16.136
+    ],
+    [
+     16.136,
+     25.848
+    ],
+    [
+     25.848,
+     35.728
+    ],
+    [
+     35.728,
+     38.936
+    ]
+   ],
+   "total": 38.936,
+   "cues": {
+    "1|Tam maşın": 0.23,
+    "1|yoxsa yığma yük": 1.07,
+    "1|Bu seçim": 2.663,
+    "2|FTL": 7.566,
+    "2|bütün maşın sizindir": 10.109,
+    "2|Daha sürətlidir": 11.751,
+    "2|boş qalan yerin": 13.287,
+    "3|LTL": 16.366,
+    "3|maşını başqaları ilə bölüşür": 18.556,
+    "3|Kiçik yük": 22.583,
+    "3|amma daha yavaşdır": 24.079,
+    "4|səkkiz yüz": 27.359,
+    "4|altmış": 30.326,
+    "4|daha sərfəlidir": 33.98,
+    "3|hər palet üçün": 20.547,
+    "4|On dörd": 31.523
+   }
+  };</script>
 <script src="engine.js"></script>
 <script src="timing.js"></script>
 <script>
@@ -269,7 +313,6 @@
         <text class="chart-label" x="${X(0) - 18}" y="${Y(2000) + 11}" text-anchor="end">2 000</text>
         <text class="chart-label" x="${X(0)}" y="${Y(0) + 50}" text-anchor="middle">0</text>
         <text class="chart-label" x="${X(33)}" y="${Y(0) + 50}" text-anchor="middle">33</text>
-        <text class="chart-label" x="${X(0)}" y="${Y(2000) - 44}" text-anchor="middle">AZN</text>
         <text class="chart-label" x="${(X(0) + X(33)) / 2}" y="${Y(0) + 104}" text-anchor="middle" style="font-weight:400">Göndərişdəki paletlər (tam maşına 33 palet yerləşir)</text>
       </g>
       <text id="lbl-800" class="chart-label" x="${X(0) - 18}" y="${Y(800) + 11}" text-anchor="end" style="fill:${C.goldD};font-weight:600" opacity="0">800</text>

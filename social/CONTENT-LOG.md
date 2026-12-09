@@ -4,7 +4,7 @@ Everything already published on the company accounts, newest first. Add a line f
 
 | Date | Channel | Format | Topic | Headline |
 |---|---|---|---|---|
-| 2026-12 (ready, not posted yet) | LinkedIn, Instagram | Video, 28 s, illustrated, "Supply chain explained" | FTL vs LTL: full truck €800 vs €60 a shared pallet, full truck cheaper from 14 pallets (example figures); article /insights/ftl-vs-ltl/ | "Full truck or shared truck?" / "Tam maşın, yoxsa yığma yük?" |
+| 2026-12 (ready for Thu 10 Dec, not posted yet) | LinkedIn (English, 28 s), Instagram (Azerbaijani, 39 s, Gemini Charon, manat) | Video, illustrated, "Supply chain explained" | FTL vs LTL: full truck €800 vs €60 a shared pallet, full truck cheaper from 14 pallets (example figures); article /insights/ftl-vs-ltl/ | "Full truck or shared truck?" / "Tam maşın, yoxsa yığma yük?" |
 | 2026-12-08 | Instagram | Video, 30 s, Gemini voice (Charon) | Cost to serve: customer A earns 2,400 AZN, customer B loses 200 AZN (example figures) | "Hansı müştəri sizə zərər gətirir?" / "Which customer is losing you money?" |
 | 2026-12-08 | LinkedIn | Video, 30 s, English voice (Azure Andrew) | Cost to serve: customer A earns $2,400, customer B loses $200 (example figures) | "Two customers buy the same product at the same price." |
 | 2026-12-11 (planned) | Instagram, LinkedIn | Photo post | Logistics emissions: freight CO₂ baseline (tonne-km × factor, ISO 14083, GLEC) | "Müştəri daşımaların CO₂ hesabatını istəsə, hazırsınız?" / "If a customer asks for your freight CO₂, are you ready?" |
