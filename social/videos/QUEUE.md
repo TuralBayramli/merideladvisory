@@ -6,6 +6,55 @@ The "Meridel daily content" task sends Tural the day's two files and texts at ab
 
 New videos are made to the standard in `../BRAND.md` ("Videos"), at least a few days before their date. Add each one here with both captions.
 
+## Fri 2026-12-11: Safety stock
+
+- Instagram Reel: `2026-12-11-safety-stock-az.mp4` (Azerbaijani; made on 10 December, after the Gemini voice limit resets)
+- LinkedIn video: `2026-12-11-safety-stock-en.mp4` (56 s, English)
+
+Instagram caption:
+
+```
+Vaxtında sifariş verdiniz, amma mal yenə qurtardı?
+
+Səbəb sadədir: satış da, çatdırılma da heç vaxt plana tam uyğun getmir. Sığorta ehtiyatı (safety stock) məhz bu dəyişkənliyə qarşı buferdir.
+
+Nümunə: gündə orta hesabla 100 qutu satılır, adi dəyişkənlik ±20 qutudur, çatdırılma 9 gün çəkir.
+20 × √9 = 60
+60 × 1,65 ≈ 100 qutu sığorta ehtiyatı (halların 95%-i üçün).
+Sifariş anı: 900 + 100 = 1 000 qutu.
+
+Az olsa, rəflər boşalır. Çox olsa, pul anbarda yatır.
+
+Ətraflı: link bioda.
+
+—
+Ordered on time, still ran out? Safety stock is the buffer for swings in sales and delivery. Example: 100 boxes a day, ±20, 9 days' delivery, so 20 × √9 × 1.65 ≈ 100 boxes; reorder at 1,000. Link in bio.
+
+#ehtiyat #anbar #logistika #safetystock #inventory #supplychain
+```
+
+LinkedIn text:
+
+```
+Ordered on time, and still ran out of stock?
+
+Sales and deliveries never follow the plan exactly. Safety stock is the buffer for those swings, and it should be calculated, not guessed.
+
+It depends on two things: how much daily sales go up and down, and how long the supplier takes to deliver.
+
+An example: you sell about 100 boxes a day, with a typical swing of 20, and delivery takes 9 days.
+- Over 9 days the swings partly cancel out, so the swing grows with the square root of the days: 20 × √9 = 60.
+- To be covered in 95 cases out of 100, multiply by 1.65: about 100 boxes of safety stock.
+- Reorder when stock falls to 1,000: 900 for the nine days of sales, plus the 100 buffer.
+
+Too little, and the shelves run empty. Too much, and cash sits in the warehouse. A rule like "two weeks of cover for everything" usually gets both wrong at once.
+
+How it works:
+https://merideladvisory.com/insights/safety-stock/
+
+#Inventory #SupplyChain #SafetyStock #Logistics
+```
+
 ## Sat 2026-12-12: FTL vs LTL (Tural posts it himself; not in the daily task)
 
 - Instagram Reel: `2026-12-12-ftl-ltl-az.mp4` (39 s, Azerbaijani, manat)
@@ -56,7 +105,6 @@ One a working day is enough to stay ahead (the Gemini voice allows about 10 line
 
 | Date | Topic | Article to link |
 |---|---|---|
-| Fri 2026-12-11 | Safety stock: working it out from sales swings and delivery time, with a worked example (the 95% vs 99% angle was already a picture post on 2 December) | `/insights/safety-stock/` |
 | Mon 2026-12-14 | OTIF: how to measure it per order and per line, and why one delivery can score 100% or 60% ("On time. But in full?" was already a picture post on 25 November) | `/insights/logistics-kpis/` |
 | Wed 2026-12-16 | Incoterms: who pays for what, and where the risk passes to the buyer | none yet (write one) |
 | Fri 2026-12-18 | Cross-docking: goods that go through the warehouse without being stored | none yet (write one) |

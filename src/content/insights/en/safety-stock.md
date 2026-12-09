@@ -9,6 +9,11 @@ takeaways:
   - 'Moving from 95% to 99% service needs about 40% more safety stock, so make it a business decision.'
 figure: safety
 figureBefore: 2
+video:
+  src: /videos/safety-stock-en-720.mp4
+  poster: /videos/safety-stock-en-poster.webp
+  length: '0:56'
+  title: 'Safety stock in under a minute'
 topic: "inventory"
 terms:
   - "safety-stock"

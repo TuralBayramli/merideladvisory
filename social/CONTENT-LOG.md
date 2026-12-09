@@ -4,6 +4,7 @@ Everything already published on the company accounts, newest first. Add a line f
 
 | Date | Channel | Format | Topic | Headline |
 |---|---|---|---|---|
+| 2026-12-11 (planned) | LinkedIn (English, 56 s); Instagram (Azerbaijani, Gemini Charon) | Video, illustrated, "Supply chain explained" | Safety stock from sales swings and delivery time: 100 boxes a day ±20, 9 days, 20 × √9 × 1.65 ≈ 100, reorder at 1,000 (example figures); article /insights/safety-stock/ | "Ordered on time, still ran out?" / "Vaxtında sifariş, mal yenə qurtardı?" |
 | 2026-12 (ready, not posted yet) | Instagram (Azerbaijani), LinkedIn (English), stories | Contact card, light illustrated look (`posts/build_contact.py`) | Where to find us: Instagram, LinkedIn page, website, email and the free 20-minute call | "Bizi burada tapın" / "Where to find us" |
 | 2026-12-09 (shared by Tural) | LinkedIn (English, 49 s); Instagram (Azerbaijani, 66 s, Gemini Charon) | Video, illustrated, "Supply chain explained" | ABC-XYZ analysis: 80/15/5 by value, steady/variable/erratic demand, rules for AX, AZ, CZ; article /insights/abc-xyz-analysis/ | "Thousands of products, one rule for all?" / "Minlərlə məhsul, hamısı üçün bir qayda?" |
 | 2026-12-12 (planned; Tural posts it himself) | LinkedIn (English, 28 s), Instagram (Azerbaijani, 39 s, Gemini Charon, manat) | Video, illustrated, "Supply chain explained" | FTL vs LTL: full truck €800 vs €60 a shared pallet, full truck cheaper from 14 pallets (example figures); article /insights/ftl-vs-ltl/ | "Full truck or shared truck?" / "Tam maşın, yoxsa yığma yük?" |
