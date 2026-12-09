@@ -107,9 +107,20 @@ Tural's standard for every new video (8 and 9 December 2026), as in `video/ftl-l
 
 Suggested times (Baku time; Dubai is the same time zone, UTC+4):
 
-- Each post goes on Instagram and the LinkedIn company page on the same day at the same time: 09:30, Monday, Wednesday and Friday.
-- Videos: 09:30 on Tuesday and Thursday, the Azerbaijani version as an Instagram Reel and the English version on the LinkedIn company page. On Instagram, videos come first; pictures continue on LinkedIn.
-- Stories: 09:30 on Tuesday and Thursday.
+The weekly schedule (Tural's decision, 9 December 2026), every slot at 09:30:
+
+| Day | Instagram (Tural posts) | LinkedIn company page |
+|---|---|---|
+| Monday | Picture post (Azerbaijani, English underneath) | Picture post (English), posted by the "Meridel LinkedIn posting" task through Typefully |
+| Tuesday | Reel (Azerbaijani video), then shared to the story | Video (English), uploaded by Tural |
+| Wednesday | Story: a poll, question or teaser for Friday | — |
+| Thursday | Reel (Azerbaijani video), then shared to the story | Video (English), uploaded by Tural |
+| Friday | Picture post | Picture post, through Typefully |
+
+- Two picture posts a week, because the Typefully free plan allows 10 posts a month. Typefully can't upload images or videos from the cloud sessions, so the LinkedIn picture posts go out with the article's link preview until that is fixed.
+- Two videos a week. Finished videos and their captions wait in `videos/` (see `videos/QUEUE.md`); make each one at least a few days before its date.
+- A week's picture posts and videos are on different topics.
+- No posts on public holidays in Azerbaijan (31 December and 1 January, Novruz, Ramadan and Gurban holidays).
 
 ## Outreach emails
 
