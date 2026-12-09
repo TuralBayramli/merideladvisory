@@ -51,15 +51,16 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Find the scripts this push added or changed
+        # ':(glob)' keeps '*' from matching '/', so scripts in social/voice/drafts/ are left alone.
         id: changed
         if: ${{ github.event_name == 'push' }}
         env:
           BEFORE: ${{ github.event.before }}
         run: |
           if git fetch --no-tags --depth=1 origin "$BEFORE" 2>/dev/null; then
-            files=$(git diff --name-only --diff-filter=d "$BEFORE" HEAD -- 'social/voice/*.txt')
+            files=$(git diff --name-only --diff-filter=d "$BEFORE" HEAD -- ':(glob)social/voice/*.txt')
           else
-            files=$(git show --name-only --diff-filter=d --format= HEAD -- 'social/voice/*.txt')
+            files=$(git show --name-only --diff-filter=d --format= HEAD -- ':(glob)social/voice/*.txt')
           fi
           names=$(printf '%s\n' $files | xargs -r -n1 basename | sed 's/\.txt$//' | paste -sd, -)
           echo "Scripts: ${names:-none}"
