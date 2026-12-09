@@ -145,6 +145,32 @@ def gemini(text: str, voice: str, style: str, lang: str, key: str) -> bytes:
     return buf.getvalue()
 
 
+def reusable(folder: str, lang: str, style: str, own_script: str) -> dict:
+    """Gemini clips already in social/audio from this voice, with the same language and style, by
+    paragraph text: a line said in an earlier video (such as the closing name) is copied, not asked
+    for again, which saves the free key's small daily limit. Texts come from texts.json beside the
+    clips or, for clips made before texts.json existed, from their script (not the one being made,
+    whose text may just have changed)."""
+    found = {}
+    for about in sorted((ROOT / 'social/audio').glob(f'*/{folder}/about.txt')):
+        lines = about.read_text(encoding='utf-8').splitlines()
+        if len(lines) < 2 or not lines[0].endswith(f'({lang})') or not lines[1].endswith(f'style: {style or "none"}'):
+            continue
+        saved = about.parent / 'texts.json'
+        script = ROOT / 'social/voice' / f'{about.parent.parent.name}.txt'
+        if saved.exists():
+            texts = json.loads(saved.read_text(encoding='utf-8'))
+        elif script.exists() and script.stem != own_script:
+            texts = paragraphs(script.read_text(encoding='utf-8'))
+        else:
+            continue
+        for i, text in enumerate(texts, 1):
+            clip = about.parent / f'p{i:02d}.wav'
+            if clip.exists():
+                found.setdefault(text, clip)
+    return found
+
+
 _eleven_ids = {}
 
 
@@ -215,9 +241,15 @@ def main():
                 continue
             folder = v.replace(':', '-')
             out = ROOT / 'social/audio' / s / (f'{folder}-{label}' if label else folder)
+            cache = reusable(folder, lang, style, s) if engine == 'gemini' else {}
+            reused = 0
             try:
                 made = []
                 for i, p in enumerate(paras, 1):
+                    if p in cache:
+                        made.append((f'p{i:02d}.wav', cache[p].read_bytes()))
+                        reused += 1
+                        continue
                     if engine == 'gemini':
                         made.append((f'p{i:02d}.wav', gemini(p, name, style, lang, keys['gemini'])))
                     elif engine == 'elevenlabs':
@@ -237,7 +269,9 @@ def main():
                    'elevenlabs': f'ElevenLabs model {os.environ.get("ELEVENLABS_MODEL", "").strip() or "eleven_v4"}, rate {rate}',
                    'azure': f'Azure, rate {rate}, pitch {pitch}'}[engine]
             (out / 'about.txt').write_text(f'{v} ({lang})\n{how}\n', encoding='utf-8')
-            print(f'{s} / {out.name}: {len(paras)} paragraphs ({lang}, rate {rate}, pitch {pitch})', flush=True)
+            (out / 'texts.json').write_text(json.dumps(paras, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+            print(f'{s} / {out.name}: {len(paras)} paragraphs ({lang}, rate {rate}, pitch {pitch})'
+                  + (f', {reused} copied from earlier clips' if reused else ''), flush=True)
     print(f'about {chars} characters used', flush=True)
     for f in failed:
         print(f'NOT MADE  {f}', flush=True)
