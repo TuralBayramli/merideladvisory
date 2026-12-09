@@ -1,5 +1,4 @@
 # Voiceover for social/video/ftl-ltl-az.html (Azerbaijani): FTL vs LTL, illustrated style
-# Kept in drafts/ until Gemini's daily free limit allows it; move it to social/voice/ to make the voice.
 # One paragraph per scene, separated by a blank line. Write numbers as words.
 # voice: gemini:Charon
 # lang: az-AZ
