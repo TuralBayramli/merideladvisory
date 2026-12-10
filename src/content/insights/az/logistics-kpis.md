@@ -10,6 +10,11 @@ takeaways:
   - "Xidmət göstəricilərinin yanında sifariş başına xərc kimi xərc göstəricisi saxlayın və hər uğursuzluğun səbəbini qeyd edin."
 figure: otif
 figureBefore: 3
+video:
+  src: /videos/otif-az-720.mp4
+  poster: /videos/otif-az-poster.webp
+  length: '1:05'
+  title: 'OTIF qısa videoda'
 bottomLine: "Aydın tərifi, hədəfi və cavabdehi olan bir neçə KPI əlli rəqəmli paneldən daha çox şey deyir. OTIF, doldurulma dərəcəsi və sifariş başına xərclə başlayın və hər uğursuzluğun səbəbini qeyd edin."
 faq:
   - q: "OTIF vaxtında çatdırılma ilə eynidirmi?"

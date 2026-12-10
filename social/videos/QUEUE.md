@@ -99,13 +99,61 @@ https://merideladvisory.com/insights/ftl-vs-ltl/
 #Logistics #Transport #SupplyChain #FreightCost
 ```
 
+## Mon 2026-12-14: OTIF
+
+- Instagram Reel: `2026-12-14-otif-az.mp4` (65 s, Azerbaijani)
+- LinkedIn video: `2026-12-14-otif-en.mp4` (52 s, English)
+
+Instagram caption:
+
+```
+Daşıma hesabatı: 98% vaxtında. Müştəri isə narazı. Niyə?
+
+Çünki müştəri OTIF-ə baxır: vaxtında və tam (On Time, In Full). Sifariş razılaşdırılmış gündə, bütün məhsullar və bütün qutularla çatmalıdır.
+
+Nümunə: 5 məhsul, hər birindən 10 qutu. Sifariş vaxtında çatır, amma bir məhsuldan 8 qutu gəlir.
+Vaxta görə: 100%
+Qutu sayına görə: 96%
+Sətirlərə görə: 80%
+Sifarişə görə: 0%
+
+Bir çatdırılma, dörd nəticə. OTIF-i sifariş üzrə ölçün, müştərinin gördüyü kimi. Sonra əskik sətirlərin səbəbini tapın: ehtiyat, yığım, yoxsa daşıma.
+
+Ətraflı: link bioda.
+
+—
+98% on time, and the customer is still unhappy? One delivery with one short line scores 100% on time, 96% by cases, 80% by lines and 0% by orders. Measure OTIF by order, the way the customer sees it. Link in bio.
+
+#logistika #OTIF #təchizatzənciri #KPI #logistics #supplychain
+```
+
+LinkedIn text:
+
+```
+98% on time in the transport report. A customer who still says you let them down. Both can be true.
+
+Customers count OTIF: on time, in full. The order arrives on the agreed day, with every product and every case, or it fails.
+
+Take one order: five products, ten cases each. It arrives on the agreed day, but one product is two cases short. The same delivery scores:
+- 100% on time
+- 96% by cases (48 of 50)
+- 80% by lines (4 of 5)
+- 0% by orders, which is how the customer sees it
+
+Reports that count cases or on-time arrivals can look good while customers walk away. Measure OTIF by order, then record why each line fell short: stock, picking or transport. That list tells you what to fix first.
+
+The KPIs that matter, and how to define them:
+https://merideladvisory.com/insights/logistics-kpis/
+
+#Logistics #OTIF #SupplyChain #KPI
+```
+
 ## Still to make
 
 One a working day is enough to stay ahead (the Gemini voice allows about 10 lines a day). Make them in this order:
 
 | Date | Topic | Article to link |
 |---|---|---|
-| Mon 2026-12-14 | OTIF: how to measure it per order and per line, and why one delivery can score 100% or 60% ("On time. But in full?" was already a picture post on 25 November) | `/insights/logistics-kpis/` |
 | Wed 2026-12-16 | Incoterms: who pays for what, and where the risk passes to the buyer | none yet (write one) |
 | Fri 2026-12-18 | Cross-docking: goods that go through the warehouse without being stored | none yet (write one) |
 | Mon 2026-12-21 | Reorder point: when to order, from demand during the delivery time plus safety stock | `/insights/safety-stock/` |

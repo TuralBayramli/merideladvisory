@@ -10,6 +10,11 @@ takeaways:
   - "Put a cost measure such as cost per order next to the service measures, and record the reason for every failure."
 figure: otif
 figureBefore: 3
+video:
+  src: /videos/otif-en-720.mp4
+  poster: /videos/otif-en-poster.webp
+  length: '0:52'
+  title: 'OTIF in under a minute'
 bottomLine: "A few KPIs with clear definitions, a target and an owner tell you more than a dashboard of fifty numbers. Start with OTIF, fill rate and cost per order, and record why each failure happened."
 faq:
   - q: "Is OTIF the same as on-time delivery?"
