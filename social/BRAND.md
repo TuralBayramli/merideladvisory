@@ -125,7 +125,7 @@ The weekly schedule (Tural's decision, 9 December 2026), every slot at 09:30:
 
 ## Outreach emails
 
-First emails to companies Tural doesn't know yet. He sends every one himself.
+First emails to companies Tural doesn't know yet. A scheduled task ("Meridel daily lead list") researches about 40 new companies every weekday at 12:38 Warsaw time, 200 a week (Tural's target, 10 December 2026), and drafts their emails in the private lead tracker. Tural approves each day's batch in his main Meridel chat, and Claude sends it the next working day from 10:00 Baku time. Nothing is sent without his OK on that batch.
 
 - **Language:** Azerbaijani for Azerbaijani companies, Turkish for Turkish companies (their signature links to the Turkish site, merideladvisory.com/tr/). English for UAE and Polish companies, and for international groups' branches or plants in Azerbaijan or Türkiye (their managers often don't read the local language).
 - **Length:** 90 to 150 words. Short paragraphs; no attachments; at most one link (the website, in the signature).
@@ -139,6 +139,28 @@ First emails to companies Tural doesn't know yet. He sends every one himself.
 - **Addresses:** only general business addresses (info@, sales@, office@) published on the company's own website or an official listing (a government agency, chamber, stock-exchange disclosure or trade-fair page), with a note of where each was found. Never guess an address, never use a personal one, and never take one from contact-data sites or bought lists.
 - **Sources (Tural's rule from 3 December 2026):** always use better and newer sources. Prefer the address on the company's own site; use an official listing only when it is recent (older lists, such as the Economic Zones resident list, produced bounces). Check the company is still operating, write only about recent, confirmed news, and never call something "planned" unless the source says so this year.
 - **Pace:** up to 40 new emails a day across Azerbaijan, the UAE, Poland and Türkiye (Tural's decision, from 3 December 2026), each sent on its own (never in CC or BCC) and spaced a few minutes apart from 10:00 Baku time (Polish companies from 10:00 Warsaw time). The mailbox is checked three times each working day, around 10:00, 13:00 and 16:00 Warsaw time. If 3 or more emails bounce in a day, consider going back to 30. One reminder after 7 days in the same thread, then stop. Anyone who says no is never written to again.
+
+**Reminders** (approved by Tural, 10 December 2026). Sent once, 7 days or more after the first email, as a reply in the same thread with the greeting from the first email, the logo signature and no web address. Partners that were offered a seminar get the second version.
+
+```
+Ötən həftə göndərdiyim məktubu qısaca xatırlatmaq istədim. Faydalı olarsa, sizin üçün şərti rəqəmlərlə bir səhifəlik nümunə hazırlaya bilərəm. Bu, pulsuzdur və sizdən heç bir məlumat tələb etmir.
+
+Bu nümunəni sizə göndərməyimi istərdinizmi?
+```
+
+```
+Geçen hafta gönderdiğim e-postayı kısaca hatırlatmak istedim. Faydalı olursa, sizin için örnek rakamlarla tek sayfalık bir örnek hazırlayabilirim. Ücretsizdir ve sizden herhangi bir veri gerektirmez.
+
+Bu örneği size göndermemi ister misiniz?
+```
+
+```
+A short follow-up to my email last week. If it would help, I can prepare the one-page example for your case, built on illustrative numbers. It's free and needs no data from your side.
+
+Would that be useful for your team?
+```
+
+Partner version: "Faydalı olarsa, üzvləriniz üçün şərti nümunə üzərində 30 dəqiqəlik pulsuz onlayn seminarı məmnuniyyətlə keçirərəm; iştirakçılar heç bir məlumat paylaşmır. / Bu, üzvləriniz üçün maraqlı ola bilərmi?" and "If it would help, I'd be glad to run the free 30-minute online session I mentioned, built on a made-up example, where nobody shares any data. / Would this be of interest?". Each reminder ends with the usual opt-out line, thanks and signature, without the website line.
 
 Azerbaijani ending:
 
