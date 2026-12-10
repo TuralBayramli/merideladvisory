@@ -1,0 +1,20 @@
+# Voiceover for social/video/otif-en.html (English): OTIF, illustrated style
+# One paragraph per scene, separated by a blank line. Lines starting with # are ignored,
+# except the settings below, which the "Make voiceover" workflow uses when it runs on a push.
+# Write numbers as words.
+# voice: en-US-AndrewMultilingualNeural
+# lang: en-US
+# rate: +12%
+# pitch: 0%
+
+The transport report says ninety-eight percent on time. The customer still says you let them down. Both can be true.
+
+Customers count OTIF: on time, in full. The order must arrive on the agreed day, with every product and every case. Miss either, and the whole order fails.
+
+An example: an order for five products, ten cases each. It arrives on the agreed day, but one product is short: eight cases instead of ten.
+
+On time, this delivery scores a hundred percent. By cases, forty-eight out of fifty: ninety-six. By lines, four out of five: eighty. By orders, the way the customer sees it: zero.
+
+So measure OTIF by order, the way your customer feels it. Then find out why lines fall short: stock, picking or transport. That is where you win the customer back.
+
+Meridel Advisory.

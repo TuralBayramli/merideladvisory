@@ -1,0 +1,18 @@
+# Voiceover for social/video/otif-az.html (Azerbaijani): OTIF, illustrated style
+# Kept in drafts until it is pushed on its own (Gemini quota is about 10 lines a day).
+# One paragraph per scene, separated by a blank line. Write numbers as words.
+# voice: gemini:Charon
+# lang: az-AZ
+# style: Read this aloud in Azerbaijani as a native speaker from Baku, in a calm, confident and warm voice, like a business presenter, with natural Azerbaijani stress and intonation
+
+Daşıma hesabatına görə, sifarişlərin doxsan səkkiz faizi vaxtında çatır. Müştəri isə yenə narazıdır. İkisi də haqlı ola bilər.
+
+Müştəri OTIF-ə baxır: vaxtında və tam. Sifariş razılaşdırılmış gündə, bütün məhsullar və bütün qutularla çatmalıdır. Biri pozulsa, bütün sifariş uğursuz sayılır.
+
+Nümunə: beş məhsuldan ibarət sifariş, hər birindən on qutu. Sifariş razılaşdırılmış gündə çatır, amma bir məhsul əskikdir: on yox, səkkiz qutu.
+
+Vaxt baxımından bu çatdırılma yüz faizdir. Qutu sayına görə, əllidən qırx səkkiz: doxsan altı. Sətirlərə görə, beşdən dörd: səksən. Sifarişə görə, yəni müştərinin gözü ilə: sıfır.
+
+Ona görə OTIF-i sifariş üzrə ölçün, müştərinin hiss etdiyi kimi. Sonra əskik sətirlərin səbəbini tapın: ehtiyat, yığım, yoxsa daşıma. Müştərini məhz orada geri qazanırsınız.
+
+Meridel Ədvayzori.
