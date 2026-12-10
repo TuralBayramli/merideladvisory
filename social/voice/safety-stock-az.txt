@@ -1,5 +1,4 @@
 # Voiceover for social/video/safety-stock-az.html (Azerbaijani): safety stock, illustrated style
-# Kept in drafts until the Gemini quota resets (09:00 Warsaw); move to social/voice/ to make the voice.
 # One paragraph per scene, separated by a blank line. Write numbers as words.
 # voice: gemini:Charon
 # lang: az-AZ
