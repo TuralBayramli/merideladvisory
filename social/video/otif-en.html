@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OTIF</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="engine.css">
+<style>
+  /* Illustrated look (light), as in safety-stock-en.html. */
+  :root {
+    --paper: #efe9dd; --card: #fbf8f2; --ink: #14213a; --ink-2: #3a4a6b; --gold-d: #8f7142;
+    --sky-d: #5f86d8; --sky-t: #dbe6fb; --gold-t: #ecdcb9; --madder-t: #f7d6d1; --grey-t: #e3e7ef;
+  }
+  body { background: var(--paper); color: var(--ink); }
+  #brand { color: var(--ink); --logo-gold: #9a7a48; gap: 0; }
+  #brand svg { width: auto; height: 86px; display: block; }
+  #series {
+    position: absolute; right: var(--x); top: 128px; padding: 10px 24px 12px;
+    border: 2.5px solid var(--ink); border-radius: 999px; font: 500 28px/1 var(--sans); color: var(--ink);
+  }
+  .title { font: 500 104px/1.02 var(--serif); letter-spacing: -0.02em; }
+  .head2 { font: 500 92px/1.04 var(--serif); letter-spacing: -0.02em; }
+  .sub { font: 400 48px/1.15 var(--sans); color: var(--ink-2); }
+  .cap { font: 500 52px/1.25 var(--sans); text-wrap: balance; }
+  .small { font: 400 32px/1.25 var(--sans); color: var(--ink-2); }
+  .chip {
+    position: absolute; left: var(--x); display: inline-flex; align-items: center; gap: 18px;
+    padding: 16px 30px 18px; border-radius: 999px; font: 500 40px/1 var(--sans); border: 3px solid var(--ink); white-space: nowrap; color: var(--ink);
+  }
+  .chip b { font-weight: 700; }
+  .chip.gold { background: var(--gold-t); }
+  .chip.sky { background: var(--sky-t); }
+  .chip.madder { background: var(--madder-t); }
+  .chip.plain { background: var(--card); }
+  .art { position: absolute; }
+  .art svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .pop { transform-box: fill-box; transform-origin: 50% 85%; }
+  .card {
+    position: absolute; left: var(--x); right: var(--x); height: 220px; border: 3px solid var(--ink);
+    border-radius: 28px; background: var(--card); overflow: hidden;
+  }
+  .card .ico {
+    position: absolute; left: 30px; top: 40px; width: 136px; height: 136px; border-radius: 50%;
+    border: 3px solid var(--ink);
+  }
+  .card .ico svg { width: 100%; height: 100%; display: block; }
+  .card h3 { position: absolute; left: 196px; top: 46px; margin: 0; font: 500 48px/1.1 var(--sans); }
+  .card p { position: absolute; left: 196px; top: 112px; width: 330px; margin: 0; font: 400 32px/1.2 var(--sans); color: var(--ink-2); }
+  .card svg.side { position: absolute; right: 30px; top: 40px; width: 260px; height: 140px; }
+  .formula {
+    position: absolute; left: var(--x); right: var(--x); height: 250px; border: 3px solid var(--ink);
+    border-radius: 28px; background: var(--card);
+  }
+  .formula .eq { position: absolute; left: 0; right: 0; top: 40px; text-align: center; font: 500 104px/1 var(--serif); letter-spacing: -0.01em; white-space: nowrap; }
+  .formula .eq span { display: inline-block; }
+  .formula .lbls { position: absolute; left: 0; right: 0; top: 172px; display: flex; justify-content: center; gap: 0; font: 400 30px/1.1 var(--sans); color: var(--ink-2); }
+  .formula .lbls span { display: inline-block; text-align: center; }
+  #endlogo { position: absolute; left: 170px; top: 520px; width: 740px; }
+  #endlogo svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .end-line { top: 1150px; text-align: center; font: 400 46px/1 var(--sans); color: var(--ink-2); }
+  .end-url { top: 1236px; text-align: center; font: 600 50px/1 var(--sans); color: var(--gold-d); }
+  .score { position: absolute; left: var(--x); right: var(--x); height: 190px; }
+  .score h3 { position: absolute; left: 0; top: 0; margin: 0; font: 500 52px/1 var(--sans); }
+  .score .det { position: absolute; left: 0; top: 66px; font: 400 32px/1 var(--sans); color: var(--ink-2); }
+  .score .num { position: absolute; right: 0; top: -6px; font: 500 92px/1 var(--serif); letter-spacing: -0.02em; }
+  .score .track { position: absolute; left: 0; right: 0; top: 126px; height: 44px; border: 3px solid var(--ink); border-radius: 22px; background: var(--card); overflow: hidden; }
+  .score .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-right: 3px solid var(--ink); }
+  .tile { position: absolute; width: 268px; height: 300px; border: 3px solid var(--ink); border-radius: 28px; background: var(--card); }
+  .tile .ico { position: absolute; left: 50%; top: 36px; width: 150px; height: 150px; margin-left: -75px; border-radius: 50%; border: 3px solid var(--ink); }
+  .tile .ico svg { width: 100%; height: 100%; display: block; }
+  .tile p { position: absolute; left: 0; right: 0; top: 214px; margin: 0; text-align: center; font: 500 42px/1 var(--sans); }
+</style>
+</head>
+<body>
+
+<div id="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206.64 46" width="206.64" height="46" aria-hidden="true"><g transform="translate(0 0) scale(0.72)"><defs><clipPath id="brand-in"><circle cx="32" cy="32" r="26.8"/></clipPath><mask id="brand-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><circle cx="46.28" cy="14.5" r="4.4" fill="#000"/></mask></defs><g clip-path="url(#brand-in)"><g mask="url(#brand-gap)"><path d="M32 5A25.03 27 0 0 0 32 59" fill="none" style="stroke:var(--logo-gold,#9a7a48)" stroke-width="0.8" stroke-opacity="0.6"/><path d="M32 5A17.36 27 0 0 0 32 59" fill="none" style="stroke:var(--logo-gold,#9a7a48)" stroke-width="0.8" stroke-opacity="0.6"/><path d="M32 5A5.61 27 0 0 0 32 59" fill="none" style="stroke:var(--logo-gold,#9a7a48)" stroke-width="0.8" stroke-opacity="0.6"/><path d="M32 5A7.44 27 0 0 1 32 59" fill="none" style="stroke:var(--logo-gold,#9a7a48)" stroke-width="0.8" stroke-opacity="0.6"/><path d="M32 5A18.76 27 0 0 1 32 59" fill="none" style="stroke:var(--logo-gold,#9a7a48)" stroke-width="2.2"/><path d="M32 5A25.68 27 0 0 1 32 59" fill="none" style="stroke:var(--logo-gold,#9a7a48)" stroke-width="0.8" stroke-opacity="0.6"/></g></g><circle cx="32" cy="32" r="30" fill="none" style="stroke:var(--logo-gold,#9a7a48)" stroke-width="1.4"/><circle cx="32" cy="32" r="27.2" fill="none" style="stroke:var(--logo-gold,#9a7a48)" stroke-width="0.8" stroke-opacity="0.7"/><circle cx="46.28" cy="14.5" r="2.5" fill="currentColor"/></g><path d="M83.22 23.88 85.48 24.33V24.59H79.03V24.33L81.3 23.88L80.12 7.63L80.3 7.66L73 24.84H72.66L65.16 7.88L65.34 7.85L64.27 23.88L66.67 24.33V24.59H61.4V24.33L63.66 23.88L64.76 7.63L62.46 6.99V6.72H66.64L73.69 22.69H73.3L80.06 6.72H84.45V7.01L81.96 7.45Z M102.11 11.63 101.68 15.26 102.11 18.86H101.9L100.67 15.62L94.67 15.4V15.1L100.67 14.84L101.9 11.63ZM105.7 11.42 105.45 11.5 103.26 7.05 104.62 7.3H94.32V6.72H103.46L104.71 6.1H104.79ZM103.61 24.26 106.22 19.72 106.46 19.79 105.15 25.24H105.06L103.78 24.59H94.32V24.01H104.92ZM91.62 24.59V24.33L93.88 23.88V7.43L91.62 6.99V6.72H95.77V24.59Z M119.51 15.08Q121.41 15.08 122.56 14.06Q123.7 13.05 123.7 11.08Q123.7 9.89 123.18 9.03Q122.67 8.18 121.48 7.71Q120.3 7.25 118.29 7.25H115.67V6.72H119.27Q121.64 6.72 123.04 7.29Q124.44 7.86 125.05 8.83Q125.65 9.81 125.65 11.05Q125.65 12.17 125.07 13.11Q124.48 14.05 123.33 14.65Q122.17 15.25 120.49 15.38V15.33Q121.62 15.34 122.32 15.6Q123.02 15.85 123.52 16.43Q124.01 17.02 124.49 18.03L126.41 22.03Q126.89 23.03 127.24 23.51Q127.58 23.98 128.01 24.12Q128.43 24.25 129.14 24.25V24.59Q128.02 24.68 127.3 24.65Q126.59 24.63 126.12 24.4Q125.65 24.17 125.29 23.67Q124.93 23.16 124.51 22.3L122.49 18.05Q122.02 17.04 121.64 16.52Q121.26 15.99 120.85 15.8Q120.44 15.61 119.85 15.61H115.67V15.08ZM117.02 6.72V23.88L119.28 24.33V24.59H112.87V24.33L115.13 23.88V7.43L112.87 6.99V6.72Z M140.83 24.33V24.59H134.42V24.33L136.68 23.88V7.43L134.42 6.99V6.72H140.84V6.99L138.57 7.43V23.88Z M162.46 15.48Q162.46 11.39 160.16 9.35Q157.85 7.3 153.51 7.3H150.34L150.45 6.72H154.21Q157.51 6.72 159.79 7.73Q162.07 8.74 163.25 10.66Q164.44 12.58 164.44 15.32Q164.44 18.39 163.11 20.45Q161.79 22.51 159.51 23.55Q157.23 24.59 154.36 24.59H150.45L150.34 24.01H153.94Q156.59 24.01 158.5 23.15Q160.41 22.28 161.44 20.4Q162.46 18.52 162.46 15.48ZM147.44 24.59V24.33L149.71 23.88V7.43L147.44 6.99V6.72H151.6V24.59Z M181.64 11.63 181.21 15.26 181.64 18.86H181.43L180.2 15.62L174.2 15.4V15.1L180.2 14.84L181.43 11.63ZM185.23 11.42 184.98 11.5 182.79 7.05 184.15 7.3H173.85V6.72H182.98L184.24 6.1H184.31ZM183.13 24.26 185.75 19.72 185.99 19.79 184.67 25.24H184.59L183.31 24.59H173.85V24.01H184.45ZM171.14 24.59V24.33L173.41 23.88V7.43L171.14 6.99V6.72H175.3V24.59Z M205.03 25.24H204.94L203.66 24.59H195.1V24.01H204.8L203.49 24.26L206.1 19.72L206.34 19.79ZM196.55 7.43V24.59H192.39V24.33L194.66 23.88V7.43L192.39 6.99V6.72H198.81V6.99Z" fill="currentColor"/><path d="M67.86 38.16H66.96L66.32 36.26H63.72L63.09 38.16H62.21L64.49 31.59H65.58ZM66.11 35.51 65.33 33.25 65.04 32.39H64.99L64.71 33.25L63.93 35.51Z M73.63 38.16V31.59H75.86Q76.68 31.59 77.3 31.96Q77.91 32.32 78.24 33.05Q78.57 33.78 78.57 34.88Q78.57 35.97 78.24 36.7Q77.91 37.43 77.3 37.79Q76.68 38.16 75.86 38.16ZM74.49 37.39H75.86Q76.39 37.39 76.79 37.16Q77.19 36.92 77.42 36.48Q77.65 36.04 77.65 35.41V34.34Q77.65 33.71 77.42 33.26Q77.19 32.82 76.79 32.59Q76.39 32.36 75.86 32.36H74.49Z M87.06 38.16H86.03L83.86 31.59H84.77L85.84 34.88L86.54 37.3H86.59L87.3 34.88L88.38 31.59H89.26Z M97.39 38.16H94.7V37.44H95.61V32.31H94.7V31.59H97.39V32.31H96.48V37.44H97.39Z M105.38 38.27Q104.58 38.27 104.01 37.96Q103.43 37.66 103.04 37.13L103.66 36.59Q104.01 37.04 104.43 37.27Q104.85 37.51 105.41 37.51Q106.1 37.51 106.46 37.18Q106.81 36.86 106.81 36.32Q106.81 36.02 106.7 35.82Q106.58 35.61 106.33 35.47Q106.07 35.33 105.65 35.24L105.1 35.12Q104.5 34.99 104.08 34.76Q103.67 34.53 103.45 34.17Q103.23 33.8 103.23 33.3Q103.23 32.72 103.51 32.31Q103.78 31.91 104.28 31.69Q104.78 31.48 105.44 31.48Q106.18 31.48 106.72 31.75Q107.25 32.02 107.62 32.54L106.99 33.03Q106.73 32.66 106.34 32.45Q105.96 32.24 105.4 32.24Q104.78 32.24 104.44 32.5Q104.09 32.76 104.09 33.26Q104.09 33.56 104.22 33.76Q104.35 33.96 104.61 34.09Q104.87 34.22 105.27 34.31L105.82 34.43Q106.46 34.57 106.87 34.81Q107.28 35.06 107.47 35.42Q107.67 35.78 107.67 36.28Q107.67 36.88 107.39 37.33Q107.12 37.77 106.61 38.02Q106.1 38.27 105.38 38.27Z M116.18 38.27Q115.34 38.27 114.71 37.88Q114.08 37.49 113.74 36.73Q113.39 35.98 113.39 34.88Q113.39 33.77 113.74 33.02Q114.08 32.26 114.71 31.87Q115.34 31.48 116.18 31.48Q117.03 31.48 117.66 31.87Q118.29 32.26 118.63 33.02Q118.98 33.77 118.98 34.88Q118.98 35.98 118.63 36.73Q118.29 37.49 117.66 37.88Q117.03 38.27 116.18 38.27ZM116.18 37.5Q116.74 37.5 117.16 37.24Q117.58 36.98 117.82 36.51Q118.06 36.05 118.06 35.41V34.34Q118.06 33.7 117.82 33.23Q117.58 32.76 117.16 32.51Q116.74 32.25 116.18 32.25Q115.64 32.25 115.21 32.51Q114.79 32.76 114.55 33.23Q114.31 33.7 114.31 34.34V35.41Q114.31 36.05 114.55 36.51Q114.79 36.98 115.21 37.24Q115.64 37.5 116.18 37.5Z M125.94 35.38V38.16H125.08V31.59H127.75Q128.32 31.59 128.74 31.82Q129.15 32.04 129.37 32.46Q129.6 32.88 129.6 33.48Q129.6 34.19 129.26 34.66Q128.93 35.14 128.29 35.3L129.77 38.16H128.8L127.41 35.38ZM125.94 34.65H127.73Q128.02 34.65 128.24 34.54Q128.45 34.44 128.56 34.23Q128.68 34.03 128.68 33.74V33.26Q128.68 32.97 128.56 32.76Q128.45 32.56 128.24 32.46Q128.02 32.35 127.73 32.35H125.94Z M137.87 38.16H137.01V35.56L134.75 31.59H135.73L137.44 34.69H137.47L139.17 31.59H140.15L137.87 35.54Z" style="fill:var(--logo-gold,#9a7a48)"/></svg></div>
+<div id="series">Supply chain explained</div>
+
+<!-- 1. Hook: 98% on time, and still a complaint -->
+<section class="scene">
+  <h1 class="abs title" style="top:290px;font-size:92px">
+    <div data-cue="1|The transport report">98% on time,</div>
+    <div data-cue="1|The customer still">customer unhappy?</div>
+  </h1>
+  <div class="art" id="hook" style="left:96px;top:620px;width:888px"></div>
+  <p class="abs cap" data-cue="1|Both can be true" style="top:1500px">Both can be true.</p>
+</section>
+
+<!-- 2. What OTIF means -->
+<section class="scene">
+  <h1 class="abs" data-cue="2|Customers count" style="top:250px;font:500 200px/1 var(--serif);letter-spacing:-0.03em">OTIF</h1>
+  <p class="abs sub" data-cue="2|on time, in full" style="top:470px">On time, in full</p>
+  <div class="card" data-cue="2|agreed day" style="top:620px">
+    <div class="ico" style="background:var(--sky-t)"><svg viewBox="0 0 136 136"><circle cx="68" cy="68" r="38" fill="#fbf8f2" stroke="#14213a" stroke-width="5"/><path d="M68 44v26l16 10" fill="none" stroke="#14213a" stroke-width="6" stroke-linecap="round"/></svg></div>
+    <h3>On time</h3><p>Arrives on the agreed day</p><svg class="side" id="side-time"></svg></div>
+  <div class="card" data-cue="2|every product" style="top:870px">
+    <div class="ico" style="background:var(--gold-t)"><svg viewBox="0 0 136 136"><rect x="36" y="44" width="64" height="54" rx="6" fill="#c2a574" stroke="#14213a" stroke-width="5"/><path d="M68 44v14" stroke="#14213a" stroke-width="4"/></svg></div>
+    <h3>In full</h3><p>Every product, every case</p><svg class="side" id="side-full"></svg></div>
+  <div class="chip madder" data-cue="2|Miss either" style="top:1150px"><b>Miss either one:</b> the whole order fails</div>
+</section>
+
+<!-- 3. The example order -->
+<section class="scene">
+  <h2 class="abs head2" data-rel="0.05" style="top:270px">An example</h2>
+  <div class="art" id="order" style="left:96px;top:420px;width:888px"></div>
+  <p class="abs small" data-rel="0.6" style="top:1470px">Example figures.</p>
+</section>
+
+<!-- 4. One delivery, four scores -->
+<section class="scene">
+  <h2 class="abs head2" data-rel="0.05" style="top:270px">One delivery,<br>four scores</h2>
+  <div class="score" id="sc1" data-cue="4|On time" style="top:560px"><h3>On time</h3><div class="det">arrived on the agreed day</div><div class="num" id="n1">0%</div><div class="track"><div class="fill" style="background:var(--sky)"></div></div></div>
+  <div class="score" id="sc2" data-cue="4|By cases" style="top:790px"><h3>By cases</h3><div class="det">48 of 50 cases</div><div class="num" id="n2">0%</div><div class="track"><div class="fill" style="background:var(--sky)"></div></div></div>
+  <div class="score" id="sc3" data-cue="4|By lines" style="top:1020px"><h3>By lines</h3><div class="det">4 of 5 products complete</div><div class="num" id="n3">0%</div><div class="track"><div class="fill" style="background:var(--gold)"></div></div></div>
+  <div class="score" id="sc4" data-cue="4|By orders" style="top:1250px"><h3>By orders</h3><div class="det">how the customer sees it</div><div class="num" id="n4" style="color:#c4473c">0%</div><div class="track"><div class="fill" style="background:var(--madder)"></div></div></div>
+</section>
+
+<!-- 5. Measure by order, then find the cause -->
+<section class="scene">
+  <h2 class="abs head2" data-rel="0.05" style="top:270px">Measure it by order</h2>
+  <p class="abs sub" data-cue="5|the way your customer" style="top:390px">The way your customer feels it</p>
+  <p class="abs cap" data-cue="5|find out why" style="top:540px">Why do lines fall short?</p>
+  <div class="tile" data-cue="5|stock" style="left:96px;top:640px"><div class="ico" style="background:var(--gold-t)"><svg viewBox="0 0 150 150"><rect x="34" y="70" width="38" height="36" rx="5" fill="#c2a574" stroke="#14213a" stroke-width="5"/><rect x="78" y="70" width="38" height="36" rx="5" fill="#c2a574" stroke="#14213a" stroke-width="5"/><rect x="56" y="34" width="38" height="36" rx="5" fill="#93b2f2" stroke="#14213a" stroke-width="5"/></svg></div><p>Stock</p></div>
+  <div class="tile" data-cue="5|picking" style="left:406px;top:640px"><div class="ico" style="background:var(--sky-t)"><svg viewBox="0 0 150 150"><rect x="44" y="30" width="62" height="88" rx="8" fill="#fbf8f2" stroke="#14213a" stroke-width="5"/><path d="M56 56h38M56 74h38M56 92h24" stroke="#14213a" stroke-width="5" stroke-linecap="round"/><path d="M90 100l8 8 16-18" fill="none" stroke="#c4473c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Picking</p></div>
+  <div class="tile" data-cue="5|transport" style="left:716px;top:640px"><div class="ico" style="background:var(--madder-t)"><svg viewBox="0 0 150 150"><rect x="24" y="58" width="62" height="40" rx="6" fill="#fbf8f2" stroke="#14213a" stroke-width="5"/><path d="M86 68h18l14 16v14H86Z" fill="#fbf8f2" stroke="#14213a" stroke-width="5" stroke-linejoin="round"/><circle cx="44" cy="102" r="9" fill="#14213a"/><circle cx="104" cy="102" r="9" fill="#14213a"/></svg></div><p>Transport</p></div>
+  <div class="art" id="happy" data-cue="5|win the customer" style="left:640px;top:1020px;width:300px"></div>
+  <div class="chip gold" data-cue="5|win the customer" style="top:1240px">Fix that, win them back</div>
+</section>
+
+<!-- 6. Outro -->
+<section class="scene" data-keep="1">
+  <div id="endlogo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 291.28 210.92" width="291.28" height="210.92" aria-hidden="true"><g transform="translate(85.64 0) scale(1.88)"><defs><clipPath id="d-in"><circle cx="32" cy="32" r="26.95"/></clipPath><mask id="d-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><circle cx="46.28" cy="14.5" r="3.4" fill="#000"/></mask></defs><g clip-path="url(#d-in)"><g mask="url(#d-gap)"><path d="M32 5A25.03 27 0 0 0 32 59" fill="none" stroke="#9a7a48" stroke-width="0.5" stroke-opacity="0.55"/><path d="M32 5A17.36 27 0 0 0 32 59" fill="none" stroke="#9a7a48" stroke-width="0.5" stroke-opacity="0.55"/><path d="M32 5A5.61 27 0 0 0 32 59" fill="none" stroke="#9a7a48" stroke-width="0.5" stroke-opacity="0.55"/><path d="M32 5A7.44 27 0 0 1 32 59" fill="none" stroke="#9a7a48" stroke-width="0.5" stroke-opacity="0.55"/><path d="M32 5A18.76 27 0 0 1 32 59" fill="none" stroke="#9a7a48" stroke-width="1.45"/><path d="M32 5A25.68 27 0 0 1 32 59" fill="none" stroke="#9a7a48" stroke-width="0.5" stroke-opacity="0.55"/></g></g><circle cx="32" cy="32" r="30" fill="none" stroke="#9a7a48" stroke-width="0.9"/><circle cx="32" cy="32" r="27.2" fill="none" stroke="#9a7a48" stroke-width="0.5" stroke-opacity="0.65"/><circle cx="46.28" cy="14.5" r="1.9" fill="#14213a"/></g><path d="M44.43 186.06 48.95 186.96V187.5H36.07V186.96L40.6 186.06L38.25 153.58L38.6 153.63L24 188H23.31L8.33 154.07L8.68 154.01L6.55 186.06L11.35 186.96V187.5H0.8V186.96L5.32 186.06L7.52 153.57L2.92 152.3V151.75H11.28L25.39 183.69H24.59L38.11 151.75H46.91V152.32L41.91 153.21Z M82.23 161.58 81.37 168.83 82.23 176.04H81.81L79.34 169.56L67.34 169.11V168.52L79.34 167.99L81.81 161.58ZM89.41 161.15 88.9 161.32 84.52 152.42 87.24 152.92H66.65V151.75H84.92L87.42 150.52H87.58ZM85.22 186.82 90.44 177.75 90.93 177.89 88.3 188.8H88.12L85.57 187.5H66.65V186.33H87.85ZM61.24 187.5V186.96L65.77 186.06V153.17L61.24 152.29V151.75H69.55V187.5Z M117.03 168.46Q120.83 168.46 123.11 166.44Q125.4 164.41 125.4 160.46Q125.4 158.09 124.36 156.38Q123.33 154.66 120.96 153.74Q118.59 152.81 114.58 152.81H109.34V151.75H116.54Q121.28 151.75 124.08 152.89Q126.87 154.02 128.09 155.98Q129.31 157.93 129.31 160.41Q129.31 162.66 128.13 164.54Q126.96 166.41 124.65 167.62Q122.35 168.82 118.98 169.06V168.98Q121.23 168.99 122.64 169.5Q124.05 170.01 125.03 171.18Q126.02 172.34 126.98 174.37L130.81 182.37Q131.79 184.37 132.48 185.33Q133.17 186.28 134.02 186.54Q134.87 186.81 136.28 186.81V187.5Q134.04 187.67 132.61 187.62Q131.17 187.57 130.24 187.12Q129.31 186.66 128.59 185.65Q127.86 184.64 127.03 182.91L122.98 174.42Q122.04 172.39 121.28 171.34Q120.51 170.3 119.7 169.91Q118.88 169.52 117.7 169.52H109.34V168.46ZM112.05 151.75V186.06L116.57 186.96V187.5H103.74V186.96L108.27 186.06V153.17L103.75 152.29V151.75Z M159.67 186.96V187.5H146.84V186.96L151.37 186.06V153.17L146.85 152.29V151.75H159.68V152.29L155.15 153.17V186.06Z M202.93 169.27Q202.93 161.1 198.31 157.01Q193.69 152.92 185.02 152.92H178.68L178.9 151.75H186.43Q193.02 151.75 197.58 153.77Q202.14 155.78 204.51 159.62Q206.87 163.46 206.87 168.95Q206.87 175.08 204.23 179.21Q201.58 183.33 197.02 185.42Q192.47 187.5 186.72 187.5H178.9L178.68 186.33H185.88Q191.19 186.33 195.01 184.6Q198.83 182.88 200.88 179.12Q202.93 175.35 202.93 169.27ZM172.89 187.5V186.96L177.42 186.06V153.17L172.89 152.29V151.75H181.2V187.5Z M241.28 161.58 240.42 168.83 241.28 176.04H240.86L238.39 169.56L226.39 169.11V168.52L238.39 167.99L240.86 161.58ZM248.46 161.15 247.95 161.32 243.57 152.42 246.29 152.92H225.7V151.75H243.97L246.47 150.52H246.63ZM244.27 186.82 249.49 177.75 249.98 177.89 247.35 188.8H247.17L244.62 187.5H225.7V186.33H246.9ZM220.29 187.5V186.96L224.82 186.06V153.17L220.29 152.29V151.75H228.6V187.5Z M288.06 188.8H287.88L285.33 187.5H268.2V186.33H287.61L284.97 186.82L290.2 177.75L290.69 177.89ZM271.1 153.17V187.5H262.79V186.96L267.32 186.06V153.17L262.79 152.29V151.75H275.63V152.29Z" fill="#14213a"/><path d="M95.02 210.92H93.72L92.81 208.2H89.08L88.16 210.92H86.91L90.18 201.5H91.75ZM92.5 207.12 91.38 203.87 90.97 202.65H90.9L90.49 203.87L89.37 207.12Z M104.11 210.92V201.5H107.32Q108.5 201.5 109.38 202.02Q110.26 202.54 110.73 203.59Q111.21 204.63 111.21 206.21Q111.21 207.79 110.73 208.84Q110.26 209.88 109.38 210.4Q108.5 210.92 107.32 210.92ZM105.35 209.83H107.32Q108.08 209.83 108.66 209.49Q109.23 209.16 109.56 208.52Q109.89 207.89 109.89 206.98V205.45Q109.89 204.54 109.56 203.9Q109.23 203.26 108.66 202.92Q108.08 202.59 107.32 202.59H105.35Z M124.22 210.92H122.73L119.61 201.5H120.93L122.46 206.23L123.47 209.7H123.53L124.56 206.23L126.11 201.5H127.38Z M139.86 210.92H136V209.9H137.31V202.52H136V201.5H139.86V202.52H138.55V209.9H139.86Z M152.14 211.09Q150.99 211.09 150.17 210.65Q149.35 210.21 148.78 209.45L149.67 208.67Q150.17 209.32 150.78 209.66Q151.38 209.99 152.19 209.99Q153.17 209.99 153.69 209.53Q154.2 209.06 154.2 208.29Q154.2 207.86 154.04 207.56Q153.87 207.26 153.5 207.06Q153.14 206.86 152.53 206.74L151.75 206.57Q150.88 206.37 150.28 206.04Q149.68 205.72 149.37 205.19Q149.06 204.67 149.06 203.95Q149.06 203.11 149.46 202.53Q149.85 201.95 150.57 201.64Q151.29 201.34 152.23 201.34Q153.29 201.34 154.06 201.72Q154.83 202.11 155.36 202.85L154.45 203.56Q154.08 203.04 153.53 202.73Q152.98 202.43 152.17 202.43Q151.29 202.43 150.79 202.8Q150.29 203.18 150.29 203.9Q150.29 204.33 150.47 204.62Q150.66 204.9 151.04 205.09Q151.41 205.27 151.98 205.4L152.77 205.57Q153.69 205.77 154.28 206.12Q154.87 206.47 155.15 206.99Q155.43 207.51 155.43 208.22Q155.43 209.09 155.03 209.73Q154.64 210.37 153.9 210.73Q153.17 211.09 152.14 211.09Z M168.47 211.09Q167.25 211.09 166.35 210.53Q165.45 209.97 164.95 208.88Q164.46 207.79 164.46 206.21Q164.46 204.63 164.95 203.54Q165.45 202.46 166.35 201.9Q167.25 201.34 168.47 201.34Q169.69 201.34 170.59 201.9Q171.49 202.46 171.99 203.54Q172.48 204.63 172.48 206.21Q172.48 207.79 171.99 208.88Q171.49 209.97 170.59 210.53Q169.69 211.09 168.47 211.09ZM168.47 209.98Q169.27 209.98 169.87 209.61Q170.47 209.23 170.82 208.57Q171.16 207.9 171.16 206.99V205.44Q171.16 204.53 170.82 203.85Q170.47 203.18 169.87 202.81Q169.27 202.44 168.47 202.44Q167.68 202.44 167.08 202.81Q166.47 203.18 166.13 203.85Q165.78 204.53 165.78 205.44V206.99Q165.78 207.9 166.13 208.57Q166.47 209.23 167.08 209.61Q167.68 209.98 168.47 209.98Z M183.29 206.94V210.92H182.05V201.5H185.88Q186.71 201.5 187.31 201.82Q187.9 202.14 188.22 202.74Q188.54 203.34 188.54 204.21Q188.54 205.23 188.06 205.91Q187.58 206.59 186.67 206.82L188.8 210.92H187.4L185.41 206.94ZM183.29 205.88H185.85Q186.28 205.88 186.59 205.73Q186.9 205.58 187.06 205.29Q187.22 205 187.22 204.58V203.89Q187.22 203.47 187.06 203.18Q186.9 202.89 186.59 202.74Q186.28 202.59 185.85 202.59H183.29Z M201.23 210.92H199.99V207.2L196.76 201.5H198.17L200.62 205.95H200.66L203.11 201.5H204.51L201.23 207.16Z" fill="#9a7a48"/></svg></div>
+  <p class="abs end-line" data-rel="0.85">Supply chain consulting</p>
+  <p class="abs end-url" data-rel="1.05">merideladvisory.com</p>
+</section>
+
+<script id="timing">window.TIMING = {
+   "voice": "social/audio/otif-en/en-US-AndrewMultilingualNeural",
+   "render": "--trim --lead 0.2 --gap 0.1 --hold 1.4 --max-pause 0.4",
+   "scenes": [
+    [
+     0.0,
+     6.952
+    ],
+    [
+     6.952,
+     17.792
+    ],
+    [
+     17.792,
+     27.072
+    ],
+    [
+     27.072,
+     39.328
+    ],
+    [
+     39.328,
+     49.664
+    ],
+    [
+     49.664,
+     52.272
+    ]
+   ],
+   "total": 52.272,
+   "cues": {
+    "1|The transport report": 0.23,
+    "1|The customer still": 3.344,
+    "1|Both can be true": 5.647,
+    "2|Customers count": 7.182,
+    "2|on time, in full": 9.023,
+    "2|agreed day": 11.849,
+    "2|every product": 12.971,
+    "2|Miss either": 15.023,
+    "4|On time": 27.302,
+    "4|By cases": 30.137,
+    "4|By lines": 33.423,
+    "4|By orders": 35.751,
+    "5|the way your customer": 42.039,
+    "5|find out why": 43.73,
+    "5|stock": 45.442,
+    "5|picking": 46.124,
+    "5|transport": 46.348,
+    "5|win the customer": 47.808,
+    "1|let them down": 4.677,
+    "3|five products": 19.729,
+    "3|It arrives": 21.969,
+    "3|eight cases": 25.156,
+    "3|ten cases each": 20.528,
+    "3|one product is short": 23.724
+   }
+  };</script>
+<script src="engine.js"></script>
+<script src="timing.js"></script>
+<script>
+  const { ease, prog, onSeek } = window.T;
+  const L = window.LABELS = {
+    report: 'Transport report', onTime: 'on time', says: 'You let us down.', product: 'Product', ordered: 'Ordered', delivered: 'Delivered',
+    names: ['A', 'B', 'C', 'D', 'E'], arrived: 'Arrived on the agreed day', short: '2 cases short', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+  };
+  const C = { ink: '#14213a', card: '#fbf8f2', gold: '#c2a574', goldD: '#8f7142', goldT: '#ecdcb9', sky: '#93b2f2', skyD: '#5f86d8', skyT: '#dbe6fb',
+              madder: '#e8655a', madderD: '#c4473c', madderT: '#f7d6d1', grey: '#b9c2d3', grey2: '#9aa6bd', skin: '#e8c3a0', paper: '#efe9dd' };
+  const F = 'IBM Plex Sans Variable';
+  const back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const sc = (n) => T.scene(n);
+  const pops = [];
+  const addPop = (el, at, dur = 0.45) => pops.push([el, at, dur]);
+  const txt = (x, y, s, size = 34, extra = '') => `<text x="${x}" y="${y}" font-family="${F}" font-size="${size}" fill="${C.ink}" ${extra}>${s}</text>`;
+  const tick = (x, y, s = 1, col = C.ink) => `<path d="M${x - 14 * s} ${y} l${10 * s} ${10 * s} l${20 * s} -${22 * s}" fill="none" stroke="${col}" stroke-width="${6 * s}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const cross = (x, y, s = 1, col = C.madderD) => `<path d="M${x - 11 * s} ${y - 11 * s}l${22 * s} ${22 * s}M${x + 11 * s} ${y - 11 * s}l-${22 * s} ${22 * s}" stroke="${col}" stroke-width="${6 * s}" stroke-linecap="round"/>`;
+
+  // A business owner; sad (arms down, frowning) or happy (arm up, smiling).
+  function person(mood) {
+    const sad = mood === 'sad';
+    const arm = sad
+      ? `<path d="M244 304 Q276 368 258 430" stroke="${C.ink}" stroke-width="38" stroke-linecap="round" fill="none"/><circle cx="256" cy="438" r="21" fill="${C.skin}"/>`
+      : `<path d="M244 304 Q300 290 300 220" stroke="${C.ink}" stroke-width="38" stroke-linecap="round" fill="none"/><circle cx="300" cy="200" r="23" fill="${C.skin}"/><path d="M300 178 v-26" stroke="${C.skin}" stroke-width="16" stroke-linecap="round"/>`;
+    const brows = sad
+      ? `<path d="M114 98 Q130 104 146 112" stroke="${C.ink}" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M174 112 Q190 104 206 98" stroke="${C.ink}" stroke-width="7" stroke-linecap="round" fill="none"/>`
+      : `<path d="M114 106 Q130 96 146 104" stroke="${C.ink}" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M174 104 Q190 96 206 106" stroke="${C.ink}" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+    const mouth = sad
+      ? `<path d="M136 190 Q160 172 184 190" stroke="${C.ink}" stroke-width="6" stroke-linecap="round" fill="none"/>`
+      : `<path d="M132 178 Q160 206 188 178" stroke="${C.ink}" stroke-width="6" stroke-linecap="round" fill="#fbf8f2"/>`;
+    return `<svg viewBox="0 0 320 560" aria-hidden="true">
+      <ellipse cx="160" cy="548" rx="120" ry="12" fill="${C.ink}" opacity=".12"/>
+      <rect x="110" y="418" width="40" height="122" rx="16" fill="${C.ink}"/><rect x="170" y="418" width="40" height="122" rx="16" fill="${C.ink}"/>
+      <ellipse cx="124" cy="541" rx="32" ry="12" fill="#0b1324"/><ellipse cx="196" cy="541" rx="32" ry="12" fill="#0b1324"/>
+      <path d="M72 300 Q72 238 132 230 L188 230 Q248 238 248 300 L248 438 Q248 452 234 452 L86 452 Q72 452 72 438 Z" fill="${C.ink}"/>
+      <path d="M132 230 L160 300 L188 230 Z" fill="${C.card}"/>
+      <path d="M152 242 L168 242 L173 262 L164 336 L156 336 L147 262 Z" fill="${C.gold}"/>
+      <path d="M132 230 L160 300 L144 304 L116 246 Z M188 230 L160 300 L176 304 L204 246 Z" fill="#22335a"/>
+      <path d="M80 304 Q48 368 64 430" stroke="${C.ink}" stroke-width="38" stroke-linecap="round" fill="none"/>
+      <circle cx="66" cy="438" r="21" fill="${C.skin}"/>${arm}
+      <rect x="141" y="194" width="38" height="42" rx="12" fill="${C.skin}"/>
+      <ellipse cx="86" cy="138" rx="13" ry="19" fill="${C.skin}"/><ellipse cx="234" cy="138" rx="13" ry="19" fill="${C.skin}"/>
+      <ellipse cx="160" cy="132" rx="74" ry="84" fill="${C.skin}"/>
+      <path d="M86 128 Q80 48 160 42 Q240 48 234 128 Q226 90 196 84 Q168 98 128 86 Q96 92 86 128 Z" fill="${C.ink}"/>
+      ${brows}
+      <ellipse cx="131" cy="134" rx="8" ry="10" fill="${C.ink}"/><ellipse cx="189" cy="134" rx="8" ry="10" fill="${C.ink}"/>
+      <path d="M160 138 Q170 158 156 162" stroke="${C.ink}" stroke-width="5" stroke-linecap="round" fill="none"/>
+      ${mouth}
+    </svg>`;
+  }
+
+  // ---------- 1. The transport report says 98%; the customer is unhappy ----------
+  function hook() {
+    const rep = `<g id="report" class="pop">
+        <rect x="0" y="120" width="400" height="430" rx="26" fill="${C.card}" stroke="${C.ink}" stroke-width="5"/>
+        <rect x="130" y="96" width="140" height="52" rx="14" fill="${C.grey}" stroke="${C.ink}" stroke-width="5"/>
+        ${txt(200, 214, L.report, 34, 'text-anchor="middle" font-weight="600"')}
+        <text x="200" y="380" text-anchor="middle" font-family="Newsreader Variable, Georgia, serif" font-size="150" fill="${C.skyD}" font-weight="500">98%</text>
+        ${txt(200, 440, L.onTime, 40, 'text-anchor="middle" font-weight="500"')}
+        <g transform="translate(150 470)"><rect x="0" y="10" width="56" height="34" rx="5" fill="${C.skyT}" stroke="${C.ink}" stroke-width="4"/><path d="M56 18h16l12 13v13H56Z" fill="${C.skyT}" stroke="${C.ink}" stroke-width="4" stroke-linejoin="round"/><circle cx="16" cy="48" r="7" fill="${C.ink}"/><circle cx="70" cy="48" r="7" fill="${C.ink}"/></g>
+      </g>`;
+    const bubble = `<g id="bubble" class="pop">
+        <rect x="430" y="0" width="458" height="118" rx="30" fill="${C.madderT}" stroke="${C.ink}" stroke-width="5"/>
+        <path d="M640 116 l18 40 l22 -40" fill="${C.madderT}" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M642 112h36" stroke="${C.madderT}" stroke-width="8"/>
+        ${txt(659, 74, L.says, 40, 'text-anchor="middle" font-weight="600"')}
+      </g>`;
+    return `<svg viewBox="0 0 888 760" aria-hidden="true">${rep}
+      <g transform="translate(500 170) scale(0.95)"><g id="sad" class="pop">${person('sad').replace(/<\/?svg[^>]*>/g, '')}</g></g>${bubble}</svg>`;
+  }
+
+  // Card sides: five days with the agreed day ticked, and five full cases ticked.
+  document.getElementById('side-time').setAttribute('viewBox', '0 0 260 140');
+  document.getElementById('side-time').innerHTML = L.days.map((d, i) =>
+    `<g class="tday"><rect x="${i * 52 + 2}" y="30" width="44" height="70" rx="8" fill="${i === 2 ? C.skyT : C.card}" stroke="${C.ink}" stroke-width="3"/>
+     ${txt(i * 52 + 24, 74, d, 18, 'text-anchor="middle" font-weight="600"')}</g>`).join('') +
+    `<g id="tday-ok"><circle cx="128" cy="118" r="16" fill="${C.sky}" stroke="${C.ink}" stroke-width="3"/>${tick(128, 117, 0.55)}</g>`;
+  document.getElementById('side-full').setAttribute('viewBox', '0 0 260 140');
+  document.getElementById('side-full').innerHTML = [0, 1, 2, 3, 4].map((i) =>
+    `<g class="fcase"><rect x="${i * 52 + 4}" y="46" width="42" height="40" rx="6" fill="${C.gold}" stroke="${C.ink}" stroke-width="3"/>${tick(i * 52 + 26, 112, 0.5)}</g>`).join('');
+
+  // ---------- 3. The order: five products, ten cases each, one short ----------
+  const rowsY = [190, 280, 370, 460, 550];
+  function order() {
+    let out = `<rect x="0" y="40" width="888" height="600" rx="28" fill="${C.card}" stroke="${C.ink}" stroke-width="5"/>
+      <g class="hdr">${txt(48, 130, L.product, 34, 'font-weight="600"')}${txt(470, 130, L.ordered, 34, 'text-anchor="middle" font-weight="600"')}${txt(700, 130, L.delivered, 34, 'text-anchor="middle" font-weight="600"')}
+      <path d="M30 154H858" stroke="${C.ink}" stroke-width="3"/></g>`;
+    rowsY.forEach((y, i) => {
+      const short = i === 3;
+      out += `<g class="orow pop">
+        <rect class="hl" x="18" y="${y - 2}" width="852" height="82" rx="14" fill="${C.madderT}" opacity="0"/>
+        <rect x="48" y="${y + 18}" width="46" height="44" rx="7" fill="${[C.gold, C.sky, C.grey, C.gold, C.sky][i]}" stroke="${C.ink}" stroke-width="4"/>
+        ${txt(116, y + 52, L.names[i], 38, 'font-weight="600"')}
+        <g class="ord">${txt(470, y + 54, '10', 44, 'text-anchor="middle" font-weight="500"')}</g>
+        <g class="del">${txt(700, y + 54, short ? '8' : '10', 44, 'text-anchor="middle" font-weight="700"' + (short ? ` fill="${C.madderD}"` : ''))}
+          ${short ? cross(800, y + 40, 1) : tick(800, y + 40, 1, C.skyD)}</g>
+      </g>`;
+    });
+    out += `<g id="arrived" class="pop"><rect x="330" y="0" width="540" height="72" rx="36" fill="${C.skyT}" stroke="${C.ink}" stroke-width="4"/>
+        ${tick(384, 36, 0.9, C.skyD)}${txt(620, 48, L.arrived, 32, 'text-anchor="middle" font-weight="600"')}</g>
+      <g id="shortl" class="pop"><rect x="166" y="${rowsY[3] + 12}" width="246" height="56" rx="28" fill="${C.card}" stroke="${C.madderD}" stroke-width="4"/>
+        ${txt(289, rowsY[3] + 49, L.short, 28, 'text-anchor="middle" font-weight="700" fill="' + C.madderD + '"')}</g>`;
+    return `<svg viewBox="0 0 888 820" aria-hidden="true">${out}</svg>`;
+  }
+
+  document.getElementById('hook').innerHTML = hook();
+  document.getElementById('order').innerHTML = order();
+  document.getElementById('happy').innerHTML = person('happy');
+
+  // ---------- Timing ----------
+  addPop(document.getElementById('report'), T.cue('1|The transport report') + 0.2, 0.5);
+  addPop(document.getElementById('sad'), T.cue('1|The customer still') - 0.1, 0.5);
+  addPop(document.getElementById('bubble'), T.cue('1|let them down') - 0.2, 0.45);
+  document.querySelectorAll('#order .orow').forEach((el, i) => addPop(el, T.cue('3|five products') - 0.1 + i * 0.08, 0.4));
+  addPop(document.getElementById('arrived'), T.cue('3|It arrives') + 0.1);
+  addPop(document.getElementById('shortl'), T.cue('3|eight cases'));
+  const scores = [['4|On time', 100, 'n1', 'sc1'], ['4|By cases', 96, 'n2', 'sc2'], ['4|By lines', 80, 'n3', 'sc3'], ['4|By orders', 0, 'n4', 'sc4']];
+
+  onSeek((t) => {
+    for (const id of ['brand', 'series']) document.getElementById(id).style.opacity = 1 - ease.inOut(prog(t, sc(6)[0] - 0.4, 0.4));
+    for (const [el, at, dur] of pops) {
+      const p = prog(t, at, dur);
+      el.style.opacity = Math.min(1, p * 3);
+      el.style.transform = `scale(${(p <= 0 ? 0.001 : back(p)).toFixed(4)})`;
+    }
+    // 2: the agreed day and the full cases light up with their cards.
+    document.querySelectorAll('#side-time .tday').forEach((d, i) => d.setAttribute('opacity', ease.out(prog(t, T.cue('2|agreed day') + 0.1 + i * 0.06, 0.3)).toFixed(2)));
+    document.getElementById('tday-ok').setAttribute('opacity', ease.out(prog(t, T.cue('2|agreed day') + 0.6, 0.3)).toFixed(2));
+    document.querySelectorAll('#side-full .fcase').forEach((d, i) => d.setAttribute('opacity', ease.out(prog(t, T.cue('2|every product') + 0.1 + i * 0.08, 0.3)).toFixed(2)));
+    // 3: header, ordered and delivered columns, then the short line turns red.
+    document.querySelector('#order .hdr').setAttribute('opacity', ease.out(prog(t, sc(3)[0] + 0.3, 0.4)).toFixed(2));
+    document.querySelectorAll('#order .ord').forEach((g, i) => g.setAttribute('opacity', ease.out(prog(t, T.cue('3|ten cases each') + i * 0.06, 0.3)).toFixed(2)));
+    document.querySelectorAll('#order .del').forEach((g, i) => g.setAttribute('opacity', ease.out(prog(t, T.cue('3|It arrives') + 0.3 + i * 0.1, 0.3)).toFixed(2)));
+    document.querySelectorAll('#order .hl')[3].setAttribute('opacity', ease.out(prog(t, T.cue('3|one product is short'), 0.4)).toFixed(2));
+    // 4: each score fills its bar and counts up as it is said.
+    for (const [cue, pct, nid, sid] of scores) {
+      const p = ease.inOut(prog(t, T.cue(cue) + 0.3, 0.9));
+      document.querySelector(`#${sid} .fill`).style.width = `${(pct * p).toFixed(2)}%`;
+      document.querySelector(`#${sid} .fill`).style.borderRightWidth = pct * p > 0.5 ? '3px' : '0';
+      document.getElementById(nid).textContent = `${Math.round(pct * p)}%`;
+    }
+  });
+
+  // Outro: the Meridel mark draws itself, and the name appears underneath.
+  const endSvg = document.querySelector('#endlogo svg');
+  const mark = endSvg.querySelector(':scope > g');
+  const merids = [...mark.querySelectorAll('path')];
+  const goldMer = merids.find((p) => !p.hasAttribute('stroke-opacity'));
+  const hairs = merids.filter((p) => p !== goldMer);
+  const [outerRing, innerRing, point] = mark.querySelectorAll(':scope > circle');
+  const [wordmark, subline] = endSvg.querySelectorAll(':scope > path');
+  for (const el of [...merids, outerRing, innerRing]) {
+    el.setAttribute('pathLength', '100');
+    el.style.strokeDasharray = '100';
+  }
+  point.style.transformBox = 'fill-box';
+  point.style.transformOrigin = 'center';
+  onSeek((t) => {
+    const E = sc(6)[0];
+    const draw = (el, at, dur) => (el.style.strokeDashoffset = 100 * (1 - ease.inOut(prog(t, at, dur))));
+    draw(outerRing, E + 0.0, 0.9);
+    draw(innerRing, E + 0.12, 0.9);
+    hairs.forEach((p, i) => draw(p, E + 0.2 + i * 0.07, 0.6));
+    draw(goldMer, E + 0.5, 0.6);
+    const pop = ease.out(prog(t, E + 0.95, 0.4));
+    point.style.opacity = pop;
+    point.style.transform = `scale(${(0.3 + 0.7 * pop).toFixed(3)})`;
+    const w1 = ease.out(prog(t, E + 0.25, 0.6)), w2 = ease.out(prog(t, E + 0.4, 0.6));
+    wordmark.style.opacity = w1;
+    wordmark.style.transform = `translateY(${((1 - w1) * 10).toFixed(2)}px)`;
+    subline.style.opacity = w2;
+    subline.style.transform = `translateY(${((1 - w2) * 10).toFixed(2)}px)`;
+  });
+
+  seek(0);
+
+  seek(0);
+</script>
+</body>
+</html>

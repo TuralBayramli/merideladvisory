@@ -1,5 +1,4 @@
 # Voiceover for social/video/otif-az.html (Azerbaijani): OTIF, illustrated style
-# Kept in drafts until it is pushed on its own (Gemini quota is about 10 lines a day).
 # One paragraph per scene, separated by a blank line. Write numbers as words.
 # voice: gemini:Charon
 # lang: az-AZ
