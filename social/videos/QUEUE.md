@@ -8,7 +8,7 @@ New videos are made to the standard in `../BRAND.md` ("Videos"), at least a few 
 
 ## Fri 2026-12-11: Safety stock
 
-- Instagram Reel: `2026-12-11-safety-stock-az.mp4` (Azerbaijani; made on 10 December, after the Gemini voice limit resets)
+- Instagram Reel: `2026-12-11-safety-stock-az.mp4` (68 s, Azerbaijani)
 - LinkedIn video: `2026-12-11-safety-stock-en.mp4` (56 s, English)
 
 Instagram caption:

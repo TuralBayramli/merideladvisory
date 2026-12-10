@@ -9,6 +9,11 @@ takeaways:
   - 'Xidmət səviyyəsini 95%-dən 99%-ə qaldırmaq təxminən 40% daha çox sığorta ehtiyatı tələb edir, ona görə bu, biznes qərarı olmalıdır.'
 figure: safety
 figureBefore: 2
+video:
+  src: /videos/safety-stock-az-720.mp4
+  poster: /videos/safety-stock-az-poster.webp
+  length: '1:08'
+  title: 'Sığorta ehtiyatı qısa videoda'
 topic: "inventory"
 terms:
   - "safety-stock"
