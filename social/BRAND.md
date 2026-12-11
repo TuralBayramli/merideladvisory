@@ -197,7 +197,7 @@ merideladvisory.com
 
 **The website line and the Gmail connector.** The Gmail connector that makes the drafts turns every web address in a draft, even in plain text, into a long `https://www.google.com/url?q=…` redirect. Clicking it opens Google's "Redirect Notice" page instead of the site, and it reads like a phishing link to people and spam filters. It went out in 66 emails between 3 and 8 December 2026, and a test on 9 December showed the same. So:
 
-- Drafts made through the connector leave out the last line of the ending (the website). The logo in the Gmail signature and the sender's address show who we are.
+- Drafts made through the connector leave out the last line of the ending (the website). The website link lives in the Gmail signature instead: since 11 December 2026 the signature is the logo with a linked "merideladvisory.com" line under it, and a test that day showed the connector keeps that link clean when it adds the signature (includeSignature true). Always send with the signature.
 - When a draft needs the link (press, partners, a reply that asks for it), fix it in Gmail's own editor before Tural sends it: click the link, Change, set `https://merideladvisory.com` (or `https://merideladvisory.com/tr/`), Apply. Then check the saved draft: the link must read `https://merideladvisory.com`, with no `google.com/url` anywhere.
 
 ## Articles to link
