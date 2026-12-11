@@ -148,13 +148,66 @@ https://merideladvisory.com/insights/logistics-kpis/
 #Logistics #OTIF #SupplyChain #KPI
 ```
 
+## Wed 2026-12-16: Incoterms
+
+- Instagram Reel: `2026-12-16-incoterms-az.mp4` (87 s, Azerbaijani)
+- LinkedIn video: `2026-12-16-incoterms-en.mp4` (67 s, English)
+
+There is no Incoterms article yet, so the posts link the website, not an article.
+
+Instagram caption:
+
+```
+Eyni qiymət, eyni şərt? Həmişə yox.
+
+İki tədarükçü eyni qiyməti verir. Birinin təklifində EXW yazılıb, digərində DDP. Bu, tamamilə fərqli sövdələşmədir.
+
+İnkoterms iki suala cavab verir:
+1. Yolun hər hissəsinin xərcini kim ödəyir?
+2. Risk satıcıdan alıcıya harada keçir?
+
+EXW: bütün yolu alıcı ödəyir, risk satıcının anbarında keçir.
+FCA: satıcı ixrac üçün gömrük rəsmiləşdirməsini edir və yükü alıcının daşıyıcısına verir. Risk orada keçir.
+CPT / CIP: əsas daşımanı (CIP-də sığortanı da) satıcı ödəyir, amma risk ilk daşıyıcıda keçir.
+DAP: satıcı yükü qapınıza qədər gətirir, idxal rüsumunu alıcı ödəyir.
+DDP: rüsum da daxil olmaqla hər şeyi satıcı ödəyir.
+
+Təklifləri eyni şərtlə müqayisə edin və sizə qalan xərcləri əlavə edin: daşıma, sığorta, rüsum və yoldakı risk.
+
+Ətraflı: link bioda.
+
+—
+Same price, same deal? Not always. Incoterms decide who pays for each leg and where the risk passes. Under CPT and CIP the seller pays the main freight, but the risk is already yours. Compare quotes on the same term. Link in bio.
+
+#logistika #incoterms #ixrac #idxal #təchizatzənciri #supplychain
+```
+
+LinkedIn text:
+
+```
+Two suppliers quote the same price. One quote says EXW, the other DDP. They are not the same deal.
+
+Incoterms answer two questions in every trade contract: who pays for each leg of the journey, and where the risk passes from seller to buyer.
+
+- EXW: you pay for every leg, and the risk is yours from the seller's premises.
+- FCA: the seller clears export and hands the goods to your carrier. The risk passes there.
+- CPT / CIP: the seller pays the main freight (with CIP, insurance too), but the risk has already passed at the first carrier. If the goods are damaged on the way, the claim is yours.
+- DAP: the seller delivers to your door, and you pay the import duty.
+- DDP: the seller pays everything, duty included.
+
+So before comparing prices, put the quotes on the same term and add what each one leaves to you: freight, insurance, duty and the risk on the road. That is the first step to the real landed cost of a product.
+
+https://merideladvisory.com
+
+#Incoterms #Logistics #SupplyChain #Procurement
+```
+
 ## Still to make
 
 One a working day is enough to stay ahead (the Gemini voice allows about 10 lines a day). Make them in this order:
 
 | Date | Topic | Article to link |
 |---|---|---|
-| Wed 2026-12-16 | Incoterms: who pays for what, and where the risk passes to the buyer | none yet (write one) |
 | Fri 2026-12-18 | Cross-docking: goods that go through the warehouse without being stored | none yet (write one) |
 | Mon 2026-12-21 | Reorder point: when to order, from demand during the delivery time plus safety stock | `/insights/safety-stock/` |
 | Wed 2026-12-23 | EOQ: how much to order at a time, ordering cost against holding cost | `/insights/tools/` (EOQ calculator) |
