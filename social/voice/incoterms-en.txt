@@ -1,0 +1,22 @@
+# Voiceover for social/video/incoterms-en.html (English): Incoterms, illustrated style
+# One paragraph per scene, separated by a blank line. Lines starting with # are ignored,
+# except the settings below, which the "Make voiceover" workflow uses when it runs on a push.
+# Write numbers as words.
+# voice: en-US-AndrewMultilingualNeural
+# lang: en-US
+# rate: +12%
+# pitch: 0%
+
+Two suppliers quote the same price. One quote says EXW, the other says DDP. That is not the same deal.
+
+Incoterms are the three-letter rules in a trade contract. They answer two questions: who pays for each leg of the journey, and where the risk passes from seller to buyer.
+
+Here is the journey, from the seller's warehouse to your door. Under EXW, you pay for every leg, and the risk is yours from the seller's gate. Under FCA, the seller clears export and hands the goods to your carrier. That is where the risk passes.
+
+CPT and CIP look generous: the seller pays the main freight, and with CIP, insurance too. But the risk still passes at the first carrier. If the goods are damaged on the way, the claim is yours.
+
+DAP brings the goods to your door, and you pay the import duty. DDP covers everything, duty included. In both, the risk stays with the seller until delivery.
+
+So compare quotes on the same term, and add what each one leaves to you: freight, insurance, duty, and the risk on the road.
+
+Meridel Advisory.
