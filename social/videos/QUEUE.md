@@ -109,13 +109,61 @@ https://merideladvisory.com
 #Incoterms #Logistics #SupplyChain #Procurement
 ```
 
+## Fri 2026-12-18: Cross-docking
+
+- Instagram Reel: `2026-12-18-cross-docking-az.mp4` (60 s, Azerbaijani)
+- LinkedIn video: `2026-12-18-cross-docking-en.mp4` (45 s, English)
+
+There is no cross-docking article yet; the LinkedIn text links the closest one, warehouse location.
+
+Instagram caption:
+
+```
+Hər tədarükçü hər mağazaya özü çatdırır? Onda gündə qırxa qədər kiçik çatdırılma olur.
+
+Kross-dokinq: yük anbarda saxlanmır, sadəcə oradan keçir. Tədarükçülər yükü bir terminala gətirir, yük mağazalar üzrə çeşidlənir və bir neçə saat ərzində yola düşür.
+
+Nümunə: 5 tədarükçü və 8 mağaza. Birbaşa çatdırılmada 40-a qədər maşın, kross-dokinqlə 5 gələn və 8 çıxan, cəmi 13 maşın.
+
+Nə vaxt sərfəlidir: tələb sabitdir, məhsul tez satılır, maşınlar hər iki tərəfdə dolu gedir.
+Nə vaxt sərfəli deyil: tələb qeyri-sabitdir, həcm kiçikdir, tədarükçülər gecikir. Onda ehtiyat saxlamaq lazımdır.
+
+Ətraflı: link bioda.
+
+—
+Cross-docking: goods go through the warehouse, not into it. In this example, 5 suppliers and 8 stores need 13 trucks instead of up to 40. It pays with steady, fast-moving flows and full trucks, not with erratic demand or late suppliers. Link in bio.
+
+#logistika #crossdocking #anbar #təchizatzənciri #logistics #supplychain
+```
+
+LinkedIn text:
+
+```
+Five suppliers, eight stores, and every supplier delivers to every store: up to 40 small deliveries a day.
+
+Cross-docking changes the picture. All five suppliers deliver to one dock, the goods are sorted by store, and they leave within hours without going into storage. In this example, that is 5 trucks in and 8 trucks out: 13 instead of up to 40.
+
+It pays when flows are steady and large:
+- fast-moving products
+- many suppliers and many stores
+- full trucks on both sides
+
+It doesn't pay when demand is erratic, volumes are small or suppliers arrive late. Then you need stock as a buffer anyway.
+
+So the first step is not a new building but a look at your flows: which products move fast and steadily enough to skip the shelf, and which belong in stock.
+
+Where your warehouses and docks should sit:
+https://merideladvisory.com/insights/warehouse-location/
+
+#Logistics #CrossDocking #SupplyChain #Warehousing
+```
+
 ## Still to make
 
 One a working day is enough to stay ahead (the Gemini voice allows about 10 lines a day). Make them in this order:
 
 | Date | Topic | Article to link |
 |---|---|---|
-| Fri 2026-12-18 | Cross-docking: goods that go through the warehouse without being stored | none yet (write one) |
 | Mon 2026-12-21 | Reorder point: when to order, from demand during the delivery time plus safety stock | `/insights/safety-stock/` |
 | Wed 2026-12-23 | EOQ: how much to order at a time, ordering cost against holding cost | `/insights/tools/` (EOQ calculator) |
 | Fri 2026-12-25 | Forecast accuracy: measuring it, and why bias matters more than the average error | `/insights/forecast-accuracy/` |
