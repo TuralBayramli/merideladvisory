@@ -1,0 +1,17 @@
+# Voiceover for social/video/cross-docking-az.html (Azerbaijani): cross-docking, illustrated style
+# One paragraph per scene, separated by a blank line. Write numbers as words.
+# voice: gemini:Charon
+# lang: az-AZ
+# style: Read this aloud in Azerbaijani as a native speaker from Baku, in a calm, confident and warm voice, like a business presenter, with natural Azerbaijani stress and intonation
+
+Beş tədarükçü, səkkiz mağaza və hər tədarükçü hər mağazaya özü çatdırır. Bu, gündə qırxa qədər kiçik çatdırılma deməkdir.
+
+Kross-dokinq bunu dəyişir. Beş tədarükçünün hamısı yükü bir terminala gətirir. Yük mağazalar üzrə çeşidlənir və anbarda saxlanmadan bir neçə saat ərzində yola düşür. Beş maşın gəlir, səkkiz maşın çıxır.
+
+Bu, axınlar sabit və böyük olanda sərfəlidir: tez satılan məhsullar, çoxlu tədarükçü, çoxlu mağaza və hər iki tərəfdə dolu maşınlar. Daşımaya, anbara və ehtiyata qənaət edirsiniz.
+
+Tələb qeyri-sabit olanda, həcm kiçik olanda və ya tədarükçülər gecikəndə isə sərfəli deyil. Onda onsuz da ehtiyat saxlamalısınız.
+
+Ona görə axınlarınızdan başlayın: hansı məhsullar rəfə qoyulmadan keçəcək qədər tez və sabit hərəkət edir?
+
+Meridel Ədvayzori.
