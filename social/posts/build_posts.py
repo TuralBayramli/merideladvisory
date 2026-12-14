@@ -110,6 +110,32 @@ POSTS = [
         note=('Tonna-kilometr × emissiya əmsalı. Hesablama ISO 14083 və GLEC Framework-ə əsaslanır.',
               'Tonne-kilometres × emission factor, calculated under ISO 14083 and the GLEC Framework.'),
     ),
+    dict(
+        slug='profit-curve', chart=dict(
+            title=('Nümunə: müştərilər logistikadan sonrakı mənfəətə görə sıralanıb',
+                   'Example: customers ranked by profit after logistics'),
+            sub=('Müştərilərin yığılan mənfəəti, ümumi mənfəətin %-i', 'Cumulative profit of the customers, % of total profit'),
+            labels=True, bar_max=470,
+            rows=[('İlk 20%', 'First 20%', 140, '140%', '140%'),
+                  ('İlk 50%', 'First 50%', 165, '165%', '165%'),
+                  ('İlk 80%', 'First 80%', 130, '130%', '130%'),
+                  ('Hamısı', 'All', 100, '100%', '100%')],
+        ),
+        label=('Xidmət xərci', 'Cost to serve'),
+        head=('Bəzi müştərilər mənfəət gətirir, bəziləri onu əridir.', 'Some customers make your profit. Others melt it away.'),
+        stats=[],
+        note=('Çatdırılma, anbar və xidmət xərcləri müştərilərə bölünəndə zərər gətirən müştərilər görünür. Həll çox vaxt onları itirmək yox, xidmət qaydasını dəyişməkdir.',
+              'Assign delivery, warehouse and service costs to each customer and the loss-makers show up. The fix is rarely dropping them; it is changing how you serve them.'),
+    ),
+    dict(
+        slug='manual-report', photo='data-3183126.jpg', focus=(45, 40),
+        label=('Məlumat təhlili və panellər', 'Data analysis and dashboards'),
+        head=('Aylıq hesabatı hələ də əllə yığırsınız?', 'Still building the monthly report by hand?'),
+        stats=[('01', 'Mənbələri sadalayın', 'List the sources'), ('02', 'Çıxarışı avtomatlaşdırın', 'Automate the exports'), ('03', 'Vahid məlumat modeli', 'Build one data model')],
+        stats_caption=('Avtomatik hesabata ilk addımlar', 'First steps to an automated report'),
+        note=('Vaxt rəqəmləri yığmağa yox, rəqəmlərin doğurduğu suallara getsin. Üstəlik, hər şöbə eyni rəqəmlərlə işləyir.',
+              'Spend the time on the questions the numbers raise, not on producing them. And every team works from the same numbers.'),
+    ),
 ]
 
 
