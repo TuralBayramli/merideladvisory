@@ -1,0 +1,20 @@
+# Voiceover for social/video/reorder-point-en.html (English): reorder point, illustrated style
+# One paragraph per scene, separated by a blank line. Lines starting with # are ignored,
+# except the settings below, which the "Make voiceover" workflow uses when it runs on a push.
+# Write numbers as words.
+# voice: en-US-AndrewMultilingualNeural
+# lang: en-US
+# rate: +12%
+# pitch: 0%
+
+When should you reorder? Not when the shelf is empty. By then, the next delivery is still days away.
+
+Start with demand during the delivery time. In this example, you sell twenty boxes a day and delivery takes six days. That's a hundred and twenty boxes sold while you wait.
+
+Then add safety stock for the days that go wrong. Here, forty boxes. So the reorder point is one hundred and sixty.
+
+When stock falls to one hundred and sixty, you order. Six days later the delivery arrives, just as you reach the safety stock.
+
+And update it when sales or delivery times change. Last year's reorder point orders too late, or far too early.
+
+Meridel Advisory.
