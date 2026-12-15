@@ -422,16 +422,16 @@ const en: Dict = {
     {
       id: 'data',
       tab: 'Data and dashboards',
-      title: 'Data analysis and dashboards',
-      text: 'Clean data, models and live dashboards your team can trust, from delivery funnels to control towers, built in the tools you already use, plus workshops to train your people.',
+      title: 'Refreshable models and dashboards',
+      text: 'Not a one-off report: we build data flows and models in Power Query, Excel, Alteryx, Tableau Prep and Python that refresh with each new data drop, and interactive dashboards in Power BI, Tableau and Looker, so your team always sees the latest results. Any analysis we do for you can be handed over this way, with workshops to train your people.',
       questions: [
         'Can we trust the numbers in our logistics reports?',
         'Where do deliveries slow down or fail, and why?',
         'How do we stop rebuilding the same report every month?',
       ],
       deliverables: [
-        'KPI framework and a live, documented dashboard',
-        'Automated data preparation and models',
+        'Interactive dashboard in Power BI, Tableau or Looker, refreshed automatically',
+        'Documented, refreshable flows and models (Power Query, Excel, Alteryx, Tableau Prep, Python)',
         'Workshops and training on your own data',
       ],
     },
@@ -479,9 +479,9 @@ const en: Dict = {
       text: 'Transport emissions by lane, mode and customer under the GLEC Framework, with reduction scenarios.',
     },
     {
-      title: 'Dashboard build and training',
+      title: 'Refreshable reporting build',
       length: '2–6 weeks',
-      text: 'A KPI framework and a live dashboard in your tool of choice, handed over with a workshop for your team.',
+      text: 'A refreshable data flow and an interactive dashboard in your tool of choice, so results update without rebuilding anything, handed over with a workshop for your team.',
     },
   ],
   start: {
@@ -936,16 +936,16 @@ const az: Dict = {
     {
       id: 'data',
       tab: 'Məlumat və panellər',
-      title: 'Məlumat təhlili və panellər',
-      text: 'Komandanızın etibar edə biləcəyi təmiz məlumatlar, modellər və canlı panellər: çatdırılma mərhələlərindən idarəetmə mərkəzinə qədər, artıq istifadə etdiyiniz alətlərdə. Həmçinin komandanız üçün seminarlar keçirik.',
+      title: 'Yenilənən modellər və panellər',
+      text: 'Birdəfəlik hesabatla kifayətlənmirik: Power Query, Excel, Alteryx, Tableau Prep və Python-da hər yeni məlumatla yenilənən məlumat axınları və modellər, Power BI, Tableau və Looker-də interaktiv panellər qururuq ki, komandanız nəticələri həmişə görsün. Sizin üçün etdiyimiz istənilən təhlil bu şəkildə təhvil verilə bilər; komandanız üçün seminarlar da keçirik.',
       questions: [
         'Logistika hesabatlarımızdakı rəqəmlərə etibar edə bilərikmi?',
         'Çatdırılmalar harada yavaşlayır və ya uğursuz olur, niyə?',
         'Hər ay eyni hesabatı yenidən qurmağı necə dayandıraq?',
       ],
       deliverables: [
-        'KPI sistemi və sənədləşdirilmiş canlı panel',
-        'Avtomatlaşdırılmış məlumat hazırlığı və modellər',
+        'Power BI, Tableau və ya Looker-də avtomatik yenilənən interaktiv panel',
+        'Sənədləşdirilmiş, yenilənən axınlar və modellər (Power Query, Excel, Alteryx, Tableau Prep, Python)',
         'Sizin məlumatlarınız üzərində seminarlar və təlimlər',
       ],
     },
@@ -993,9 +993,9 @@ const az: Dict = {
       text: 'GLEC Framework əsasında marşrut, daşıma növü və müştəri üzrə emissiyalar və azaltma ssenariləri.',
     },
     {
-      title: 'Panel qurulması və təlim',
+      title: 'Yenilənən hesabat qurulması',
       length: '2–6 həftə',
-      text: 'Seçdiyiniz alətdə KPI sistemi və canlı panel, komandanız üçün seminarla birlikdə təhvil verilir.',
+      text: 'Seçdiyiniz alətdə yenilənən məlumat axını və interaktiv panel: nəticələr heç nəyi yenidən qurmadan yenilənir. Komandanız üçün seminarla birlikdə təhvil verilir.',
     },
   ],
   start: {
@@ -1254,6 +1254,7 @@ export const tools = [
   'Tableau',
   'Power BI',
   'Looker Studio',
+  'Looker',
   'SQL',
   'Python',
   'SAP S/4HANA',
@@ -1467,16 +1468,16 @@ const tr: Dict = {
     {
       id: 'data',
       tab: 'Veri ve panolar',
-      title: 'Veri analizi ve panolar',
-      text: 'Ekibinizin güvenebileceği temiz veri, modeller ve canlı panolar: teslimat hunilerinden kontrol kulelerine kadar, zaten kullandığınız araçlarla kurulur; ekibinizi eğitmek için atölyelerle birlikte.',
+      title: 'Güncellenebilir modeller ve panolar',
+      text: 'Tek seferlik bir raporla kalmıyoruz: Power Query, Excel, Alteryx, Tableau Prep ve Python ile her yeni veriyle güncellenen veri akışları ve modeller, Power BI, Tableau ve Looker ile etkileşimli panolar kuruyoruz; böylece ekibiniz sonuçları her zaman görür. Sizin için yaptığımız her analiz bu şekilde teslim edilebilir; ekibinizi eğitmek için atölyeler de düzenliyoruz.',
       questions: [
         'Lojistik raporlarımızdaki rakamlara güvenebilir miyiz?',
         'Teslimatlar nerede ve neden yavaşlıyor ya da başarısız oluyor?',
         'Aynı raporu her ay yeniden hazırlamaktan nasıl kurtuluruz?',
       ],
       deliverables: [
-        'KPI çerçevesi ve canlı, belgelenmiş bir pano',
-        'Otomatik veri hazırlığı ve modeller',
+        'Power BI, Tableau veya Looker ile otomatik güncellenen etkileşimli pano',
+        'Belgelenmiş, güncellenebilir akışlar ve modeller (Power Query, Excel, Alteryx, Tableau Prep, Python)',
         'Kendi verileriniz üzerinde atölyeler ve eğitim',
       ],
     },
@@ -1524,9 +1525,9 @@ const tr: Dict = {
       text: 'GLEC Çerçevesi kapsamında hat, mod ve müşteri bazında taşıma emisyonları ve azaltım senaryoları.',
     },
     {
-      title: 'Pano kurulumu ve eğitim',
+      title: 'Güncellenebilir raporlama kurulumu',
       length: '2–6 hafta',
-      text: 'Seçtiğiniz araçta bir KPI çerçevesi ve canlı pano; ekibiniz için bir atölyeyle birlikte teslim edilir.',
+      text: 'Seçtiğiniz araçta güncellenebilir bir veri akışı ve etkileşimli bir pano: sonuçlar hiçbir şeyi yeniden kurmadan güncellenir. Ekibiniz için bir atölyeyle birlikte teslim edilir.',
     },
   ],
   start: {

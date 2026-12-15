@@ -19,7 +19,7 @@ Region wording: "from Europe to Asia and the Gulf" / "Avropadan Asiyaya və Kör
 | Inventory | Ehtiyat |
 | Cost to serve | Xidmət xərci |
 | Logistics emissions | Logistika emissiyaları |
-| Data analysis and dashboards | Məlumat təhlili və panellər |
+| Refreshable models and dashboards | Yenilənən modellər və panellər |
 
 Starter offers to mention in posts and messages:
 
@@ -27,6 +27,7 @@ Starter offers to mention in posts and messages:
 - **Free mini-analysis:** send 12 months of sales by item; within 5 days we send an ABC-XYZ chart and three findings.
 - **Stock health check:** ABC-XYZ and safety stock review, showing where cash is stuck.
 - **Logistics cost check:** cost per order, per drop and per delivery route, and where it can come down.
+- **Refreshable reporting build (offer it with every analysis, Tural 15 December 2026):** we don't stop at consulting or a one-off report. We build the analysis as refreshable data flows and models (Power Query, Excel, Alteryx, Tableau Prep, Python) and interactive dashboards (Power BI, Tableau, Looker), so the client always sees the latest results. Mention it as an extra benefit in emails, one-pagers, posts and calls.
 - **Warehouse location check (centre of gravity):** where a warehouse, hub or depot should sit, found from customer locations weighted by volume, then a comparison of the real candidate sites on transport cost and delivery time. It needs only delivery addresses (or towns) and volumes. Article: `/insights/warehouse-location/`.
 - **Route and landed-cost comparison** for one trade lane, only for companies that already ship across borders.
 - **Freight CO₂ baseline** with the GLEC Framework and ISO 14083.
