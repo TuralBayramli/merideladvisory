@@ -158,13 +158,58 @@ https://merideladvisory.com/insights/warehouse-location/
 #Logistics #CrossDocking #SupplyChain #Warehousing
 ```
 
+## Mon 2026-12-21: Reorder point
+
+- Instagram Reel: `2026-12-21-reorder-point-az.mp4` (53 s, Azerbaijani)
+- LinkedIn video: `2026-12-21-reorder-point-en.mp4` (40 s, English)
+
+Instagram caption:
+
+```
+Sifarişi nə vaxt vermək lazımdır? Rəf boşalanda yox: o zaman növbəti yük hələ yolda olur.
+
+Sifariş nöqtəsi = çatdırılma müddətindəki tələb + sığorta ehtiyatı.
+
+Nümunə: gündə 20 qutu satırsınız, çatdırılma 6 gün çəkir. Gözlədiyiniz müddətdə 120 qutu satılır. Üstünə 40 qutu sığorta ehtiyatı: sifariş nöqtəsi 160 qutu.
+
+Ehtiyat 160-a düşəndə sifariş verirsiniz, yük isə düz sığorta ehtiyatına çatanda gəlir.
+
+Satış və ya çatdırılma müddəti dəyişəndə bu rəqəmi yeniləyin.
+
+Ətraflı: link bioda.
+
+—
+When to reorder? Not when the shelf is empty. Reorder point = demand during the delivery time + safety stock. Example: 20 boxes a day × 6 days = 120, plus 40 safety stock = 160. Link in bio.
+
+#logistika #ehtiyat #anbar #təchizatzənciri #inventory #supplychain
+```
+
+LinkedIn text:
+
+```
+When should you reorder? Not when the shelf is empty. By then, the next delivery is still days away.
+
+The reorder point answers it in two steps:
+
+1. Demand during the delivery time. In our example, 20 boxes a day and 6 days to deliver: 120 boxes will sell while you wait.
+2. Safety stock for the days that go wrong. Here, 40 boxes.
+
+Reorder point: 160. When stock falls to 160, you order, and the delivery arrives just as you reach the safety stock.
+
+The number is only as good as its inputs. When sales or delivery times change, update it: last year's reorder point orders too late, or far too early, and both cost money.
+
+How to size the safety stock part:
+https://merideladvisory.com/insights/safety-stock/
+
+#Inventory #SupplyChain #Logistics #Procurement
+```
+
 ## Still to make
 
 One a working day is enough to stay ahead (the Gemini voice allows about 10 lines a day). Make them in this order:
 
 | Date | Topic | Article to link |
 |---|---|---|
-| Mon 2026-12-21 | Reorder point: when to order, from demand during the delivery time plus safety stock | `/insights/safety-stock/` |
 | Wed 2026-12-23 | EOQ: how much to order at a time, ordering cost against holding cost | `/insights/tools/` (EOQ calculator) |
 | Fri 2026-12-25 | Forecast accuracy: measuring it, and why bias matters more than the average error | `/insights/forecast-accuracy/` |
 | Mon 2026-12-28 | Centre of gravity: where demand really sits once customers are weighted by volume, and where a warehouse should go | `/insights/warehouse-location/` |
