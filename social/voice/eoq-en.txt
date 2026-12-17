@@ -1,0 +1,20 @@
+# Voiceover for social/video/eoq-en.html (English): economic order quantity, illustrated style
+# One paragraph per scene, separated by a blank line. Lines starting with # are ignored,
+# except the settings below, which the "Make voiceover" workflow uses when it runs on a push.
+# Write numbers as words.
+# voice: en-US-AndrewMultilingualNeural
+# lang: en-US
+# rate: +12%
+# pitch: 0%
+
+How much should you order at a time? Order too little, and you pay for orders all year. Order too much, and you pay to keep the stock.
+
+Every order has a fixed cost: placing it, delivering it, receiving it. Here, fifty dollars an order. You sell two thousand four hundred boxes a year. Fifty at a time means forty-eight orders: two thousand four hundred dollars.
+
+Bigger orders mean fewer orders, but more stock on the shelf. Keeping one box for a year costs six dollars. Order eight hundred at a time, and holding costs two thousand four hundred dollars.
+
+Add the two costs together and you get a U-shaped curve. Its lowest point is the economic order quantity. Here, two hundred boxes: twelve orders a year, twelve hundred dollars in total.
+
+The curve is flat near the bottom, so close is good enough. Try it with your own numbers in our free calculator.
+
+Meridel Advisory.
