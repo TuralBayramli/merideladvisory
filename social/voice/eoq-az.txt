@@ -1,0 +1,17 @@
+# Voiceover for social/video/eoq-az.html (Azerbaijani): economic order quantity, illustrated style
+# One paragraph per scene, separated by a blank line. Write numbers as words.
+# voice: gemini:Charon
+# lang: az-AZ
+# style: Read this aloud in Azerbaijani as a native speaker from Baku, in a calm, confident and warm voice, like a business presenter, with natural Azerbaijani stress and intonation
+
+Bir dəfəyə nə qədər sifariş vermək lazımdır? Az sifariş versəniz, il boyu sifarişlərə pul ödəyirsiniz. Çox sifariş versəniz, ehtiyatı saxlamağa pul ödəyirsiniz.
+
+Hər sifarişin sabit xərci var: sifarişin verilməsi, çatdırılma, qəbul. Burada bir sifariş əlli manatdır. İldə iki min dörd yüz qutu satırsınız. Hər dəfə əlli qutu sifariş etsəniz, qırx səkkiz sifariş olur: iki min dörd yüz manat.
+
+Böyük sifariş daha az sifariş deməkdir, amma rəfdə daha çox ehtiyat. Bir qutunu bir il saxlamaq altı manata başa gəlir. Hər dəfə səkkiz yüz qutu sifariş etsəniz, saxlama xərci iki min dörd yüz manat olur.
+
+İki xərci toplasanız, U formalı əyri alınır. Onun ən aşağı nöqtəsi optimal sifariş miqdarıdır. Burada iki yüz qutu: ildə on iki sifariş, cəmi min iki yüz manat.
+
+Əyri dibə yaxın düzdür, ona görə təxmini rəqəm də kifayətdir. Pulsuz kalkulyatorumuzda öz rəqəmlərinizlə yoxlayın.
+
+Meridel Ədvayzori.
