@@ -206,13 +206,59 @@ https://merideladvisory.com/insights/safety-stock/
 #Inventory #SupplyChain #Logistics #Procurement
 ```
 
+## Wed 2026-12-23: EOQ
+
+- Instagram Reel: `2026-12-23-eoq-az.mp4` (66 s, Azerbaijani)
+- LinkedIn video: `2026-12-23-eoq-en.mp4` (51 s, English)
+
+Instagram caption:
+
+```
+Bir dəfəyə nə qədər sifariş vermək lazımdır?
+
+Az-az sifariş versəniz, il boyu sifarişlərə pul ödəyirsiniz. Çox sifariş versəniz, ehtiyatı saxlamağa ödəyirsiniz. Optimal sifariş miqdarı (EOQ) bu iki xərcin cəminin ən aşağı olduğu nöqtədir.
+
+Nümunə: ildə 2 400 qutu, bir sifariş 50 ₼, bir qutunu bir il saxlamaq 6 ₼. Hər dəfə 200 qutu: ildə 12 sifariş, cəmi 1 200 ₼. Hər dəfə 50 və ya 800 qutu isə 2 550 ₼.
+
+Əyri dibə yaxın düzdür: təxmini rəqəm də kifayətdir. Pulsuz EOQ kalkulyatorumuz saytımızdadır.
+
+Ətraflı: link bioda.
+
+—
+How much to order at a time? Ordering cost against holding cost: the lowest point of the total is the EOQ. Example: 200 boxes, 12 orders a year, 1,200 in total. Free calculator: link in bio.
+
+#logistika #ehtiyat #təchizatzənciri #satınalma #inventory #supplychain
+```
+
+LinkedIn text:
+
+```
+How much should you order at a time?
+
+Order too little, and you pay for orders all year. Order too much, and you pay to keep the stock. The economic order quantity (EOQ) is the order size where the two costs together are lowest.
+
+An example: 2,400 boxes a year, $50 per order, $6 to keep one box for a year.
+
+• 50 at a time: 48 orders = $2,400 in ordering, $2,550 in total
+• 800 at a time: $2,400 in holding, $2,550 in total
+• 200 at a time: 12 orders a year, $1,200 in total
+
+The total cost curve is flat near the bottom, so 150 or 300 boxes cost only a little more. Close is good enough; far off is expensive.
+
+Try it with your own numbers in our free calculator:
+https://merideladvisory.com/insights/tools/
+
+And if you want the answer to stay current, we build refreshable models that recalculate as demand and costs change.
+
+#Inventory #SupplyChain #Procurement #Logistics
+```
+
 ## Still to make
 
 One a working day is enough to stay ahead (the Gemini voice allows about 10 lines a day). Make them in this order:
 
 | Date | Topic | Article to link |
 |---|---|---|
-| Wed 2026-12-23 | EOQ: how much to order at a time, ordering cost against holding cost | `/insights/tools/` (EOQ calculator) |
 | Fri 2026-12-25 | Forecast accuracy: measuring it, and why bias matters more than the average error | `/insights/forecast-accuracy/` |
 | Mon 2026-12-28 | Centre of gravity: where demand really sits once customers are weighted by volume, and where a warehouse should go | `/insights/warehouse-location/` |
 | Wed 2026-12-30 | Landed cost: the real cost of an imported product (freight, duty, insurance, storage) | none yet (write one) |

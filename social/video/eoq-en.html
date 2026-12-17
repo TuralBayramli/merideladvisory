@@ -94,7 +94,7 @@
 <!-- 2. Ordering cost -->
 <section class="scene">
   <h2 class="abs head2" data-rel="0.05" style="top:250px">Cost of ordering</h2>
-  <p class="abs sub" data-cue="2|Here, fifty dollars" style="top:380px">Example: $50 an order, 2,400 boxes a year</p>
+  <p class="abs sub" data-cue="2|Here, fifty dollars" style="top:380px;font-size:42px">Example: $50 an order, 2,400 boxes a year</p>
   <div class="art" id="orders" style="left:96px;top:520px;width:888px"></div>
   <div class="chip madder" data-cue="2|forty-eight orders" style="top:1340px">50 at a time = 48 orders = <b>$2,400</b></div>
 </section>
@@ -131,7 +131,54 @@
   <p class="abs end-url" data-rel="1.05">merideladvisory.com</p>
 </section>
 
-<script id="timing">window.TIMING = {"scenes": [[0,8],[8,18],[18,26],[26,36],[36,44],[44,47]], "total": 47, "cues": {}};</script>
+<script id="timing">window.TIMING = {
+   "voice": "social/audio/eoq-en/en-US-AndrewMultilingualNeural",
+   "render": "--trim --lead 0.2 --gap 0.1 --hold 1.4 --max-pause 0.4",
+   "scenes": [
+    [
+     0.0,
+     7.192
+    ],
+    [
+     7.192,
+     20.408
+    ],
+    [
+     20.408,
+     31.248
+    ],
+    [
+     31.248,
+     41.704
+    ],
+    [
+     41.704,
+     48.248
+    ],
+    [
+     48.248,
+     50.832
+    ]
+   ],
+   "total": 50.832,
+   "cues": {
+    "1|How much should you order": 0.23,
+    "2|Here, fifty dollars": 12.093,
+    "2|forty-eight orders": 17.361,
+    "3|Keeping one box": 24.009,
+    "3|Order eight hundred": 26.906,
+    "4|twelve orders a year": 38.763,
+    "5|The curve is flat": 41.934,
+    "5|Try it with your own": 45.276,
+    "1|Order too little": 1.661,
+    "1|you pay for orders": 2.979,
+    "1|Order too much": 4.484,
+    "1|you pay to keep": 5.733,
+    "2|Fifty at a time": 16.68,
+    "4|U-shaped curve": 33.543,
+    "4|lowest point": 34.724
+   }
+  };</script>
 <script src="engine.js"></script>
 <script src="timing.js"></script>
 <script>
@@ -178,15 +225,15 @@
     <g id="oBr" class="pop"><path d="M10 660 v20 h870 v-20" fill="none" stroke="${C.ink}" stroke-width="4"/>${txt(445, 730, L.ordersN, 40, 'text-anchor="middle" font-weight="700"')}</g></svg>`;
 
   // ---------- 3. Holding: 800 delivered, 400 on average ----------
-  const HB = 700, HK = 0.68;
+  const HB = 640, HK = 0.68;
   document.getElementById('hold').innerHTML = `<svg viewBox="0 0 888 760" aria-hidden="true">
     <rect id="h800" x="90" y="${HB - 800 * HK}" width="260" height="${800 * HK}" rx="10" fill="${C.goldT}" stroke="${C.ink}" stroke-width="4"/>
     <g id="h800l" class="pop">${txt(220, HB - 800 * HK - 20, L.boxes800, 36, 'text-anchor="middle" font-weight="700"')}</g>
     <path id="hSaw" d="M450 ${HB - 800 * HK} L640 ${HB} L640 ${HB - 800 * HK} L830 ${HB}" fill="none" stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"/>
     <path d="M430 ${HB}H850" stroke="${C.ink}" stroke-width="4"/>
     <g id="hAvg" class="pop"><path d="M430 ${HB - 400 * HK}H850" stroke="${C.goldD}" stroke-width="5" stroke-dasharray="14 10"/>
-      <rect x="470" y="${HB - 400 * HK - 120}" width="340" height="96" rx="20" fill="${C.card}" stroke="${C.ink}" stroke-width="3"/>
-      ${txt(640, HB - 400 * HK - 78, L.avg, 30, 'text-anchor="middle" font-weight="700"')}${txt(640, HB - 400 * HK - 40, L.perBox, 30, `text-anchor="middle" font-weight="600" fill="${C.goldD}"`)}</g>
+      <rect x="420" y="${HB + 24}" width="450" height="68" rx="34" fill="${C.goldT}" stroke="${C.ink}" stroke-width="3"/>
+      ${txt(645, HB + 70, `${L.avg} ${L.perBox}`, 30, 'text-anchor="middle" font-weight="700"')}</g>
   </svg>`;
 
   // ---------- 4. U-shaped total cost ----------
@@ -202,8 +249,8 @@
     <path id="cOrd" d="${pts(ordF, 40, 900)}" fill="none" stroke="${C.madder}" stroke-width="6" stroke-linecap="round"/>
     <path id="cHold" d="${pts(holdF, 0, 900)}" fill="none" stroke="${C.gold}" stroke-width="6" stroke-linecap="round"/>
     <path id="cTot" d="${pts(totF, 45, 900)}" fill="none" stroke="${C.ink}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-    <g id="lOrd" class="pop">${txt(PX(150), PY(ordF(150)) + 70, L.ordering, 30, `font-weight="700" fill="${C.madderD}"`)}</g>
-    <g id="lHold" class="pop">${txt(PX(840), PY(holdF(840)) + 54, L.holding, 30, `text-anchor="end" font-weight="700" fill="${C.goldD}"`)}</g>
+    <g id="lOrd" class="pop">${txt(PX(470), PY(ordF(470)) - 22, L.ordering, 30, `font-weight="700" fill="${C.madderD}"`)}</g>
+    <g id="lHold" class="pop">${txt(PX(640), PY(holdF(640)) + 48, L.holding, 30, `font-weight="700" fill="${C.goldD}"`)}</g>
     <g id="lTot" class="pop">${txt(PX(780), PY(totF(780)) - 26, L.total, 32, 'text-anchor="end" font-weight="700"')}</g>
     <g id="dot" class="pop"><path d="M${PX(200)} ${PY(1200)} V${PY(0)}" stroke="${C.skyD}" stroke-width="4" stroke-dasharray="10 8"/>
       <circle cx="${PX(200)}" cy="${PY(1200)}" r="16" fill="${C.sky}" stroke="${C.ink}" stroke-width="4"/>

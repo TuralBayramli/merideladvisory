@@ -1,5 +1,18 @@
 [
  {
+  "id": "eoq",
+  "date": "2026-12-23",
+  "title": "EOQ",
+  "azs": 66,
+  "ens": 51,
+  "ig": "Bir dəfəyə nə qədər sifariş vermək lazımdır?\n\nAz-az sifariş versəniz, il boyu sifarişlərə pul ödəyirsiniz. Çox sifariş versəniz, ehtiyatı saxlamağa ödəyirsiniz. Optimal sifariş miqdarı (EOQ) bu iki xərcin cəminin ən aşağı olduğu nöqtədir.\n\nNümunə: ildə 2 400 qutu, bir sifariş 50 ₼, bir qutunu bir il saxlamaq 6 ₼. Hər dəfə 200 qutu: ildə 12 sifariş, cəmi 1 200 ₼. Hər dəfə 50 və ya 800 qutu isə 2 550 ₼.\n\nƏyri dibə yaxın düzdür: təxmini rəqəm də kifayətdir. Pulsuz EOQ kalkulyatorumuz saytımızdadır.\n\nƏtraflı: link bioda.\n\n—\nHow much to order at a time? Ordering cost against holding cost: the lowest point of the total is the EOQ. Example: 200 boxes, 12 orders a year, 1,200 in total. Free calculator: link in bio.\n\n#logistika #ehtiyat #təchizatzənciri #satınalma #inventory #supplychain",
+  "li": "How much should you order at a time?\n\nOrder too little, and you pay for orders all year. Order too much, and you pay to keep the stock. The economic order quantity (EOQ) is the order size where the two costs together are lowest.\n\nAn example: 2,400 boxes a year, $50 per order, $6 to keep one box for a year.\n\n• 50 at a time: 48 orders = $2,400 in ordering, $2,550 in total\n• 800 at a time: $2,400 in holding, $2,550 in total\n• 200 at a time: 12 orders a year, $1,200 in total\n\nThe total cost curve is flat near the bottom, so 150 or 300 boxes cost only a little more. Close is good enough; far off is expensive.\n\nTry it with your own numbers in our free calculator:\nhttps://merideladvisory.com/insights/tools/\n\nAnd if you want the answer to stay current, we build refreshable models that recalculate as demand and costs change.\n\n#Inventory #SupplyChain #Procurement #Logistics",
+  "azFile": "videos/eoq-az.mp4",
+  "enFile": "videos/eoq-en.mp4",
+  "azName": "Meridel-EOQ-AZ.mp4",
+  "enName": "Meridel-EOQ-EN.mp4"
+ },
+ {
   "id": "reorder-point",
   "date": "2026-12-21",
   "title": "Reorder point",
