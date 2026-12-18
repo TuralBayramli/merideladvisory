@@ -123,7 +123,7 @@
 
 <!-- 5. Takeaway -->
 <section class="scene">
-  <h2 class="abs head2" data-rel="0.05" style="top:250px">Müqayisə üçün yeni xərclər</h2>
+  <h2 class="abs head2" data-rel="0.05" style="top:250px">Yeni xərclər</h2>
   <div class="tileL" data-cue="5|hər sərhəd" style="top:420px"><div class="ico" style="background:var(--grey-t)"><svg viewBox="0 0 120 120"><path d="M30 95V25M30 30h50l-10 14 10 14H30" fill="#ecdcb9" stroke="#14213a" stroke-width="6" stroke-linejoin="round"/></svg></div><p>Hər sərhəd</p></div>
   <div class="tileL" data-cue="5|hər təhvil-təslim" style="top:590px"><div class="ico" style="background:var(--grey-t)"><svg viewBox="0 0 120 120"><rect x="22" y="40" width="44" height="34" rx="5" fill="#ecdcb9" stroke="#14213a" stroke-width="5"/><path d="M70 57h30M88 45l12 12-12 12" fill="none" stroke="#14213a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Hər təhvil-təslim</p></div>
   <div class="tileL" data-cue="5|Xəzər keçidi" style="top:760px"><div class="ico" style="background:var(--sky-t)"><svg viewBox="0 0 120 120"><path d="M18 78c10 8 20 8 30 0s20-8 30 0 16 8 24 2" fill="none" stroke="#14213a" stroke-width="5" stroke-linecap="round"/><path d="M28 66h64l-8-16H36Z" fill="#fbf8f2" stroke="#14213a" stroke-width="5" stroke-linejoin="round"/><rect x="48" y="36" width="20" height="14" fill="#ecdcb9" stroke="#14213a" stroke-width="4"/></svg></div><p>Xəzər keçidi</p></div>
@@ -139,7 +139,59 @@
 </section>
 
 
-<script id="timing">window.TIMING = {"scenes": [[0,8],[8,16],[16,24],[24,34],[34,44],[44,47]], "total": 47, "cues": {}};</script>
+<script id="timing">window.TIMING = {
+   "voice": "social/audio/middle-corridor-az/gemini-Charon",
+   "render": "--trim --lead 0.2 --gap 0.1 --hold 1.4 --max-pause 0.4",
+   "scenes": [
+    [
+     0.0,
+     11.848
+    ],
+    [
+     11.848,
+     22.016
+    ],
+    [
+     22.016,
+     31.056
+    ],
+    [
+     31.056,
+     45.448
+    ],
+    [
+     45.448,
+     60.128
+    ],
+    [
+     60.128,
+     63.168
+    ]
+   ],
+   "total": 63.168,
+   "cues": {
+    "1|Çindən Avropaya": 0.23,
+    "2|Qazaxıstan boyunca": 13.282,
+    "4|iki min on doqquzuncu": 33.595,
+    "4|yetmiş yeddi min": 42.254,
+    "5|hər sərhəd": 51.575,
+    "5|hər təhvil-təslim": 52.633,
+    "5|Xəzər keçidi": 53.073,
+    "5|tam çatdırılma dəyərini": 56.41,
+    "1|yüklərin çoxu dənizlə": 1.332,
+    "1|Süveyş kanalından": 5.215,
+    "1|Daha qısa bir yol": 7.29,
+    "1|Azərbaycandan keçir": 9.944,
+    "2|bərə ilə": 16.545,
+    "2|Bakıya": 17.152,
+    "2|Gürcüstan və Türkiyə": 18.477,
+    "2|üzərindən Avropaya": 19.749,
+    "3|Bu marşrutda konteyner": 22.246,
+    "3|on səkkiz": 25.354,
+    "3|Dənizlə isə": 27.826,
+    "3|otuz beş": 28.83
+   }
+  };</script>
 <script src="engine.js"></script>
 <script src="timing.js"></script>
 <script>
@@ -221,7 +273,7 @@
     <path d="M20 ${GB}H868" stroke="${C.ink}" stroke-width="4"/>
     ${Y.map(([y, v], i) => { const x = 40 + i * 120;
       return `<rect class="gb" x="${x}" y="${GB - v * GK}" width="84" height="${v * GK}" rx="8" fill="${i >= 5 ? C.gold : C.goldT}" stroke="${C.ink}" stroke-width="3"/>
-        <g class="pop gl">${txt(x + 42, GB - v * GK - 18, v.toFixed(1), 30, 'text-anchor="middle" font-weight="700"')}</g>
+        <g class="pop gl">${txt(x + 42, GB - v * GK - 18, v.toFixed(1).replace('.', ','), 30, 'text-anchor="middle" font-weight="700"')}</g>
         ${txt(x + 42, GB + 44, y, 28, 'text-anchor="middle" opacity=".75"')}`; }).join('')}
   </svg>`;
   document.getElementById('happy').innerHTML = person();

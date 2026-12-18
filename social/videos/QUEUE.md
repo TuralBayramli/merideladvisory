@@ -305,6 +305,56 @@ We also build refreshable forecast reports, so the error and the bias update eve
 #Forecasting #SupplyChain #Inventory #Planning
 ```
 
+## Mon 2027-01-04: The Middle Corridor (data video)
+
+First "Supply chain in numbers" video: real figures, a map, sources on screen. One every other week in place of an explainer.
+
+- Instagram Reel: `2027-01-04-middle-corridor-az.mp4` (63 s, Azerbaijani)
+- LinkedIn video: `2027-01-04-middle-corridor-en.mp4` (51 s, English)
+- Sources: Kazakhstan Ministry of Transport, March 2026 (cargo 2019–2025: 0.8, 0.8, 0.6, 1.5, 2.8, 4.5, 4.1 million tonnes; about 77,000 TEU in 2025); Azerbaijan Railways (ADY), January 2026 (18–25 days by block train, 35–45 days by sea via Suez). Map: Natural Earth.
+
+Instagram caption:
+
+```
+Çindən Avropaya iki yol var: dənizlə, Süveyş kanalından keçərək, və ya Azərbaycandan keçən Orta Dəhlizlə.
+
+📍 Marşrut: Qazaxıstan boyunca qatarla, Xəzərdən bərə ilə Bakıya, sonra Gürcüstan və Türkiyə üzərindən Avropaya.
+⏱ Konteyner blok-qatarları: 18–25 gün. Dənizlə: 35–45 gün.
+📈 Yük həcmi: 2019-da 0,8 milyon ton, indi ildə 4 milyon tondan çox. 2025-də təxminən 77 000 konteyner (TEU).
+
+Şirkətlər üçün bu, yeni imkan və müqayisə ediləcək yeni xərclər deməkdir: hər sərhəd, hər təhvil-təslim, Xəzər keçidi. Yalnız daşıma tarifini yox, tam çatdırılma dəyərini müqayisə edin.
+
+Mənbələr: Qazaxıstan Nəqliyyat Nazirliyi (2026), Azərbaycan Dəmir Yolları (yanvar 2026).
+
+—
+China to Europe in 18–25 days through Azerbaijan, against 35–45 by sea. Cargo on the Middle Corridor grew from 0.8 to over 4 million tonnes a year. Compare the full landed cost, not just the freight rate.
+
+#ortadəhliz #logistika #Azərbaycan #Bakı #təchizatzənciri #middlecorridor #supplychain
+```
+
+LinkedIn text:
+
+```
+China to Europe: 18–25 days by train through Azerbaijan, against 35–45 days by sea via Suez.
+
+The Middle Corridor runs by rail across Kazakhstan, by ferry over the Caspian Sea to Baku, then on through Georgia and Türkiye.
+
+The numbers:
+• Cargo on the corridor grew from 0.8 million tonnes in 2019 to 4.5 million in 2024, and about 4.1 million in 2025.
+• About 77,000 containers (TEU) used it in 2025.
+• Block trains reach Europe in 18–25 days.
+
+Faster is not automatically cheaper. Each border, each handover between rail and ferry, and the Caspian crossing add cost and risk. Before moving a flow, compare the full landed cost of each route, not just the freight rate.
+
+That comparison is a refreshable model we build: change the rates or the volumes, and the answer updates.
+
+Sources: Kazakhstan Ministry of Transport (March 2026); Azerbaijan Railways, ADY (January 2026).
+
+https://merideladvisory.com/
+
+#MiddleCorridor #Logistics #SupplyChain #Azerbaijan #Freight
+```
+
 ## Still to make
 
 One a working day is enough to stay ahead (the Gemini voice allows about 10 lines a day). Make them in this order:
