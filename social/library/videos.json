@@ -1,5 +1,18 @@
 [
  {
+  "id": "forecast-accuracy",
+  "date": "2026-12-25",
+  "title": "Forecast accuracy",
+  "azs": 56,
+  "ens": 46,
+  "ig": "Proqnozunuz nə qədər yaxşıdır? Tək \"orta xəta\" rəqəmi ən baha problemi gizlədə bilər.\n\nNümunə: həftədə 100 qutu satırsınız.\nA proqnozu: 110, 90, 110... Orta xəta 10%, amma xətalar bir-birini sıfırlayır.\nB proqnozu: hər həftə 105. Orta xəta 5%, iki dəfə yaxşı görünür.\n\nAmma B həmişə artıq göstərir: hər həftə rəfə 5 artıq qutu, ildə 260 lazımsız qutu.\n\nİki şeyi ölçün: orta xətanı və meyli (həmişə artıq və ya əskik). Əvvəlcə meyli düzəldin.\n\nƏtraflı: link bioda.\n\n—\nIs your forecast any good? Forecast B has half the average error of A, but it is always too high: 260 extra boxes a year. Measure the bias too. Link in bio.\n\n#logistika #proqnoz #ehtiyat #təchizatzənciri #forecasting #supplychain",
+  "li": "Forecast B has half the average error of forecast A. It is still the worse forecast.\n\nAn example: you sell 100 boxes a week.\n\n• Forecast A says 110, then 90, then 110 again. Average error: 10%. But the errors cancel out over time.\n• Forecast B says 105, every single week. Average error: 5%. It looks twice as good.\n\nB is always too high. Every week, five extra boxes land on the shelf: 260 a year that nobody needed, tying up cash and space.\n\nSo measure two things:\n1. The average error: how far off the forecast is.\n2. The bias: whether it is always too high, or always too low.\n\nFix the bias first. It is usually the cheaper problem to solve, and the more expensive one to ignore.\n\nHow to measure both:\nhttps://merideladvisory.com/insights/forecast-accuracy/\n\nWe also build refreshable forecast reports, so the error and the bias update every week without anyone rebuilding them.\n\n#Forecasting #SupplyChain #Inventory #Planning",
+  "azFile": "videos/forecast-accuracy-az.mp4",
+  "enFile": "videos/forecast-accuracy-en.mp4",
+  "azName": "Meridel-Forecast-accuracy-AZ.mp4",
+  "enName": "Meridel-Forecast-accuracy-EN.mp4"
+ },
+ {
   "id": "eoq",
   "date": "2026-12-23",
   "title": "EOQ",

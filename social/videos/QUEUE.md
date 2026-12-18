@@ -253,13 +253,64 @@ And if you want the answer to stay current, we build refreshable models that rec
 #Inventory #SupplyChain #Procurement #Logistics
 ```
 
+## Fri 2026-12-25: Forecast accuracy
+
+- Instagram Reel: `2026-12-25-forecast-accuracy-az.mp4` (56 s, Azerbaijani)
+- LinkedIn video: `2026-12-25-forecast-accuracy-en.mp4` (46 s, English)
+
+Instagram caption:
+
+```
+Proqnozunuz nə qədər yaxşıdır? Tək "orta xəta" rəqəmi ən baha problemi gizlədə bilər.
+
+Nümunə: həftədə 100 qutu satırsınız.
+A proqnozu: 110, 90, 110... Orta xəta 10%, amma xətalar bir-birini sıfırlayır.
+B proqnozu: hər həftə 105. Orta xəta 5%, iki dəfə yaxşı görünür.
+
+Amma B həmişə artıq göstərir: hər həftə rəfə 5 artıq qutu, ildə 260 lazımsız qutu.
+
+İki şeyi ölçün: orta xətanı və meyli (həmişə artıq və ya əskik). Əvvəlcə meyli düzəldin.
+
+Ətraflı: link bioda.
+
+—
+Is your forecast any good? Forecast B has half the average error of A, but it is always too high: 260 extra boxes a year. Measure the bias too. Link in bio.
+
+#logistika #proqnoz #ehtiyat #təchizatzənciri #forecasting #supplychain
+```
+
+LinkedIn text:
+
+```
+Forecast B has half the average error of forecast A. It is still the worse forecast.
+
+An example: you sell 100 boxes a week.
+
+• Forecast A says 110, then 90, then 110 again. Average error: 10%. But the errors cancel out over time.
+• Forecast B says 105, every single week. Average error: 5%. It looks twice as good.
+
+B is always too high. Every week, five extra boxes land on the shelf: 260 a year that nobody needed, tying up cash and space.
+
+So measure two things:
+1. The average error: how far off the forecast is.
+2. The bias: whether it is always too high, or always too low.
+
+Fix the bias first. It is usually the cheaper problem to solve, and the more expensive one to ignore.
+
+How to measure both:
+https://merideladvisory.com/insights/forecast-accuracy/
+
+We also build refreshable forecast reports, so the error and the bias update every week without anyone rebuilding them.
+
+#Forecasting #SupplyChain #Inventory #Planning
+```
+
 ## Still to make
 
 One a working day is enough to stay ahead (the Gemini voice allows about 10 lines a day). Make them in this order:
 
 | Date | Topic | Article to link |
 |---|---|---|
-| Fri 2026-12-25 | Forecast accuracy: measuring it, and why bias matters more than the average error | `/insights/forecast-accuracy/` |
 | Mon 2026-12-28 | Centre of gravity: where demand really sits once customers are weighted by volume, and where a warehouse should go | `/insights/warehouse-location/` |
 | Wed 2026-12-30 | Landed cost: the real cost of an imported product (freight, duty, insurance, storage) | none yet (write one) |
 
