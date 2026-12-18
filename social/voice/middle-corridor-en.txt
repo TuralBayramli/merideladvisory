@@ -1,0 +1,19 @@
+# Voiceover for social/video/middle-corridor-en.html (English): Middle Corridor data video with a map
+# One paragraph per scene, separated by a blank line. Write numbers as words.
+# Sources: Kazakhstan Ministry of Transport (cargo by year, 2019-2025; 77,000 TEU in 2025), Azerbaijan Railways ADY, January 2026 (18-25 days by block train; 35-45 days by sea via Suez)
+# voice: en-US-AndrewMultilingualNeural
+# lang: en-US
+# rate: +12%
+# pitch: 0%
+
+From China to Europe, most goods go by sea, around Asia and through the Suez Canal. There is a shorter way, and it runs through Azerbaijan.
+
+The Middle Corridor: by rail across Kazakhstan, by ferry over the Caspian Sea to Baku, then on through Georgia and Türkiye to Europe.
+
+Container trains on this route now reach Europe in eighteen to twenty-five days. By sea, it takes thirty-five to forty-five.
+
+And it is growing fast: from under one million tonnes in twenty nineteen to over four million tonnes a year now. In twenty twenty-five, about seventy-seven thousand container units used it.
+
+For companies here, that means new options, and new costs to compare: each border, each handover, the Caspian crossing. Compare the full landed cost, not just the freight rate.
+
+Meridel Advisory.
