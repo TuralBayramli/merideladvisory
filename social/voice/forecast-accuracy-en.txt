@@ -1,0 +1,18 @@
+# Voiceover for social/video/forecast-accuracy-en.html (English): forecast accuracy and bias, illustrated style
+# One paragraph per scene, separated by a blank line. Write numbers as words.
+# voice: en-US-AndrewMultilingualNeural
+# lang: en-US
+# rate: +12%
+# pitch: 0%
+
+Is your forecast any good? Most reports give one number: the average error. That number can hide the problem that costs the most.
+
+Here, you sell a hundred boxes a week. Forecast A says one hundred and ten, then ninety, then one hundred and ten again. Its average error is ten percent.
+
+Forecast B says one hundred and five, every single week. Its average error is five percent. It looks twice as good.
+
+But B is always too high. Its errors never cancel out. Every week, five extra boxes land on the shelf. In a year, that is two hundred and sixty boxes nobody needed.
+
+So measure two things: the average error, and the bias, whether you are always too high or too low. Fix the bias first.
+
+Meridel Advisory.
