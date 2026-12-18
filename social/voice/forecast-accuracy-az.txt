@@ -1,0 +1,17 @@
+# Voiceover for social/video/forecast-accuracy-az.html (Azerbaijani): forecast accuracy and bias, illustrated style
+# One paragraph per scene, separated by a blank line. Write numbers as words.
+# voice: gemini:Charon
+# lang: az-AZ
+# style: Read this aloud in Azerbaijani as a native speaker from Baku, in a calm, confident and warm voice, like a business presenter, with natural Azerbaijani stress and intonation
+
+Proqnozunuz nə dərəcədə yaxşıdır? Hesabatların çoxu tək bir rəqəm göstərir: orta xəta. Bu rəqəm ən baha başa gələn problemi gizlədə bilər.
+
+Burada həftədə yüz qutu satırsınız. A proqnozu yüz on, sonra doxsan, sonra yenə yüz on deyir. Onun orta xətası on faizdir.
+
+B proqnozu hər həftə yüz beş deyir. Onun orta xətası beş faizdir. İki dəfə yaxşı görünür.
+
+Amma B həmişə artıq göstərir. Onun xətaları bir-birini heç vaxt sıfırlamır. Hər həftə rəfə beş artıq qutu düşür. Bir ildə bu, heç kimə lazım olmayan iki yüz altmış qutu deməkdir.
+
+Ona görə iki şeyi ölçün: orta xətanı və meyli, yəni həmişə artıq və ya əskik göstərib-göstərmədiyini. Əvvəlcə meyli düzəldin.
+
+Meridel Ədvayzori.
