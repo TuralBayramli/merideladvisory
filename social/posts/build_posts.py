@@ -136,6 +136,34 @@ POSTS = [
         note=('Vaxt rəqəmləri yığmağa yox, rəqəmlərin doğurduğu suallara getsin. Üstəlik, hər şöbə eyni rəqəmlərlə işləyir.',
               'Spend the time on the questions the numbers raise, not on producing them. And every team works from the same numbers.'),
     ),
+    dict(
+        slug='delivery-frequency', chart=dict(
+            title=('Nümunə: həftədə 1 500 ₼-lik satış, bir çatdırılma 15 ₼',
+                   'Example: a shop buys 1,500 a week, one delivery costs 15'),
+            sub=('Həftəlik çatdırılma xərci, satışın %-i', 'Weekly delivery cost, % of sales'),
+            labels=True, bar_max=520,
+            rows=[('Həftədə 5', '5 a week', 5, '5%', '5%'),
+                  ('Həftədə 3', '3 a week', 3, '3%', '3%'),
+                  ('Həftədə 2', '2 a week', 2, '2%', '2%'),
+                  ('Həftədə 1', '1 a week', 1, '1%', '1%')],
+        ),
+        label=('Xidmət xərci', 'Cost to serve'),
+        head=('Hər gün çatdırılma: ehtiyacdır, yoxsa vərdiş?', 'Delivering every day: need or habit?'),
+        stats=[],
+        note=('Satış eyni qalır, çatdırılma xərci isə hər səfərlə artır. Hər müştəriyə nə qədər tez-tez getdiyinizi xərclə birlikdə yoxlayın.',
+              'The sales stay the same; the delivery cost grows with every trip. Check how often you visit each customer against what it costs.'),
+    ),
+    dict(
+        slug='dashboards', photo='code-577210.jpg', focus=(62, 45),
+        label=('Yenilənən modellər və panellər', 'Refreshable models and dashboards'),
+        head=('Logistika panelinə kim baxır?', 'Who actually opens your logistics dashboard?'),
+        stats=[('01', 'Bir səhifə, bir qərar', 'One page, one decision'),
+               ('02', 'Hədəfli 3–5 KPI', '3–5 KPIs with targets'),
+               ('03', 'Yenilənmə vaxtı görünür', 'Last refresh on the page')],
+        stats_caption=('İstifadə olunan panelin üç qaydası', 'Three rules for a dashboard people use'),
+        note=('Hər rəqəmin arxasındakı sifarişləri açmaq mümkün olanda insanlar rəqəmlərə etibar edir.',
+              'When anyone can open the orders behind a number, people start to trust it.'),
+    ),
 ]
 
 
