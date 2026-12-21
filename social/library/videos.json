@@ -1,5 +1,31 @@
 [
  {
+  "id": "middle-corridor",
+  "date": "2027-01-04",
+  "title": "The Middle Corridor (data video)",
+  "azs": 63,
+  "ens": 51,
+  "ig": "Çindən Avropaya iki yol var: dənizlə, Süveyş kanalından keçərək, və ya Azərbaycandan keçən Orta Dəhlizlə.\n\n📍 Marşrut: Qazaxıstan boyunca qatarla, Xəzərdən bərə ilə Bakıya, sonra Gürcüstan və Türkiyə üzərindən Avropaya.\n⏱ Konteyner blok-qatarları: 18–25 gün. Dənizlə: 35–45 gün.\n📈 Yük həcmi: 2019-da 0,8 milyon ton, indi ildə 4 milyon tondan çox. 2025-də təxminən 77 000 konteyner (TEU).\n\nŞirkətlər üçün bu, yeni imkan və müqayisə ediləcək yeni xərclər deməkdir: hər sərhəd, hər təhvil-təslim, Xəzər keçidi. Yalnız daşıma tarifini yox, tam çatdırılma dəyərini müqayisə edin.\n\nMənbələr: Qazaxıstan Nəqliyyat Nazirliyi (2026), Azərbaycan Dəmir Yolları (yanvar 2026).\n\n—\nChina to Europe in 18–25 days through Azerbaijan, against 35–45 by sea. Cargo on the Middle Corridor grew from 0.8 to over 4 million tonnes a year. Compare the full landed cost, not just the freight rate.\n\n#ortadəhliz #logistika #Azərbaycan #Bakı #təchizatzənciri #middlecorridor #supplychain",
+  "li": "China to Europe: 18–25 days by train through Azerbaijan, against 35–45 days by sea via Suez.\n\nThe Middle Corridor runs by rail across Kazakhstan, by ferry over the Caspian Sea to Baku, then on through Georgia and Türkiye.\n\nThe numbers:\n• Cargo on the corridor grew from 0.8 million tonnes in 2019 to 4.5 million in 2024, and about 4.1 million in 2025.\n• About 77,000 containers (TEU) used it in 2025.\n• Block trains reach Europe in 18–25 days.\n\nFaster is not automatically cheaper. Each border, each handover between rail and ferry, and the Caspian crossing add cost and risk. Before moving a flow, compare the full landed cost of each route, not just the freight rate.\n\nThat comparison is a refreshable model we build: change the rates or the volumes, and the answer updates.\n\nSources: Kazakhstan Ministry of Transport (March 2026); Azerbaijan Railways, ADY (January 2026).\n\nhttps://merideladvisory.com/\n\n#MiddleCorridor #Logistics #SupplyChain #Azerbaijan #Freight",
+  "azFile": "videos/middle-corridor-az.mp4",
+  "enFile": "videos/middle-corridor-en.mp4",
+  "azName": "Meridel-The-Middle-Corridor-(data-video)-AZ.mp4",
+  "enName": "Meridel-The-Middle-Corridor-(data-video)-EN.mp4"
+ },
+ {
+  "id": "centre-of-gravity",
+  "date": "2026-12-28",
+  "title": "Centre of gravity",
+  "azs": 54,
+  "ens": 40,
+  "ig": "Anbarınız harada olmalıdır? Xəritənin ortası çox vaxt yanlış yerdir.\n\nNümunə: dörd müştəri. Üçü həcmin 10%-ni, biri isə 70%-ni alır.\nSadə orta nöqtə onların tam arasındadır. Amma hər müştəriyə həcminə görə çəki versəniz, mərkəz böyük müştəriyə tərəf sürüşür: bu, ağırlıq mərkəzidir.\n\nBu nümunədə ağırlıq mərkəzindən çıxan yük maşınları təxminən 32% az ton-kilometr qət edir.\n\nBu, başlanğıc nöqtəsidir: yolları, tarifləri və real yerləri nəzərə almır. Sonra real yerləri ümumi xərc və xidmət üzrə müqayisə edin.\n\nƏtraflı: link bioda.\n\n—\nWhere should your warehouse go? Weight customers by volume and the centre moves: in this example, about a third fewer tonne-kilometres. Then compare real sites on cost and service. Link in bio.\n\n#logistika #anbar #ağırlıqmərkəzi #təchizatzənciri #warehouse #supplychain",
+  "li": "Where should your warehouse go? The middle of the map is often the wrong answer.\n\nAn example with four customers. Three take 10% of the volume each; one takes 70%.\n\n• The plain middle sits right between them.\n• Weight each customer by its volume, and the centre moves towards the big one. That is the centre of gravity.\n• In this example, trucks from the centre of gravity drive about a third fewer tonne-kilometres (−32%).\n\nIt is a starting point, not the answer. It uses straight lines, treats every lane as the same rate, and may land where no warehouse is for rent. Use it to see where your demand really sits, then compare a short list of real sites on total cost and delivery service.\n\nHow to go from one point to a real site decision:\nhttps://merideladvisory.com/insights/warehouse-location/\n\nWe also build this as a refreshable model: update the shipments and the rates, and the comparison updates with them.\n\n#Logistics #SupplyChain #Warehousing #NetworkDesign",
+  "azFile": "videos/centre-of-gravity-az.mp4",
+  "enFile": "videos/centre-of-gravity-en.mp4",
+  "azName": "Meridel-Centre-of-gravity-AZ.mp4",
+  "enName": "Meridel-Centre-of-gravity-EN.mp4"
+ },
+ {
   "id": "forecast-accuracy",
   "date": "2026-12-25",
   "title": "Forecast accuracy",
