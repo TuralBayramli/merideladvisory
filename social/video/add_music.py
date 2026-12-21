@@ -18,7 +18,9 @@ from pathlib import Path
 FADE_IN = 0.8
 FADE_OUT = 3.0
 LOUDNESS = 'I=-16:TP=-1.5:LRA=11'
-BED = 'I=-31:TP=-9:LRA=11'   # music under a voice, about 15 LU below it
+BED = 'I=-36:TP=-9:LRA=11'   # music under a voice, about 20 LU below it, so the talking leads
+# Under a voice, take the low rumble out and dip the speech range so the music never competes with the words.
+BED_EQ = 'highpass=f=140,equalizer=f=1800:t=q:w=0.8:g=-5,equalizer=f=3500:t=q:w=1:g=-3'
 
 
 def main():
@@ -37,6 +39,8 @@ def main():
     offset = max(0.0, a.build - starts[1]) if a.build is not None and len(starts) > 1 else 0.0
     chain = (f'atrim=start={offset:.3f}:duration={total:.3f},asetpts=PTS-STARTPTS,'
              f'afade=t=in:d={FADE_IN},afade=t=out:st={total - FADE_OUT:.3f}:d={FADE_OUT}')
+    if a.under_voice:
+        chain += ',' + BED_EQ
 
     # Measure first, then set the loudness with one even gain change.
     level = BED if a.under_voice else LOUDNESS

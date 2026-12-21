@@ -48,7 +48,7 @@ New videos (from `ftl-ltl-en.html` on) don't need their own builder. In the page
 ```
 python3 social/video/time_to_voice.py social/video/ftl-ltl-en.html ftl-ltl-en en-US-AndrewMultilingualNeural
 python3 social/video/render.py video social/video/ftl-ltl-en.html social/out/ftl-ltl-en.mp4 social/audio/ftl-ltl-en/en-US-AndrewMultilingualNeural --trim --lead 0.2 --gap 0.1 --hold 1.4 --max-pause 0.4
-python3 social/video/add_music.py social/out/ftl-ltl-en social/music/explainer.mp3 social/out/ftl-ltl-en-final.mp4 --under-voice
+python3 social/video/add_music.py social/out/ftl-ltl-en social/music/slide-deck.mp3 social/out/ftl-ltl-en-final.mp4 --under-voice
 ```
 
 `time_to_voice.py` matches the script's sentences and clauses to the pauses in the voice, places each cue word inside its sentence, speeds the voice up only if the video would run past 30 seconds, writes the timing into the page, and prints the render command to use. Run it again after the voice or the script changes.

@@ -90,7 +90,7 @@ Tural's standard for every new video (8 and 9 December 2026), as in `video/ftl-l
 
 - Vertical 1080 × 1920. Make both versions of every video: English for LinkedIn, Azerbaijani for Instagram (as a Reel) and WhatsApp.
 - As long as the topic needs, usually 30 to 60 seconds. There is no 30-second limit, and the voice is not sped up.
-- Always a spoken voice-over, with a calm instrumental track quietly underneath (`add_music.py --under-voice`; `explainer.mp3` suits the illustrated videos).
+- Always a spoken voice-over, with a calm instrumental track quietly underneath (`add_music.py --under-voice`; `slide-deck.mp3` is the light track for the illustrated videos from 28 December 2026; Tural asked for lighter music so the talking leads).
 - English voice: Azure `en-US-AndrewMultilingualNeural` at rate +12%. Azerbaijani voice: Google Gemini `gemini:Charon`, with the style line in `voice/xidmet-xerci-30.txt`. Never Azure's Babek for Azerbaijani: Tural found its pronunciation and intonation poor.
 - The Gemini key is free and allows about 10 speech requests a day (one per paragraph), so keep a script to about 5 paragraphs and make one Azerbaijani voice a day. The limit resets at midnight Pacific time (09:00 Warsaw).
 - Look: light and illustrated, not dark navy. Ivory paper, navy ink, gold for "yours", sky and grey-blue for shared or other companies, madder for cost; cartoon people, trucks and pallets drawn in the page; the series label at the top ("Supply chain explained" / "Təchizat zənciri sadə dillə").
