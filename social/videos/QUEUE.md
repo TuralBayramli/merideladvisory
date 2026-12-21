@@ -153,6 +153,52 @@ We also build refreshable forecast reports, so the error and the bias update eve
 #Forecasting #SupplyChain #Inventory #Planning
 ```
 
+## Mon 2026-12-28: Centre of gravity
+
+- Instagram Reel: `2026-12-28-centre-of-gravity-az.mp4` (54 s, Azerbaijani)
+- LinkedIn video: `2026-12-28-centre-of-gravity-en.mp4` (40 s, English)
+
+Instagram caption:
+
+```
+Anbarınız harada olmalıdır? Xəritənin ortası çox vaxt yanlış yerdir.
+
+Nümunə: dörd müştəri. Üçü həcmin 10%-ni, biri isə 70%-ni alır.
+Sadə orta nöqtə onların tam arasındadır. Amma hər müştəriyə həcminə görə çəki versəniz, mərkəz böyük müştəriyə tərəf sürüşür: bu, ağırlıq mərkəzidir.
+
+Bu nümunədə ağırlıq mərkəzindən çıxan yük maşınları təxminən 32% az ton-kilometr qət edir.
+
+Bu, başlanğıc nöqtəsidir: yolları, tarifləri və real yerləri nəzərə almır. Sonra real yerləri ümumi xərc və xidmət üzrə müqayisə edin.
+
+Ətraflı: link bioda.
+
+—
+Where should your warehouse go? Weight customers by volume and the centre moves: in this example, about a third fewer tonne-kilometres. Then compare real sites on cost and service. Link in bio.
+
+#logistika #anbar #ağırlıqmərkəzi #təchizatzənciri #warehouse #supplychain
+```
+
+LinkedIn text:
+
+```
+Where should your warehouse go? The middle of the map is often the wrong answer.
+
+An example with four customers. Three take 10% of the volume each; one takes 70%.
+
+• The plain middle sits right between them.
+• Weight each customer by its volume, and the centre moves towards the big one. That is the centre of gravity.
+• In this example, trucks from the centre of gravity drive about a third fewer tonne-kilometres (−32%).
+
+It is a starting point, not the answer. It uses straight lines, treats every lane as the same rate, and may land where no warehouse is for rent. Use it to see where your demand really sits, then compare a short list of real sites on total cost and delivery service.
+
+How to go from one point to a real site decision:
+https://merideladvisory.com/insights/warehouse-location/
+
+We also build this as a refreshable model: update the shipments and the rates, and the comparison updates with them.
+
+#Logistics #SupplyChain #Warehousing #NetworkDesign
+```
+
 ## Mon 2027-01-04: The Middle Corridor (data video)
 
 First "Supply chain in numbers" video: real figures, a map, sources on screen. One every other week in place of an explainer.
@@ -209,7 +255,6 @@ One a working day is enough to stay ahead (the Gemini voice allows about 10 line
 
 | Date | Topic | Article to link |
 |---|---|---|
-| Mon 2026-12-28 | Centre of gravity: where demand really sits once customers are weighted by volume, and where a warehouse should go | `/insights/warehouse-location/` |
 | Wed 2026-12-30 | Landed cost: the real cost of an imported product (freight, duty, insurance, storage) | none yet (write one) |
 
 No posts on Thursday 31 December or Friday 1 January (New Year and World Azerbaijanis Solidarity Day).

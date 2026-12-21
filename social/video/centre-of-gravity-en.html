@@ -123,7 +123,7 @@
   <div class="tileL" data-cue="5|it ignores roads" style="top:480px"><div class="ico" style="background:var(--grey-t)"><svg viewBox="0 0 120 120"><path d="M44 100 L54 20 M76 100 L66 20" stroke="#14213a" stroke-width="6" stroke-linecap="round"/><path d="M60 30v10M60 56v10M60 82v10" stroke="#c2a574" stroke-width="5" stroke-linecap="round"/></svg></div><p>Real roads</p></div>
   <div class="tileL" data-cue="5|rates" style="top:650px"><div class="ico" style="background:var(--grey-t)"><svg viewBox="0 0 120 120"><rect x="26" y="22" width="68" height="80" rx="8" fill="#fbf8f2" stroke="#14213a" stroke-width="5"/><path d="M40 46h40M40 62h40M40 78h24" stroke="#14213a" stroke-width="5" stroke-linecap="round"/></svg></div><p>Freight rates</p></div>
   <div class="tileL" data-cue="5|the sites you can" style="top:820px"><div class="ico" style="background:var(--grey-t)"><svg viewBox="0 0 120 120"><path d="M20 96V52l40-26 40 26v44Z" fill="#ecdcb9" stroke="#14213a" stroke-width="5" stroke-linejoin="round"/><rect x="46" y="66" width="28" height="30" fill="#fbf8f2" stroke="#14213a" stroke-width="4"/></svg></div><p>Sites you can get</p></div>
-  <div class="chip gold" data-cue="5|compare real sites" style="top:1040px">Then compare real sites on <b>total cost and service</b></div>
+  <div class="chip gold" data-cue="5|compare real sites" style="top:1040px">Then compare real sites: <b>cost and service</b></div>
   <div class="art" id="happy" data-cue="5|compare real sites" style="left:690px;top:1160px;width:280px"></div>
 </section>
 
@@ -135,7 +135,55 @@
 </section>
 
 
-<script id="timing">window.TIMING = {"scenes": [[0,7],[7,12],[12,24],[24,31],[31,43],[43,46]], "total": 46, "cues": {}};</script>
+<script id="timing">window.TIMING = {
+   "voice": "social/audio/centre-of-gravity-en/en-US-AndrewMultilingualNeural",
+   "render": "--trim --lead 0.2 --gap 0.1 --hold 1.4 --max-pause 0.4",
+   "scenes": [
+    [
+     0.0,
+     5.8
+    ],
+    [
+     5.8,
+     9.584
+    ],
+    [
+     9.584,
+     19.8
+    ],
+    [
+     19.8,
+     26.68
+    ],
+    [
+     26.68,
+     37.52
+    ],
+    [
+     37.52,
+     40.104
+    ]
+   ],
+   "total": 40.104,
+   "cues": {
+    "1|Where should your": 0.23,
+    "2|The plain middle": 7.437,
+    "3|seventy percent": 11.937,
+    "3|That is the centre": 17.969,
+    "4|about a third": 22.657,
+    "5|it ignores roads": 28.99,
+    "5|rates": 30.327,
+    "5|the sites you can": 30.692,
+    "5|compare real sites": 34.256,
+    "1|pick the middle": 2.515,
+    "1|often the wrong place": 4.164,
+    "2|Here are four customers": 6.03,
+    "3|Weight each customer": 13.878,
+    "3|the centre moves": 16.251,
+    "4|In this example": 20.03,
+    "4|trucks from the centre": 21.037
+   }
+  };</script>
 <script src="engine.js"></script>
 <script src="timing.js"></script>
 <script>
@@ -190,9 +238,9 @@
   document.getElementById('map3').innerHTML = `<svg viewBox="0 0 888 700" aria-hidden="true">${land}
     <g opacity=".45">${pin(PLAIN[0], PLAIN[1], C.madderT, 'p3a')}</g>
     ${CU.map(([x, y, v], i) => `<g id="g3${i}">${shop(X(x), Y(y), '', 34)}</g>`).join('')}
-    ${CU.map(([x, y, v], i) => `<g class="pop v3">${tag(X(x) + (i % 2 ? -10 : 10), Y(y) + (i < 2 ? 88 : -60) + (i === 3 ? -40 : 0), v + L.pct, i === 3 ? C.goldT : C.card, 'middle', 32)}</g>`).join('')}
+    ${CU.map(([x, y, v], i) => `<g class="pop v3">${tag(X(x) + (i % 2 ? -10 : 10), i === 3 ? Y(y) + 112 : Y(y) + (i < 2 ? 88 : -60), v + L.pct, i === 3 ? C.goldT : C.card, 'middle', 32)}</g>`).join('')}
     <g id="m3">${pin(PLAIN[0], PLAIN[1], C.gold, 'p3')}</g>
-    <g id="t3" class="pop">${tag(COG[0] - 150, COG[1] + 40, L.cog, C.gold, 'middle', 32)}</g>
+    <g id="t3" class="pop">${tag(860, COG[1] - 115, L.cog, C.gold, 'end', 32)}</g>
   </svg>`;
 
   // ---------- 4. Bars ----------
