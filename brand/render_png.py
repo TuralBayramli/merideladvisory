@@ -61,6 +61,14 @@ PAGES = {
         f'<div style="position:absolute;right:820px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right">'
         f'<div style="font:330 152px/1.05 S;font-variation-settings:\'opsz\' 72;color:{IVORY};letter-spacing:-.005em">We find your position.<br>Together, we chart the course.</div>'
         f'<div style="font:430 46px/1 P;letter-spacing:.42em;margin-right:-.42em;color:{GOLD};margin-top:54px">SUPPLY CHAIN CONSULTING</div></div></div>'),
+    # Facebook Page cover: 1640 x 856, Meta's recommended upload. Desktop shows a wide band of the
+    # middle and phones a narrower one, so the text stays centred well inside both.
+    'meridel-facebook-cover.png': (1640, 856,
+        f'<div style="position:relative;overflow:hidden;width:1640px;height:856px;background:{NAVY}">'
+        f'{graticule(1640, 856, GOLD, 0.2, 1.6)}'
+        f'<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">'
+        f'<div style="font:330 84px/1.08 S;font-variation-settings:\'opsz\' 72;color:{IVORY};letter-spacing:-.005em">We find your position.<br>Together, we chart the course.</div>'
+        f'<div style="font:430 26px/1 P;letter-spacing:.42em;margin-right:-.42em;color:{GOLD};margin-top:40px">SUPPLY CHAIN CONSULTING</div></div></div>'),
 }
 OG = (1200, 630,
       f'<div style="position:relative;overflow:hidden;width:1200px;height:630px;background:{NAVY};display:flex;align-items:center;justify-content:center">'
