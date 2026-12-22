@@ -199,6 +199,50 @@ We also build this as a refreshable model: update the shipments and the rates, a
 #Logistics #SupplyChain #Warehousing #NetworkDesign
 ```
 
+## Wed 2026-12-30: Landed cost
+
+- Instagram Reel: `2026-12-30-landed-cost-az.mp4` (52 s, Azerbaijani)
+- LinkedIn video: `2026-12-30-landed-cost-en.mp4` (40 s, English)
+
+Instagram caption:
+
+```
+Təchizatçı deyir: bir ədədi 10 manat. Amma məhsul sizə bu qiymətə başa gəlmir.
+
+Daşıma, sığorta, gömrük rüsumu, liman və gömrük xərcləri, anbara daşıma və saxlama: hamısı birlikdə çatdırılma dəyəridir (landed cost).
+
+Nümunə rəqəmlər:
+📦 Təchizatçı A, uzaq: qiymət 10,00 ₼, çatdırılma dəyəri 15,00 ₼ (+50%)
+📦 Təchizatçı B, yaxın, rüsum yoxdur: qiymət 12,00 ₼, çatdırılma dəyəri 14,20 ₼
+
+Ucuz qiymət baha məhsul çıxır. Təchizatçıları qiymətə görə yox, çatdırılma dəyərinə görə müqayisə edin və hesablamanı yeniləyin: tariflər və rüsumlar dəyişir.
+
+—
+A $10 product can really cost $15 once freight, duty, fees and storage are added. Compare suppliers on landed cost, not on price.
+
+#logistika #idxal #təchizatzənciri #satınalma #landedcost #supplychain
+```
+
+LinkedIn text:
+
+```
+Your supplier quotes $10 a unit. That is not what the product costs you.
+
+Add freight, insurance, duty, port and customs fees, transport to your warehouse and storage, and you get the landed cost.
+
+An example (per unit):
+• Supplier A, far away: price $10.00, landed cost $15.00, 50% above the invoice
+• Supplier B, closer and with no duty: price $12.00, landed cost $14.20
+
+The cheaper price is the more expensive product.
+
+So compare suppliers on landed cost, not on price, and keep the numbers current: freight rates and duties change. We build this as a refreshable model, so the comparison updates when rates do.
+
+https://merideladvisory.com/
+
+#Procurement #SupplyChain #Logistics #Import #Sourcing
+```
+
 ## Mon 2027-01-04: The Middle Corridor (data video)
 
 First "Supply chain in numbers" video: real figures, a map, sources on screen. One every other week in place of an explainer.
@@ -255,6 +299,7 @@ One a working day is enough to stay ahead (the Gemini voice allows about 10 line
 
 | Date | Topic | Article to link |
 |---|---|---|
-| Wed 2026-12-30 | Landed cost: the real cost of an imported product (freight, duty, insurance, storage) | none yet (write one) |
+| Wed 2027-01-06 | Freight audit: how carriers overcharge (wrong weights, duplicate invoices, fuel surcharges, missed discounts) and how checking every invoice gets money back | `/insights/freight-audit/` |
+| Fri 2027-01-08 | Logistics emissions: how to count CO2 per shipment (tonne-km × emission factor), and why mode and load factor matter most | `/insights/logistics-emissions/` |
 
 No posts on Thursday 31 December or Friday 1 January (New Year and World Azerbaijanis Solidarity Day).
