@@ -1,0 +1,17 @@
+# Voiceover for social/video/landed-cost-az.html (Azerbaijani): landed cost, illustrated style
+# One paragraph per scene, separated by a blank line. Write numbers as words.
+# voice: gemini:Charon
+# lang: az-AZ
+# style: Read this aloud in Azerbaijani as a native speaker from Baku, in a calm, confident and warm voice, like a business presenter, with natural Azerbaijani stress and intonation
+
+Təchizatçı deyir: bir ədədi on manat. Amma məhsul sizə bu qiymətə başa gəlmir.
+
+Daşımanı, sığortanı, gömrük rüsumunu, liman və gömrük xərclərini, anbara qədər daşımanı və saxlanmanı əlavə edin. Hamısı birlikdə çatdırılma dəyəridir.
+
+Bu nümunədə on manatlıq məhsul əslində on beş manata başa gəlir: fakturadakı qiymətdən əlli faiz çox.
+
+İndi on iki manatlıq ikinci təchizatçını götürək: daha yaxındır və gömrük rüsumu yoxdur. Onun çatdırılma dəyəri on dörd manat iyirmi qəpikdir. Ucuz qiymət daha baha məhsul çıxır.
+
+Ona görə də təchizatçıları qiymətə görə yox, çatdırılma dəyərinə görə müqayisə edin. Və onu yeniləyin, çünki daşıma tarifləri və rüsumlar dəyişir.
+
+Meridel Advisory.
