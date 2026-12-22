@@ -13,6 +13,19 @@
   "enName": "Meridel-The-Middle-Corridor-(data-video)-EN.mp4"
  },
  {
+  "id": "landed-cost",
+  "date": "2026-12-30",
+  "title": "Landed cost",
+  "azs": 52,
+  "ens": 40,
+  "ig": "Təchizatçı deyir: bir ədədi 10 manat. Amma məhsul sizə bu qiymətə başa gəlmir.\n\nDaşıma, sığorta, gömrük rüsumu, liman və gömrük xərcləri, anbara daşıma və saxlama: hamısı birlikdə çatdırılma dəyəridir (landed cost).\n\nNümunə rəqəmlər:\n📦 Təchizatçı A, uzaq: qiymət 10,00 ₼, çatdırılma dəyəri 15,00 ₼ (+50%)\n📦 Təchizatçı B, yaxın, rüsum yoxdur: qiymət 12,00 ₼, çatdırılma dəyəri 14,20 ₼\n\nUcuz qiymət baha məhsul çıxır. Təchizatçıları qiymətə görə yox, çatdırılma dəyərinə görə müqayisə edin və hesablamanı yeniləyin: tariflər və rüsumlar dəyişir.\n\n—\nA $10 product can really cost $15 once freight, duty, fees and storage are added. Compare suppliers on landed cost, not on price.\n\n#logistika #idxal #təchizatzənciri #satınalma #landedcost #supplychain",
+  "li": "Your supplier quotes $10 a unit. That is not what the product costs you.\n\nAdd freight, insurance, duty, port and customs fees, transport to your warehouse and storage, and you get the landed cost.\n\nAn example (per unit):\n• Supplier A, far away: price $10.00, landed cost $15.00, 50% above the invoice\n• Supplier B, closer and with no duty: price $12.00, landed cost $14.20\n\nThe cheaper price is the more expensive product.\n\nSo compare suppliers on landed cost, not on price, and keep the numbers current: freight rates and duties change. We build this as a refreshable model, so the comparison updates when rates do.\n\nhttps://merideladvisory.com/\n\n#Procurement #SupplyChain #Logistics #Import #Sourcing",
+  "azFile": "videos/landed-cost-az.mp4",
+  "enFile": "videos/landed-cost-en.mp4",
+  "azName": "Meridel-Landed-cost-AZ.mp4",
+  "enName": "Meridel-Landed-cost-EN.mp4"
+ },
+ {
   "id": "centre-of-gravity",
   "date": "2026-12-28",
   "title": "Centre of gravity",
