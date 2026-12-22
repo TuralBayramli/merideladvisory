@@ -1,0 +1,20 @@
+# Voiceover for social/video/landed-cost-en.html (English): landed cost, illustrated style
+# One paragraph per scene, separated by a blank line. Write numbers as words.
+# Example figures (per unit): price $10.00 + freight 1.50 + insurance 0.10 + duty 1.80 + port and customs 0.40 + inland transport 0.60 + storage 0.60 = $15.00.
+# Supplier B: price $12.00, nearer, no duty: freight 0.60 + insurance 0.10 + port and customs 0.30 + inland 0.50 + storage 0.70 = $14.20.
+# voice: en-US-AndrewMultilingualNeural
+# lang: en-US
+# rate: +12%
+# pitch: 0%
+
+Your supplier says ten dollars a unit. That is not what the product costs you.
+
+Add freight, insurance, duty, port and customs fees, transport to your warehouse, and storage. Together, that is the landed cost.
+
+In this example, the ten-dollar product really costs fifteen: fifty percent more than the price on the invoice.
+
+Now take a second supplier at twelve dollars: closer, and with no duty. Its landed cost is fourteen twenty. The cheaper price is the more expensive product.
+
+So compare suppliers on landed cost, not on price. And keep it up to date, because freight rates and duties change.
+
+Meridel Advisory.
