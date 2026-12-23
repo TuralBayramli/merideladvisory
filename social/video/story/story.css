@@ -1,0 +1,25 @@
+/* "True stories" look: night, neon and fryer-amber, big condensed type, hard cuts.
+   Fonts: Anton and Barlow Condensed (SIL Open Font License), from Fontsource. */
+@font-face { font-family: Anton; src: url(anton-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F; }
+@font-face { font-family: Anton; src: url(anton-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2116, U+2212; }
+@font-face { font-family: Barlow; font-weight: 600; src: url(barlow-condensed-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+@font-face { font-family: Barlow; font-weight: 600; src: url(barlow-condensed-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2116, U+2212; }
+:root { --night: #100c1f; --red: #ff3d2e; --amber: #ffb21a; --cream: #fff3dc; --blue: #2d6bff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--night); color: var(--cream); font: 600 44px/1.1 Barlow, sans-serif; -webkit-font-smoothing: antialiased; }
+.scene { position: absolute; inset: 0; display: none; }
+.shot { position: absolute; inset: 0; display: none; overflow: hidden; }
+.shot > svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; transform-origin: 50% 45%; }
+.cap { position: absolute; left: 70px; right: 70px; top: 1390px; text-align: center; font: 400 92px/1.12 Anton; text-wrap: balance; display: none; transform-origin: 50% 50%; }
+.cap.dark { color: #1d1206; }
+.cap.up { top: 250px; }
+.head { position: absolute; left: 64px; right: 64px; font: 400 200px/1.02 Anton; letter-spacing: -0.005em; }
+#tape { position: absolute; right: 64px; top: 120px; padding: 12px 26px 14px; background: var(--amber); color: #1d1206; font: 600 44px/1 Barlow; transform: rotate(2.5deg); }
+#mk { position: absolute; left: 64px; top: 112px; color: #fff; --logo-gold: #ffd79a; }
+#mk svg { height: 72px; width: auto; display: block; }
+#cut { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+#vig { position: absolute; inset: 0; background: radial-gradient(75% 62% at 50% 46%, rgba(0,0,0,0) 55%, rgba(4,2,12,.34) 100%); pointer-events: none; }
+#endlogo { position: absolute; left: 220px; top: 560px; width: 640px; color: var(--cream); --logo-gold: #e6bd7c; }
+#endlogo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.endt { position: absolute; left: 60px; right: 60px; text-align: center; }
+#endlogo svg > path:first-of-type, #endlogo svg > g > circle:last-of-type { fill: var(--cream) !important; }

@@ -1,6 +1,6 @@
 # Video queue
 
-Finished videos waiting to be posted, in date order. Each goes out at 09:30 Baku time on its day (Monday, Wednesday or Friday, Tural's decision of 9 December 2026): the Azerbaijani version as an Instagram Reel, the English version on the LinkedIn company page. Tural posts both by hand. (Typefully can't upload video from the cloud sessions, and its free plan has only 10 posts a month, which the Tuesday and Thursday picture posts use.)
+Finished videos waiting to be posted, in date order. Each goes out at 09:30 Baku time on its day (Monday, Wednesday or Friday, and a "True stories" video on Thursday from 24 December 2026, Tural's decision of 23 December): the Azerbaijani version as an Instagram Reel, the English version on the LinkedIn company page. Tural posts both by hand. (The English versions go out through Typefully while its free plan has posts left: 10 a month. When none are left, Tural posts them himself.)
 
 The "Meridel daily content" task sends Tural the day's two files and texts at about 07:20 Baku. Files are in this folder, named `<date>-<slug>-az.mp4` and `<date>-<slug>-en.mp4` (1080×1920). The Monday planning run deletes the files and the section of every video whose date has passed; its row in `../CONTENT-LOG.md` stays.
 
@@ -99,6 +99,58 @@ https://merideladvisory.com/insights/tools/
 And if you want the answer to stay current, we build refreshable models that recalculate as demand and costs change.
 
 #Inventory #SupplyChain #Procurement #Logistics
+```
+
+## Thu 2026-12-24: KFC ran out of chicken
+
+"True stories" / "Olmuş hadisə", story 1 (dark style, `../video/story/`). English 45 s, Azerbaijani 57 s. Sources are listed in `../voice/kfc-chicken-en.txt`. The delivery companies are not named, on purpose.
+
+- Instagram Reel: `2026-12-24-kfc-chicken-az.mp4`
+- LinkedIn video: `2026-12-24-kfc-chicken-en.mp4`
+
+Instagram caption:
+
+```
+KFC-də toyuq qurtardı. Zarafat deyil. 🍗
+
+2018-ci ilin fevralı, Britaniya. Şirkət çatdırılmanı yeni logistika şirkətinə verdi. Əvvəl bir neçə anbar işləyirdi, indi isə 900-ə yaxın restoran bir anbardan asılı qaldı. Bir neçə gün sonra 575 restoran bağlı idi. Polis isə insanlardan xahiş etdi ki, toyuğa görə zəng etməsinlər.
+
+Nəticə: hər şeyi bir gündə dəyişməyin. Bir neçə mağazadan başlayın, köhnə təchizatçını ehtiyatda saxlayın.
+
+Sizdə belə hadisə olub? Şərhdə yazın 👇
+Hər cümə axşamı yeni hadisə. İzləyin.
+
+—
+In February 2018, KFC in Britain ran out of chicken. About 900 restaurants depended on one warehouse, and within days 575 were closed. The lesson: never switch everything in one day. A new true story every Thursday.
+
+#logistika #təchizatzənciri #biznes #KFC #supplychain
+```
+
+LinkedIn text:
+
+```
+In February 2018, KFC in Britain ran out of chicken.
+
+It had just moved its deliveries to a new logistics partner. Before, the food came from several regional warehouses. After the switch, about 900 restaurants depended on one.
+
+The warehouse could not keep up. By Monday 19 February, 575 restaurants were closed. Police in London had to ask people to stop contacting them about chicken. KFC apologised with a full-page newspaper ad showing an empty bucket. A few weeks later, up to 350 restaurants went back to the previous distributor.
+
+The new partner was a large, experienced company. Size does not protect you from a risky switch.
+
+What we take from it:
+- Move a few sites first, then the rest in steps.
+- Run the old and the new network side by side until the new one is stable.
+- Before closing a warehouse, ask what happens if the remaining one stops for three days.
+- Agree in advance who decides to go back, and when.
+
+One warehouse is often cheaper on paper. The saving has to be compared with the cost of the week when it fails.
+
+How to think about warehouse location:
+https://merideladvisory.com/insights/warehouse-location/
+
+A new true story every Thursday.
+
+#SupplyChain #Logistics #RiskManagement #Warehousing
 ```
 
 ## Fri 2026-12-25: Forecast accuracy
@@ -352,6 +404,8 @@ One a working day is enough to stay ahead (the Gemini voice allows about 10 line
 
 | Date | Topic | Article to link |
 |---|---|---|
+| Thu 2027-01-07 | True stories 2: the Ever Given blocks the Suez Canal for six days (March 2021). Dark story style, see "True stories" in `../BRAND.md` | `/insights/safety-stock/` |
 | Fri 2027-01-08 | Logistics emissions: how to count CO2 per shipment (tonne-km × emission factor), and why mode and load factor matter most | `/insights/logistics-emissions/` |
+| Thu 2027-01-14 | True stories 3: how taking the legs off a table changed furniture transport (IKEA flat packs); check the facts first | `/insights/ftl-vs-ltl/` |
 
 No posts on Thursday 31 December or Friday 1 January (New Year and World Azerbaijanis Solidarity Day).

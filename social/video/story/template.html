@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="%LANG%">
+<head>
+<meta charset="utf-8">
+<title>%TITLE%</title>
+<link rel="stylesheet" href="story/story.css">
+</head>
+<body>
+<section class="scene" data-fade="0.01" data-keep="1" id="S1"></section>
+<section class="scene" data-fade="0.01" data-keep="1" id="S2"></section>
+<section class="scene" data-fade="0.01" data-keep="1" id="S3"></section>
+<section class="scene" data-fade="0.01" data-keep="1" id="S4"></section>
+<section class="scene" data-fade="0.01" data-keep="1" id="S5">
+  <div id="endlogo">%END%</div>
+  <div class="endt" style="top:1120px;font:400 76px/1.15 Anton;color:var(--amber)">%FOLLOW%</div>
+  <div class="endt" style="top:1250px;font:600 52px/1 Barlow">merideladvisory.com</div>
+</section>
+<div id="vig"></div>
+<div id="caps"></div>
+<div id="mk">%BRAND%</div>
+<div id="tape">%TAPE%</div>
+<div id="cut"></div>
+<script src="engine.js"></script>
+<script src="timing.js"></script>
+<script>
+const { prog, ease, clamp, onSeek } = T;
+const L = %L%, UK = %UK%;
+const Q = { %CUES% };
+const CAPS = [%CAPS%];
+const $ = (id) => document.getElementById(id);
+const R = (() => { let s = 11; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+const back = (x) => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const N = '#100c1f', RED = '#ff3d2e', AM = '#ffb21a', CR = '#fff3dc', INK = '#1d1206', BL = '#2d6bff';
+const txt = (x, y, s, size, fill = CR, a = 'middle', font = 'Anton', more = '') => `<text x="${x}" y="${y}" font-family="${font}" font-weight="${font === 'Anton' ? 400 : 600}" font-size="${size}" fill="${fill}" text-anchor="${a}" ${more}>${s}</text>`;
+const EARLY = 0.08;                    // cut a touch before the word
+const shots = [];
+function shot(sec, from, to, svg, draw, zoom = [1.0, 1.05]) {
+  const el = document.createElement('div'); el.className = 'shot';
+  el.innerHTML = `<svg viewBox="0 0 1080 1920">${svg}</svg>`; $(sec).appendChild(el);
+  shots.push({ el, svg: el.firstChild, from, to, draw, zoom });
+  return el;
+}
+const S = (n) => T.scene(n);
+const tr = (el, s) => el.setAttribute('transform', s);
+const op = (el, v) => el.setAttribute('opacity', v);
+
+// ---- Drawings ----
+// Side view, facing right, 420 wide, wheels at y=0.
+const truck = (body, cab, lamp = AM, label = '') => `<g>
+  <rect x="0" y="-190" width="290" height="160" rx="8" fill="${body}"/><rect x="0" y="-60" width="290" height="14" fill="#000" opacity=".18"/>
+  ${label ? txt(145, -98, label, 58, INK) : ''}
+  <path d="M300 -30V-150a14 14 0 0 1 14-14h52a18 18 0 0 1 16 10l30 58a20 20 0 0 1 4 12v54Z" fill="${cab}"/><path d="M326 -142h36a8 8 0 0 1 7 4l20 40h-63Z" fill="#bfe0ff" opacity=".85"/>
+  <rect x="-6" y="-36" width="424" height="16" fill="#26203a"/>
+  ${[64, 226, 356].map((x) => `<circle cx="${x}" cy="-14" r="32" fill="#07050f"/><circle cx="${x}" cy="-14" r="13" fill="#8d88a5"/>`).join('')}
+  <rect x="404" y="-72" width="14" height="22" rx="5" fill="${lamp}"/></g>`;
+const bucket = (w, label) => `<g><path d="M-300 -210L-222 250Q0 310 222 250L300 -210Z" fill="#fffaf0"/><path d="M300 -210L222 250Q170 270 110 282L160 -160Z" fill="#000" opacity=".07"/>
+  <path d="M-283 -108L-252 74Q0 134 252 74L283 -108Q0 -48 -283 -108Z" fill="${RED}"/>${txt(0, 62, label, 112, '#fffaf0')}
+  <ellipse cx="0" cy="-210" rx="304" ry="84" fill="#fffaf0"/><ellipse cx="0" cy="-206" rx="280" ry="68" fill="#d9c69c"/><path d="M-280 -206A280 68 0 0 1 280 -206Q240 -250 0 -252T-280 -206Z" fill="#b89f6d"/>
+  ${[-240, -190, -130, -65, 0, 65, 130, 190, 240].map((x) => `<path d="M${x} ${(-206 - 62 * Math.sqrt(1 - (x / 282) ** 2)).toFixed(0)}L${(x * .58).toFixed(0)} -172" stroke="#a88e5c" stroke-width="4" opacity=".6"/>`).join('')}<ellipse cx="0" cy="-168" rx="158" ry="24" fill="#a58a56"/>${[[-70, -170], [-20, -160], [50, -172]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="4" fill="#6b4416"/>`).join('')}</g>`;
+const hen = `M-150 40C-190 -10 -185 -60 -205 -110C-150 -100 -120 -60 -80 -50C-20 -40 30 -70 50 -130C55 -175 85 -200 118 -196C150 -192 166 -168 164 -142L196 -124L164 -108C160 -40 150 30 90 74C30 112 -90 112 -150 40Z M96 -198C88 -226 108 -238 116 -218C122 -240 146 -234 140 -210C158 -222 170 -204 154 -190 M-10 98V150M-10 150L-36 166M-10 150L14 166 M50 92V150M50 150L24 166M50 150L74 166 M-60 10C-20 40 30 30 44 -14`;
+const ukG = `<path d="${UK.path}" fill="#231b40" stroke="#4a3d78" stroke-width="3"/>`;
+const house = (x, y, s, c, id) => `<g transform="translate(${x} ${y}) scale(${s})" ${id ? `id="${id}"` : ''}><circle r="46" fill="${c}" opacity=".22"/><path d="M-30 24V-8L0 -30L30 -8V24Z" fill="${c}"/><rect x="-14" y="0" width="28" height="24" fill="${N}"/></g>`;
+
+// ===== S1a: the shop at night, the sign dies =====
+{
+  const rain = Array.from({ length: 46 }, () => [R() * 1080, R() * 1920, 1500 + R() * 700, 50 + R() * 60]);
+  const el = shot('S1', 0, Q.b - EARLY, `
+    <defs><radialGradient id="gl"><stop offset="0" stop-color="${RED}" stop-opacity=".55"/><stop offset="1" stop-color="${RED}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff9d2e"/></linearGradient>
+    <linearGradient id="wet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a2a" stop-opacity=".5"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></linearGradient></defs>
+    <rect width="1080" height="1920" fill="#0c0919"/><rect y="820" width="1080" height="800" fill="#1b1430"/>
+    <g id="glow"><ellipse cx="540" cy="1010" rx="760" ry="430" fill="url(#gl)"/></g>
+    <rect x="70" y="1190" width="940" height="430" fill="#0f0a1e"/>
+    <g id="lit"><rect x="96" y="1214" width="560" height="380" fill="url(#win)"/><rect x="700" y="1214" width="286" height="406" fill="url(#win)"/>
+      <path d="M96 1500h560v94H96Z" fill="#a9521a"/>${[170, 290, 410, 530].map((x) => `<path d="M${x} 1214v60" stroke="#6b3a10" stroke-width="6"/><path d="M${x - 40} 1300Q${x} 1240 ${x + 40} 1300Z" fill="#6b3a10"/>`).join('')}
+      <rect y="1650" x="70" width="940" height="270" fill="url(#wet)"/></g>
+    <path d="M376 1214v380M843 1214v406" stroke="#0f0a1e" stroke-width="12"/>
+    <rect y="1620" width="1080" height="16" fill="#2c2348"/>
+    <g id="neon" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(226 1036) scale(.52)"><path d="${hen}" stroke="${RED}" stroke-width="34" opacity=".28"/><path d="${hen}" stroke="#ff7a5c" stroke-width="15"/><path d="${hen}" stroke="#ffe3d6" stroke-width="5"/></g>
+      ${[['16', .28, RED], ['7', 1, '#ff6a4c'], ['2.5', 1, '#ffe9de']].map(([w, o, c]) => `<text x="400" y="1098" font-family="Anton" font-size="${L.neon.length > 5 ? 168 : 200}" stroke="${c}" stroke-width="${w}" opacity="${o}" letter-spacing="6">${L.neon}</text>`).join('')}</g>
+    <g id="dead" fill="none" stroke="#4b3a5e" stroke-width="6"><path d="${hen}" transform="translate(226 1036) scale(.52)" stroke-width="10"/><text x="400" y="1098" font-family="Anton" font-size="${L.neon.length > 5 ? 168 : 200}" letter-spacing="6">${L.neon}</text></g>
+    <g id="door"><path d="M843 1290l-60 50M843 1290l60 50" stroke="#d9cdb4" stroke-width="5"/><rect x="722" y="1338" width="242" height="140" rx="10" fill="#fffaf0"/>
+      <g id="dOpen">${txt(843, 1436, L.open, 84, '#1c8a4a')}</g><g id="dNo">${txt(843, 1398, L.door[0], 42, RED)}${txt(843, 1454, L.door[1], 42, RED)}</g></g>
+    <g id="rain" stroke="#b9c8ff" stroke-width="3" opacity=".3">${rain.map(() => '<path/>').join('')}</g>
+    ${txt(64, 296, L.place, 58, AM, 'start', 'Barlow')}
+    ${L.head.map((h, i) => txt(58, 480 + i * 186, h, L.lang === 'en' ? [190, 172, 190][i] : 176, CR, 'start')).join('')}`,
+  (t) => {
+    const off = Q.out, k = t - off;
+    const f = k < 0 ? (Math.sin(t * 90) > .96 ? .75 : 1) : k < .75 ? ([1, 0, .8, 0, 1, .15, .6, 0, .9, 0][Math.floor(k / .075)] ?? 0) : 0;
+    op($('neon'), f); op($('glow'), f * .95); op($('dead'), 1 - f * .8);
+    op($('lit'), k < .75 ? .25 + .75 * f : Math.max(.06, .25 - (k - .75)));
+    const flip = prog(t, off + .35, .35), sx = Math.abs(1 - 2 * flip);
+    tr($('door'), `translate(843 0) scale(${Math.max(.04, sx).toFixed(3)} 1) translate(-843 0)`);
+    op($('dOpen'), flip < .5 ? 1 : 0); op($('dNo'), flip < .5 ? 0 : 1);
+    [...$('rain').children].forEach((p, i) => { const [x, y, v, l] = rain[i]; const yy = (y + v * t) % 2050 - 80; p.setAttribute('d', `M${x} ${yy}l-${l * .16} ${l}`); });
+  }, [1, 1.07]);
+}
+// ===== S1b: the empty bucket =====
+shot('S1', Q.b - EARLY, S(1)[1], `<rect width="1080" height="1920" fill="${AM}"/>${Array.from({ length: 18 }, (_, i) => `<path d="M540 820L${540 + 2200 * Math.cos(i * 20 * Math.PI / 180)} ${820 + 2200 * Math.sin(i * 20 * Math.PI / 180)}L${540 + 2200 * Math.cos((i * 20 + 10) * Math.PI / 180)} ${820 + 2200 * Math.sin((i * 20 + 10) * Math.PI / 180)}Z" fill="#ff9e0a" opacity=".55"/>`).join('')}
+  <ellipse cx="540" cy="1150" rx="330" ry="44" fill="#7a4300" opacity=".35"/><g id="bk">${bucket(0, L.bucket)}</g>
+  <path id="trail" fill="none" stroke="${INK}" stroke-width="5" stroke-dasharray="4 16" stroke-linecap="round"/><g id="fly"><ellipse cx="0" cy="0" rx="17" ry="12" fill="${INK}"/><ellipse cx="-6" cy="-14" rx="15" ry="8" fill="#fff" opacity=".85" transform="rotate(-25)"/><ellipse cx="10" cy="-14" rx="15" ry="8" fill="#fff" opacity=".85" transform="rotate(25)"/></g>`,
+(t) => {
+  const a = Q.b - EARLY, p = back(prog(t, a, .4)), shake = Q.none < t ? Math.sin((t - Q.none) * 40) * 14 * Math.exp(-(t - Q.none) * 6) : 0;
+  tr($('bk'), `translate(540 ${870 - (1 - p) * 500}) rotate(${(shake * .5).toFixed(2)}) scale(1.12)`);
+  const pos = (u) => { const w = clamp(u / 2.4); return [540 + 330 * Math.sin(w * 5.2) * w, 600 - 170 * w + 60 * Math.sin(w * 11)]; };
+  const u = Math.max(0, t - Q.none + .1), [x, y] = pos(u);
+  op($('fly'), u > .02 ? 1 : 0); tr($('fly'), `translate(${x} ${y + Math.sin(t * 50) * 4}) scale(1.5)`);
+  let d = ''; for (let q = 0; q <= u; q += .04) { const [a1, b1] = pos(q); d += (d ? 'L' : 'M') + a1.toFixed(1) + ' ' + b1.toFixed(1); }
+  $('trail').setAttribute('d', d || 'M0 0'); op($('trail'), u > .02 ? .6 : 0);
+}, [1.06, 1]);
+
+// ===== S2a: old truck out, new truck in =====
+{
+  const stars = Array.from({ length: 50 }, () => `<circle cx="${R() * 1080}" cy="${R() * 760}" r="${1 + R() * 2.4}" fill="#cfd6ff" opacity="${.3 + R() * .6}"/>`).join('');
+  shot('S2', S(2)[0], Q.before - EARLY, `<rect width="1080" height="1920" fill="#17122e"/>${stars}<circle cx="820" cy="430" r="92" fill="#ffe9b8"/><circle cx="786" cy="408" r="86" fill="#17122e"/>
+    <g id="hills"><path d="M-200 1010Q100 820 420 960T1000 900T1500 980V1300H-200Z" fill="#221a44"/></g><g id="city">${Array.from({ length: 18 }, (_, i) => { const h = 90 + R() * 210; return `<rect x="${i * 90 - 120}" y="${1080 - h}" width="78" height="${h}" fill="#2c2358"/>` + Array.from({ length: 5 }, () => `<rect x="${i * 90 - 108 + Math.floor(R() * 3) * 20}" y="${1095 - h + Math.floor(R() * h / 34) * 30}" width="11" height="15" fill="${AM}" opacity=".8"/>`).join(''); }).join('')}</g>
+    <rect y="1080" width="1080" height="840" fill="#0b0817"/><rect y="1080" width="1080" height="8" fill="#4a3d78"/><g id="dash" stroke="#fff3dc" stroke-width="12" stroke-dasharray="110 90" opacity=".55"><path d="M-400 1300H1700"/></g>
+    <g id="tOld">${truck('#8b86a3', '#6d6888', '#d8d3ea')}</g>
+    <g id="tNew"><path id="beam2" d="M416 -66L1100 -190V60L416 -52Z" fill="#fff0b8" opacity=".22"/>${truck(AM, RED, '#fff')}</g>`,
+  (t) => {
+    const a = S(2)[0], g = Math.max(0, t - a);
+    tr($('city'), `translate(${-g * 26} 0)`); tr($('hills'), `translate(${-g * 10} 0)`); $('dash').firstChild.setAttribute('stroke-dashoffset', (g * 700).toFixed(1));
+    const o = prog(t, a + .5, 1.1); tr($('tOld'), `translate(${330 + 1000 * o * o} ${1236 + Math.sin(t * 30) * 2}) scale(1.25)`);
+    const n = ease.out(prog(t, Q.new - .55, .9)); op($('beam2'), .22 * clamp((n - .35) * 4)); tr($('tNew'), `translate(${-900 + 1110 * n} ${1236 + Math.sin(t * 34) * 2}) scale(1.55)`);
+  }, [1, 1.05]);
+}
+// ===== S2b + S2c: the map, several warehouses, then one =====
+{
+  const WH = UK.wh, five = ['sc', 'ne', 'w', 's', 'n'], pts = UK.pts;
+  const near = (p, list) => list.reduce((b, k) => { const d = Math.hypot(p[0] - WH[k][0], p[1] - WH[k][1]); return d < b[1] ? [k, d] : b; }, ['', 1e9])[0];
+  const some = pts.filter((_, i) => i % 5 === 0);
+  const l5 = some.map((p) => { const k = near(p, five); return `<path d="M${WH[k]}L${p}"/>`; }).join('');
+  const l1 = some.map((p) => `<path d="M${WH.rugby}L${p}" pathLength="100" stroke-dasharray="100"/>`).join('');
+  shot('S2', Q.before - EARLY, Q.slow - EARLY, `<rect width="1080" height="1920" fill="${N}"/><g transform="translate(130 215)">${ukG}
+      <g id="five"><g stroke="${AM}" stroke-width="2.5" opacity=".55">${l5}</g></g><g id="one" stroke="${RED}" stroke-width="2.5" opacity=".75">${l1}</g>
+      <g id="dots">${pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.6"/>`).join('')}</g>
+      <g id="fiveH">${five.map((k, i) => `<g class="h5" data-x="${WH[k][0]}" data-y="${WH[k][1]}">${house(0, 0, 1.15, AM)}</g>`).join('')}</g><g id="oneH">${house(0, 0, 1.9, RED)}</g>
+      <g id="oneL"><path d="M548 812L690 566" stroke="${CR}" stroke-width="4"/>${L.mapone.split(', ').map((s, i) => txt(886, 480 + i * 60, s, i ? 50 : 76, i ? CR : AM, 'end', i ? 'Barlow' : 'Anton')).join('')}</g></g>
+      ${txt(1016, 1318, L.src, 32, '#a79cc9', 'end', 'Barlow')}`,
+  (t) => {
+    const a = Q.before - EARLY, c = Q.now, kill = prog(t, c + .1, .5), lines = ease.inOut(prog(t, c + .5, 1.3));
+    op($('five'), ease.out(prog(t, a + .45, .5)) * (1 - kill));
+    document.querySelectorAll('.h5').forEach((h, i) => { const s = back(prog(t, a + .12 + i * .1, .3)) * (1 - ease.inOut(prog(t, c + .06 * i, .25))); tr(h, `translate(${h.dataset.x} ${h.dataset.y}) scale(${Math.max(.001, s)})`); });
+    $('dots').setAttribute('fill', t < c + .5 ? '#ffe0a0' : t < Q.one ? '#ffd0b0' : '#ff9a86');
+    op($('one'), lines > 0 ? .75 : 0); if (lines > 0 && lines <= 1) [...$('one').children].forEach((p) => p.setAttribute('stroke-dashoffset', (100 * (1 - lines)).toFixed(1)));
+    const pu = t > Q.one ? 1 + .12 * Math.abs(Math.sin((t - Q.one) * 7)) : 1;
+    tr($('oneH'), `translate(${WH.rugby}) scale(${Math.max(.001, back(prog(t, c + .4, .35)) * pu)})`); op($('oneL'), prog(t, Q.one - .05, .15));
+  }, [1, 1.04]);
+}
+// ===== S2d: the queue at the dock =====
+shot('S2', Q.slow - EARLY, S(2)[1], `<rect width="1080" height="1920" fill="#1a1433"/>
+   <path d="M60 470H1020V1130H60Z" fill="#2e2552"/><path d="M60 470L540 300L1020 470Z" fill="#3a2f66"/><rect x="60" y="560" width="960" height="70" fill="${RED}"/>${[0, 1, 2].map((i) => `<rect x="${120 + i * 300}" y="700" width="240" height="430" fill="#0f0a1e"/><rect x="${120 + i * 300}" y="700" width="240" height="430" fill="${AM}" opacity="${i === 1 ? .9 : .13}"/>`).join('')}
+   <g id="pile">${Array.from({ length: 27 }, (_, i) => `<g class="bx"><rect x="-44" y="-40" width="88" height="80" rx="5" fill="${['#c98b4a', '#b57a3c', '#d79b5a'][i % 3]}"/><path d="M-10 -40h20v80h-20Z" fill="#8a5a28" opacity=".6"/></g>`).join('')}</g>
+   <rect y="1130" width="1080" height="790" fill="#0b0817"/><rect y="1130" width="1080" height="8" fill="#4a3d78"/>
+   <g id="queue">${[0, 1, 2, 3].map((i) => `<g transform="translate(${-130 + i * 330} ${1290}) scale(.72)">${truck(AM, RED, '#fff')}<circle class="hz" cx="6" cy="-60" r="15" fill="#ff7a1a"/></g>`).join('')}</g>
+   <g id="clock" transform="translate(540 432)"><circle r="78" fill="${CR}"/><g id="hh"><path d="M0 0V-34" stroke="${INK}" stroke-width="11" stroke-linecap="round"/></g><g id="mm"><path d="M0 0V-56" stroke="${INK}" stroke-width="7" stroke-linecap="round"/></g></g>`,
+(t) => {
+  const a = Q.slow - EARLY, g = t - a;
+  document.querySelectorAll('.bx').forEach((b, i) => { const col = i % 9, row = Math.floor(i / 9), X = 130 + col * 102 + (row % 2) * 14, Y = 1090 - row * 82, p = clamp((g - i * .075) / .3); tr(b, `translate(${X} ${Y - (1 - p * p) * 900}) rotate(${(1 - p) * 70 + ((i * 37) % 9 - 4)})`); op(b, p > 0 ? 1 : 0); });
+  tr($('mm'), `rotate(${g * 420})`); tr($('hh'), `rotate(${60 + g * 35})`);
+  document.querySelectorAll('.hz').forEach((h) => op(h, Math.sin(t * 9) > 0 ? 1 : .15));
+  tr($('queue'), `translate(${Math.sin(t * 46) * 1.5} ${Math.sin(t * 39) * 1.5})`);
+}, [1, 1.05]);
+
+// ===== S3a: 900 lights go out =====
+{
+  const cols = 30, order = Array.from({ length: 900 }, (_, i) => i).map((i) => [i, R() * .5 + (i % 30) / 60 + Math.floor(i / 30) / 90]).sort((p, q) => p[1] - q[1]).map((p) => p[0]);
+  const rank = []; order.forEach((id, i) => (rank[id] = i));
+  shot('S3', S(3)[0], Q.pol - EARLY, `<rect width="1080" height="1920" fill="${N}"/><g id="grid">${Array.from({ length: 900 }, (_, i) => `<rect x="${64 + (i % cols) * 32}" y="${262 + Math.floor(i / cols) * 23}" width="24" height="16" rx="2"/>`).join('')}</g>
+     <text id="cnt" x="58" y="1320" font-family="Anton" font-size="400" fill="${RED}">0</text>
+     ${txt(64, 1432, L.closed, 104, CR, 'start')}${L.of.split(', ').map((s, i, all) => txt(64, 1512 + i * 56, s + (i < all.length - 1 ? ',' : ''), 46, '#c9bfe6', 'start', 'Barlow')).join('')}`,
+  (t) => {
+    const n = Math.round(575 * ease.inOut(prog(t, S(3)[0] + .15, Q.closed - S(3)[0] + .2)));
+    [...$('grid').children].forEach((r, i) => r.setAttribute('fill', rank[i] < n ? '#2a2145' : AM));
+    $('cnt').textContent = n;
+  }, [1, 1.03]);
+}
+// ===== S3b: the police phone =====
+shot('S3', Q.pol - EARLY, Q.sorry - EARLY, `<rect id="pbg" width="1080" height="1920" fill="#10255e"/><g id="beam" opacity=".35"><path d="M540 1010L-500 400V900Z" fill="#7fa8ff"/><path d="M540 1010L1580 400V900Z" fill="#7fa8ff"/></g>
+   <g id="lampg" transform="translate(540 985)"><rect x="-120" y="40" width="240" height="40" rx="10" fill="#0a1330"/><path d="M-96 40V-10A96 96 0 0 1 96 -10V40Z" fill="${BL}"/><path d="M-60 30V-8A60 60 0 0 1 -10 -62" stroke="#cfe0ff" stroke-width="12" fill="none" stroke-linecap="round"/></g>
+   <g id="phone"><path d="M-190 60Q-190 -40 0 -40T190 60V150H-190Z" fill="${CR}"/><circle cy="55" r="62" fill="#10255e"/>${Array.from({ length: 10 }, (_, i) => `<circle cx="${42 * Math.cos(i * .6)}" cy="${55 + 42 * Math.sin(i * .6)}" r="8" fill="${CR}"/>`).join('')}<g id="rcv"><path d="M-240 -40Q-240 -130 0 -130T240 -40L238 6H128L112 -48Q0 -74 -112 -48L-128 6H-238Z" fill="${RED}"/></g></g>
+   <g id="bub"><path d="M80 330H1000V690H640L540 800L520 690H80Z" fill="${CR}"/>${txt(540, 480, L.call[0], 104, INK)}${txt(540, 628, L.call[1], 104, RED)}</g>`,
+(t) => {
+  const a = Q.pol - EARLY, g = t - a, s = Math.sin(g * 7.5);           // about 1.2 flashes a second
+  $('pbg').setAttribute('fill', s > 0 ? '#14307c' : '#0c1a45'); op($('beam'), .14 + .16 * (s + 1) / 2);
+  const ring = (g % 1.1) < .65 ? Math.sin(g * 70) : 0;
+  tr($('phone'), `translate(540 1195) rotate(${ring * 2.2})`); tr($('rcv'), `translate(0 ${-Math.abs(ring) * 12})`);
+  const b = back(prog(t, a + .35, .35)); tr($('bub'), `translate(540 800) scale(${Math.max(.001, b)}) translate(-540 -800)`);
+}, [1.04, 1]);
+// ===== S3c: the newspaper =====
+shot('S3', Q.sorry - EARLY, S(3)[1], `<rect width="1080" height="1920" fill="${RED}"/>${Array.from({ length: 14 }, (_, i) => `<path d="M${-900 + i * 200} 1920L${-300 + i * 200} 0h90L${-810 + i * 200} 1920Z" fill="#e92d20"/>`).join('')}
+   <g id="paper"><rect x="-372" y="-500" width="760" height="1010" fill="#000" opacity=".25"/><rect x="-390" y="-520" width="780" height="1010" fill="#f4eee0"/>
+   ${txt(0, -440, L.paper, 58, INK)}<path d="M-350 -412H350M-350 -402H350" stroke="${INK}" stroke-width="3"/>
+   ${txt(0, L.sorry.length > 8 ? -250 : -196, L.sorry, L.sorry.length > 8 ? 116 : 190, INK)}
+   <g id="pb" transform="translate(0 110) scale(.74)">${bucket(0, L.bucket)}</g>
+   ${[0, 1, 2].map((i) => `<path d="M-350 ${392 + i * 28}H-20M20 ${392 + i * 28}H350" stroke="#a59c86" stroke-width="9"/>`).join('')}</g>`,
+(t) => {
+  const a = Q.sorry - EARLY, p = ease.out(prog(t, a, .65)); tr($('paper'), `translate(540 800) rotate(${(1 - p) * 700 - 4}) scale(${.05 + .95 * p})`);
+  const k = t - Q.empty; tr($('pb'), `translate(0 110) rotate(${k > 0 ? (Math.sin(k * 22) * 9 * Math.exp(-k * 3)).toFixed(2) : 0}) scale(${.74 + (k > 0 ? .07 * ease.out(clamp(k / .25)) : 0)})`);
+}, [1, 1.05]);
+
+// ===== S4a: the old truck returns; the north of the map =====
+{
+  const north = UK.pts.map((p) => p[1]).slice().sort((a, b) => a - b)[349];
+  shot('S4', S(4)[0], Q.lesson - EARLY, `<rect width="1080" height="1920" fill="${N}"/><g transform="translate(130 215)">${ukG}<g id="d2">${UK.pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" data-n="${y <= north ? 1 : 0}" data-d="${(1 - y / north).toFixed(2)}"/>`).join('')}</g></g>
+   <g id="tb">${truck('#8fd0ff', '#4b93d6', '#fff')}</g><g id="up">${txt(1016, 420, L.upto.split(' ').slice(0, -1).join(' '), 104, '#8fd0ff', 'end')}${txt(1016, 500, L.upto.split(' ').slice(-1)[0], 64, CR, 'end', 'Barlow')}</g>`,
+  (t) => {
+    const w = prog(t, Q.part, 1.1);
+    [...$('d2').children].forEach((c) => c.setAttribute('fill', c.dataset.n === '1' && w * 1.15 > +c.dataset.d ? '#8fd0ff' : '#ffb21a'));
+    tr($('tb'), `translate(${-620 + 660 * ease.out(prog(t, S(4)[0] + .15, 1))} 1300) scale(.95)`); op($('up'), prog(t, Q.part + .25, .15));
+  }, [1, 1.04]);
+}
+// ===== S4b: the lesson, in type =====
+{
+  const lines = L.lesson, size = L.lang === 'en' ? [250, 250, 212, 212] : [232, 250, 208], hs = size.map((s) => s * 1.13); let y = 360; const total = hs.reduce((a, b) => a + b, 0); y = 370 + (900 - total) / 2;
+  shot('S4', Q.lesson - EARLY, Q.few - EARLY, `<rect id="lb" width="1080" height="1920" fill="${CR}"/><g id="sw" transform="translate(540 1590)"><rect x="-300" y="-86" width="600" height="172" rx="86" fill="${INK}"/><circle id="kn" cy="0" r="66" fill="${AM}"/></g>
+   ${lines.map((s, i) => { y += hs[i]; return `<g class="ll">${txt(64, y, s, size[i], INK, 'start')}</g>`; }).join('')}<path id="xx" d="M330 1480L750 1700M750 1480L330 1700" stroke="${RED}" stroke-width="40" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/>`,
+  (t) => {
+    const a = Q.never, n = document.querySelectorAll('.ll'), span = (Q.few - a) * .5;
+    n.forEach((l, i) => { const p = prog(t, a - .08 + (span / n.length) * i, .14); op(l, p); tr(l, `translate(${(1 - ease.out(p)) * -90} 0)`); });
+    const sw = ease.out(prog(t, a + .1, .18)); $('kn').setAttribute('cx', -214 + 428 * sw);
+    op($('xx'), t > Q.oneday - .05 ? 1 : 0); $('xx').setAttribute('stroke-dashoffset', 100 * (1 - prog(t, Q.oneday - .05, .3)));
+    $('lb').setAttribute('fill', t < Q.oneday - .05 ? AM : CR);
+  }, [1, 1.03]);
+}
+// ===== S4c: a few shops first, the old truck stays ready =====
+{
+  const shopS = (x, y, i) => `<g class="sh" data-i="${i}" transform="translate(${x} ${y})"><rect x="-105" y="-70" width="210" height="150" fill="#2c2358"/><rect class="gl" x="-88" y="-20" width="110" height="84"/><rect class="gl" x="38" y="-20" width="50" height="100"/><path class="aw" d="M-116 -78H116L104 -30H-104Z"/></g>`;
+  const xs = [200, 540, 880], ys = [370, 600, 830]; let i = 0;
+  shot('S4', Q.few - EARLY, Q.would - EARLY, `<rect width="1080" height="1920" fill="#17122e"/>${ys.map((y) => xs.map((x) => shopS(x, y, i++)).join('')).join('')}
+    <rect y="1210" width="1080" height="8" fill="#4a3d78"/><rect y="1218" width="1080" height="702" fill="#0b0817"/><g id="pbT">${truck('#8fd0ff', '#4b93d6', '#fff', L.planb)}</g>`,
+  (t) => {
+    const a = Q.few;
+    document.querySelectorAll('.sh').forEach((s) => { const n = +s.dataset.i, at = n < 2 ? a + .1 + n * .25 : 1e9, on = t > at; s.querySelectorAll('.gl').forEach((g) => { g.setAttribute('fill', on ? '#ffd27a' : '#8fd0ff'); g.setAttribute('opacity', on ? 1 : .55); }); s.querySelector('.aw').setAttribute('fill', on ? RED : '#4b93d6'); const k = clamp((t - at) / .3), z = on ? 1 + .14 * Math.sin(k * Math.PI) + .04 : 1; tr(s, `translate(${xs[n % 3]} ${ys[Math.floor(n / 3)]}) scale(${z})`); });
+    tr($('pbT'), `translate(${-640 + 900 * ease.out(prog(t, Q.keep - .1, .6))} ${1200 + (t > Q.keep ? Math.sin(t * 40) * 1.5 : 0)}) scale(1.3)`);
+  }, [1, 1.04]);
+}
+// ===== S4d: the question fills the screen =====
+{
+  const w = L.ask, sz = L.lang === 'en' ? [236, 164, 236, 236, 216] : [180, 236, 236, 190], h = sz.map((s) => s * 1.12); let y = 300 + (1240 - h.reduce((a, b) => a + b, 0)) / 2;
+  shot('S4', Q.would - EARLY, S(4)[1], `<rect width="1080" height="1920" fill="${RED}"/>${w.map((s, i) => { y += h[i]; return `<g class="aq">${txt(540, y, s, sz[i], CR)}</g>`; }).join('')}`,
+  (t) => { const a = Q.would - EARLY, n = document.querySelectorAll('.aq'), sp = (S(4)[1] - a) * .6; n.forEach((l, i) => { const p = prog(t, a + sp * i / n.length, .16); op(l, p > 0 ? 1 : 0); const k = 1.5 - .5 * ease.out(p); tr(l, `translate(540 960) scale(${k}) translate(-540 -960)`); }); }, [1, 1.05]);
+}
+
+// ---- Captions, camera, cuts ----
+const capEls = CAPS.map(([at, s, cls], i) => { const d = document.createElement('div'); d.className = 'cap ' + cls; d.textContent = s; $('caps').appendChild(d); const nx = CAPS[i + 1] ? CAPS[i + 1][0] : 1e9; return { d, a: at - EARLY, b: nx - EARLY, s }; });
+capEls.forEach((c) => { for (let n = 1; n <= 4; n++) if (c.a < S(n)[1] && c.a >= S(n)[0] - .2) c.b = Math.min(c.b, S(n)[1]); });
+const cuts = shots.map((s) => s.from).filter((x) => x > 0.1);
+onSeek((t) => {
+  for (const s of shots) {
+    const on = t >= s.from && t < s.to; s.el.style.display = on ? 'block' : 'none'; if (!on) continue;
+    const k = (t - s.from) / (s.to - s.from), punch = .07 * Math.pow(1 - prog(t, s.from, .28), 3) * (s.from > .1 ? 1 : 0);
+    s.svg.style.transform = `scale(${(s.zoom[0] + (s.zoom[1] - s.zoom[0]) * k + punch).toFixed(4)})`;
+    s.draw(t);
+  }
+  for (const c of capEls) { const on = c.s && t >= c.a && t < c.b; c.d.style.display = on ? 'block' : 'none'; if (on) { const p = back(prog(t, c.a, .2)); c.d.style.transform = `scale(${(.82 + .18 * p).toFixed(3)})`; } }
+  const e = S(5)[0], light = shots.some((s) => t >= s.from && t < s.to && /S1/.test(s.el.parentNode.id) && s.from > .1) || (t >= Q.lesson - EARLY && t < Q.few - EARLY);
+  $('mk').style.color = light ? '#1d1206' : '#fff'; $('mk').style.setProperty('--logo-gold', light ? '#6b3a00' : '#ffd79a'); $('mk').style.display = $('tape').style.display = t < e ? 'block' : 'none';
+  $('tape').style.background = light ? '#1d1206' : AM; $('tape').style.color = light ? AM : '#1d1206';
+  $('vig').style.display = light ? 'none' : 'block';
+  let fl = 0; for (const c of cuts) if (t >= c && t < c + .1) fl = .22 * (1 - (t - c) / .1); $('cut').style.opacity = fl.toFixed(3);
+  const p = ease.out(prog(t, e, .4)); $('endlogo').style.opacity = p; $('endlogo').style.transform = `scale(${.94 + .06 * p})`;
+});
+window.SHOTS = shots.map((s) => [s.from, s.to]);
+window.SFX = { buzz: [Q.out, Q.out + .75], ring: [Q.pol, Q.sorry - EARLY] };
+seek(0);
+</script>
+</body>
+</html>

@@ -100,6 +100,17 @@ Tural's standard for every new video (8 and 9 December 2026), as in `video/ftl-l
 - Every video comes with its captions: Instagram (Azerbaijani first, "—", then English) and LinkedIn (English), as below.
 - Every video also goes on the website: the matching article in `src/content/insights/en/` and `az/` (a new article if there is none) gets a 720p copy and a poster in `public/videos/` through its `video` field.
 
+### True stories (Thursdays)
+
+Tural's decision, 23 December 2026: the explainers teach, but followers come for something different, so every Thursday has a true story ("True stories" / "Olmuş hadisə"). First one: `video/kfc-chicken-en.html`, built by `video/story/build_kfc.py` from `video/story/template.html`.
+
+- Look: the opposite of the explainers. Night, neon red and fryer amber, full-colour screens, Anton in big sizes, hard cuts every 2 to 4 seconds, a caption for every line so it works without sound. The hook is on screen in the first frame.
+- Shape: what happened (hook), why, how bad it got (with one funny true detail), what we take from it, then a question to the viewer and "follow for the next true story".
+- Only real, well-documented events. Check every date and number against at least two reliable reports and list them at the top of the voice script. Naming the well-known company in the story is fine; leave out logistics providers' names. Never clients, employers or partners. Neutral and good-humoured, never mocking.
+- Draw no real logos, mascots, packaging or adverts.
+- Voice: same voices. The Azerbaijani style line is the storyteller one in `voice/kfc-chicken-az.txt`. Only 4 paragraphs go to Gemini; the closing "Meridel Advisory." is copied from an earlier video.
+- Check with `video/story/check.py`; after render.py, mix quiet sound effects with `video/story/sfx.py`, then `add_music.py --under-voice` with `digital.mp3`.
+
 ## Captions
 
 **Instagram:** Azerbaijani text first, then a line with "—", then a short English version. 3 to 6 hashtags, for example `#logistika #təchizatzənciri #anbar #supplychain #logistics`. Links aren't clickable in captions, so say "link bioda" / "link in bio".
@@ -115,11 +126,11 @@ The weekly schedule (Tural's decision, 9 December 2026), every slot at 09:30:
 | Monday | Reel (Azerbaijani video) | Video (English), uploaded by Tural |
 | Tuesday | Picture post (Azerbaijani, English underneath) | Picture post (English), posted by the "Meridel LinkedIn posting" task through Typefully |
 | Wednesday | Reel (Azerbaijani video) | Video (English), uploaded by Tural |
-| Thursday | Picture post | Picture post, through Typefully |
+| Thursday | Reel: "True stories" (Azerbaijani) | "True stories" video (English) |
 | Friday | Reel (Azerbaijani video) | Video (English), uploaded by Tural |
 
-- Three videos a week. Finished videos and their captions wait in `videos/` (see `videos/QUEUE.md`); make each one at least a few days before its date.
-- Two picture posts a week, because the Typefully free plan allows 10 posts a month. Typefully can't upload images or videos from the cloud sessions, so the LinkedIn picture posts go out with the article's link preview until that is fixed.
+- Four videos a week: three explainers (one of them a data video every other week) and the Thursday story. Finished videos and their captions wait in `videos/` (see `videos/QUEUE.md`); make each one at least a few days before its date.
+- One picture post a week, on Tuesday. The Typefully free plan allows 10 posts a month. Typefully can't upload images or videos from the cloud sessions, so the LinkedIn picture posts go out with the article's link preview until that is fixed.
 - No stories for now (Tural, 9 December 2026: not worth it until there are more followers).
 - A week's picture posts and videos are on different topics.
 - No posts on public holidays in Azerbaijan (31 December and 1 January, Novruz, Ramadan and Gurban holidays).
