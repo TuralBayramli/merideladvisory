@@ -1,0 +1,19 @@
+# Voiceover for social/video/kfc-chicken-en.html (English): "True stories" series, story 1, dark style
+# One paragraph per scene, separated by a blank line. Write numbers as words.
+# Sources (Feb-Mar 2018): switch on 14 Feb, about 900 UK restaurants, one warehouse in Rugby (RNZ/BBC, Yahoo Finance); several regional sites before
+# (Bloomberg via Skift: five; Marketing Week: six); 575 closed on Mon 19 Feb (Fortune/BBC); police tweet 20 Feb (Yahoo UK, RNZ);
+# newspaper ad 23 Feb (HuffPost UK, CNN); up to 350 restaurants back to the old distributor in March (Fox News/BBC, Skift).
+# voice: en-US-AndrewMultilingualNeural
+# lang: en-US
+# rate: +12%
+# pitch: 0%
+
+In February twenty eighteen, KFC in Britain ran out of chicken. A chicken restaurant, with no chicken.
+
+It had just moved its deliveries to a new logistics company. Before, the food came from several warehouses. Now, about nine hundred restaurants depended on one. The warehouse could not keep up, and fresh chicken did not reach the restaurants.
+
+By Monday, five hundred and seventy-five restaurants were closed. The police had to ask people to stop calling about chicken. And KFC said sorry in the newspapers, with an empty bucket.
+
+Weeks later, the old company got part of the work back. The lesson? Never switch everything in one day. Start with a few shops, and keep the old supplier ready. Would your company survive a week like that?
+
+Meridel Advisory.
