@@ -1,7 +1,7 @@
 [
  {
   "id": "freight-audit",
-  "date": "2027-01-06",
+  "date": "2027-01-13",
   "title": "Freight audit",
   "azs": 58,
   "ens": 43,
@@ -14,7 +14,7 @@
  },
  {
   "id": "middle-corridor",
-  "date": "2027-01-04",
+  "date": "2027-01-08",
   "title": "The Middle Corridor (data video)",
   "azs": 63,
   "ens": 51,
@@ -27,7 +27,7 @@
  },
  {
   "id": "landed-cost",
-  "date": "2026-12-30",
+  "date": "2027-01-06",
   "title": "Landed cost",
   "azs": 52,
   "ens": 40,
@@ -40,7 +40,7 @@
  },
  {
   "id": "centre-of-gravity",
-  "date": "2026-12-28",
+  "date": "2026-12-30",
   "title": "Centre of gravity",
   "azs": 54,
   "ens": 40,
@@ -70,8 +70,8 @@
   "title": "KFC ran out of chicken",
   "azs": 57,
   "ens": 45,
-  "ig": "KFC-də toyuq qurtardı. Zarafat deyil. 🍗\n\n2018-ci ilin fevralı, Britaniya. Şirkət çatdırılmanı yeni logistika şirkətinə verdi. Əvvəl bir neçə anbar işləyirdi, indi isə 900-ə yaxın restoran bir anbardan asılı qaldı. Bir neçə gün sonra 575 restoran bağlı idi. Polis isə insanlardan xahiş etdi ki, toyuğa görə zəng etməsinlər.\n\nNəticə: hər şeyi bir gündə dəyişməyin. Bir neçə mağazadan başlayın, köhnə təchizatçını ehtiyatda saxlayın.\n\nSizdə belə hadisə olub? Şərhdə yazın 👇\nHər cümə axşamı yeni hadisə. İzləyin.\n\n—\nIn February 2018, KFC in Britain ran out of chicken. About 900 restaurants depended on one warehouse, and within days 575 were closed. The lesson: never switch everything in one day. A new true story every Thursday.\n\n#logistika #təchizatzənciri #biznes #KFC #supplychain",
-  "li": "In February 2018, KFC in Britain ran out of chicken.\n\nIt had just moved its deliveries to a new logistics partner. Before, the food came from several regional warehouses. After the switch, about 900 restaurants depended on one.\n\nThe warehouse could not keep up. By Monday 19 February, 575 restaurants were closed. Police in London had to ask people to stop contacting them about chicken. KFC apologised with a full-page newspaper ad showing an empty bucket. A few weeks later, up to 350 restaurants went back to the previous distributor.\n\nThe new partner was a large, experienced company. Size does not protect you from a risky switch.\n\nWhat we take from it:\n- Move a few sites first, then the rest in steps.\n- Run the old and the new network side by side until the new one is stable.\n- Before closing a warehouse, ask what happens if the remaining one stops for three days.\n- Agree in advance who decides to go back, and when.\n\nOne warehouse is often cheaper on paper. The saving has to be compared with the cost of the week when it fails.\n\nHow to think about warehouse location:\nhttps://merideladvisory.com/insights/warehouse-location/\n\nA new true story every Thursday.\n\n#SupplyChain #Logistics #RiskManagement #Warehousing",
+  "ig": "KFC-də toyuq qurtardı. Zarafat deyil. 🍗\n\n2018-ci ilin fevralı, Britaniya. Şirkət çatdırılmanı yeni logistika şirkətinə verdi. Əvvəl bir neçə anbar işləyirdi, indi isə 900-ə yaxın restoran bir anbardan asılı qaldı. Bir neçə gün sonra 575 restoran bağlı idi. Polis isə insanlardan xahiş etdi ki, toyuğa görə zəng etməsinlər.\n\nNəticə: hər şeyi bir gündə dəyişməyin. Bir neçə mağazadan başlayın, köhnə təchizatçını ehtiyatda saxlayın.\n\nSizdə belə hadisə olub? Şərhdə yazın 👇\nHər bazar ertəsi və cümə axşamı yeni hadisə. İzləyin.\n\n—\nIn February 2018, KFC in Britain ran out of chicken. About 900 restaurants depended on one warehouse, and within days 575 were closed. The lesson: never switch everything in one day. A new true story every Monday and Thursday.\n\n#logistika #təchizatzənciri #biznes #KFC #supplychain",
+  "li": "In February 2018, KFC in Britain ran out of chicken.\n\nIt had just moved its deliveries to a new logistics partner. Before, the food came from several regional warehouses. After the switch, about 900 restaurants depended on one.\n\nThe warehouse could not keep up. By Monday 19 February, 575 restaurants were closed. Police in London had to ask people to stop contacting them about chicken. KFC apologised with a full-page newspaper ad showing an empty bucket. A few weeks later, up to 350 restaurants went back to the previous distributor.\n\nThe new partner was a large, experienced company. Size does not protect you from a risky switch.\n\nWhat we take from it:\n- Move a few sites first, then the rest in steps.\n- Run the old and the new network side by side until the new one is stable.\n- Before closing a warehouse, ask what happens if the remaining one stops for three days.\n- Agree in advance who decides to go back, and when.\n\nOne warehouse is often cheaper on paper. The saving has to be compared with the cost of the week when it fails.\n\nHow to think about warehouse location:\nhttps://merideladvisory.com/insights/warehouse-location/\n\nA new true story every Monday and Thursday.\n\n#SupplyChain #Logistics #RiskManagement #Warehousing",
   "azFile": "videos/kfc-chicken-az.mp4",
   "enFile": "videos/kfc-chicken-en.mp4",
   "azName": "Meridel-KFC-ran-out-of-chicken-AZ.mp4",

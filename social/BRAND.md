@@ -100,9 +100,9 @@ Tural's standard for every new video (8 and 9 December 2026), as in `video/ftl-l
 - Every video comes with its captions: Instagram (Azerbaijani first, "—", then English) and LinkedIn (English), as below.
 - Every video also goes on the website: the matching article in `src/content/insights/en/` and `az/` (a new article if there is none) gets a 720p copy and a poster in `public/videos/` through its `video` field.
 
-### True stories (Thursdays)
+### True stories (Mondays and Thursdays)
 
-Tural's decision, 23 December 2026: the explainers teach, but followers come for something different, so every Thursday has a true story ("True stories" / "Olmuş hadisə"). First one: `video/kfc-chicken-en.html`, built by `video/story/build_kfc.py` from `video/story/template.html`.
+Tural's decision, 23 December 2026: the explainers teach, but followers come for something different, so every Monday and Thursday has a true story ("True stories" / "Olmuş hadisə"). Tural saw the first one, liked it, and asked for two a week. First one: `video/kfc-chicken-en.html`, built by `video/story/build_kfc.py` from `video/story/template.html`.
 
 - Look: the opposite of the explainers. Night, neon red and fryer amber, full-colour screens, Anton in big sizes, hard cuts every 2 to 4 seconds, a caption for every line so it works without sound. The hook is on screen in the first frame.
 - Shape: what happened (hook), why, how bad it got (with one funny true detail), what we take from it, then a question to the viewer and "follow for the next true story".
@@ -119,18 +119,18 @@ Tural's decision, 23 December 2026: the explainers teach, but followers come for
 
 Suggested times (Baku time; Dubai is the same time zone, UTC+4):
 
-The weekly schedule (Tural's decision, 9 December 2026), every slot at 09:30:
+The weekly schedule (Tural's decision, 23 December 2026), every slot at 09:30:
 
 | Day | Instagram (Tural posts) | LinkedIn company page |
 |---|---|---|
-| Monday | Reel (Azerbaijani video) | Video (English), uploaded by Tural |
+| Monday | Reel: "True stories" (Azerbaijani) | "True stories" video (English) |
 | Tuesday | Picture post (Azerbaijani, English underneath) | Picture post (English), posted by the "Meridel LinkedIn posting" task through Typefully |
-| Wednesday | Reel (Azerbaijani video) | Video (English), uploaded by Tural |
+| Wednesday | Reel: knowledge video (Azerbaijani) | Knowledge video (English) |
 | Thursday | Reel: "True stories" (Azerbaijani) | "True stories" video (English) |
-| Friday | Reel (Azerbaijani video) | Video (English), uploaded by Tural |
+| Friday | Reel: knowledge video (Azerbaijani) | Knowledge video (English) |
 
-- Four videos a week: three explainers (one of them a data video every other week) and the Thursday story. Finished videos and their captions wait in `videos/` (see `videos/QUEUE.md`); make each one at least a few days before its date.
-- One picture post a week, on Tuesday. The Typefully free plan allows 10 posts a month. Typefully can't upload images or videos from the cloud sessions, so the LinkedIn picture posts go out with the article's link preview until that is fixed.
+- Four videos a week: two true stories (Monday, Thursday) and two knowledge videos (Wednesday, Friday; one of them a data video every other week). Finished videos and their captions wait in `videos/` (see `videos/QUEUE.md`); make each one at least a few days before its date.
+- One picture post a week, on Tuesday. English videos and pictures go to LinkedIn through Typefully; its free plan allows 10 posts a month, and when they are used up Tural posts the rest himself (his decision, 23 December 2026).
 - No stories for now (Tural, 9 December 2026: not worth it until there are more followers).
 - A week's picture posts and videos are on different topics.
 - No posts on public holidays in Azerbaijan (31 December and 1 January, Novruz, Ramadan and Gurban holidays).

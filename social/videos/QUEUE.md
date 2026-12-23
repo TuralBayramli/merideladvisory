@@ -1,6 +1,6 @@
 # Video queue
 
-Finished videos waiting to be posted, in date order. Each goes out at 09:30 Baku time on its day (Monday, Wednesday or Friday, and a "True stories" video on Thursday from 24 December 2026, Tural's decision of 23 December): the Azerbaijani version as an Instagram Reel, the English version on the LinkedIn company page. Tural posts both by hand. (The English versions go out through Typefully while its free plan has posts left: 10 a month. When none are left, Tural posts them himself.)
+Finished videos waiting to be posted, in date order. Each goes out at 09:30 Baku time on its day ("True stories" videos on Monday and Thursday, knowledge videos on Wednesday and Friday, a picture post on Tuesday: Tural's decision of 23 December 2026): the Azerbaijani version as an Instagram Reel, the English version on the LinkedIn company page. Tural posts both by hand. (The English versions go out through Typefully while its free plan has posts left: 10 a month. When none are left, Tural posts them himself.)
 
 The "Meridel daily content" task sends Tural the day's two files and texts at about 07:20 Baku. Files are in this folder, named `<date>-<slug>-az.mp4` and `<date>-<slug>-en.mp4` (1080×1920). The Monday planning run deletes the files and the section of every video whose date has passed; its row in `../CONTENT-LOG.md` stays.
 
@@ -118,10 +118,10 @@ KFC-də toyuq qurtardı. Zarafat deyil. 🍗
 Nəticə: hər şeyi bir gündə dəyişməyin. Bir neçə mağazadan başlayın, köhnə təchizatçını ehtiyatda saxlayın.
 
 Sizdə belə hadisə olub? Şərhdə yazın 👇
-Hər cümə axşamı yeni hadisə. İzləyin.
+Hər bazar ertəsi və cümə axşamı yeni hadisə. İzləyin.
 
 —
-In February 2018, KFC in Britain ran out of chicken. About 900 restaurants depended on one warehouse, and within days 575 were closed. The lesson: never switch everything in one day. A new true story every Thursday.
+In February 2018, KFC in Britain ran out of chicken. About 900 restaurants depended on one warehouse, and within days 575 were closed. The lesson: never switch everything in one day. A new true story every Monday and Thursday.
 
 #logistika #təchizatzənciri #biznes #KFC #supplychain
 ```
@@ -148,7 +148,7 @@ One warehouse is often cheaper on paper. The saving has to be compared with the 
 How to think about warehouse location:
 https://merideladvisory.com/insights/warehouse-location/
 
-A new true story every Thursday.
+A new true story every Monday and Thursday.
 
 #SupplyChain #Logistics #RiskManagement #Warehousing
 ```
@@ -205,10 +205,10 @@ We also build refreshable forecast reports, so the error and the bias update eve
 #Forecasting #SupplyChain #Inventory #Planning
 ```
 
-## Mon 2026-12-28: Centre of gravity
+## Wed 2026-12-30: Centre of gravity
 
-- Instagram Reel: `2026-12-28-centre-of-gravity-az.mp4` (54 s, Azerbaijani)
-- LinkedIn video: `2026-12-28-centre-of-gravity-en.mp4` (40 s, English)
+- Instagram Reel: `2026-12-30-centre-of-gravity-az.mp4` (54 s, Azerbaijani)
+- LinkedIn video: `2026-12-30-centre-of-gravity-en.mp4` (40 s, English)
 
 Instagram caption:
 
@@ -251,10 +251,10 @@ We also build this as a refreshable model: update the shipments and the rates, a
 #Logistics #SupplyChain #Warehousing #NetworkDesign
 ```
 
-## Wed 2026-12-30: Landed cost
+## Wed 2027-01-06: Landed cost
 
-- Instagram Reel: `2026-12-30-landed-cost-az.mp4` (52 s, Azerbaijani)
-- LinkedIn video: `2026-12-30-landed-cost-en.mp4` (40 s, English)
+- Instagram Reel: `2027-01-06-landed-cost-az.mp4` (52 s, Azerbaijani)
+- LinkedIn video: `2027-01-06-landed-cost-en.mp4` (40 s, English)
 
 Instagram caption:
 
@@ -295,12 +295,12 @@ https://merideladvisory.com/
 #Procurement #SupplyChain #Logistics #Import #Sourcing
 ```
 
-## Mon 2027-01-04: The Middle Corridor (data video)
+## Fri 2027-01-08: The Middle Corridor (data video)
 
 First "Supply chain in numbers" video: real figures, a map, sources on screen. One every other week in place of an explainer.
 
-- Instagram Reel: `2027-01-04-middle-corridor-az.mp4` (63 s, Azerbaijani)
-- LinkedIn video: `2027-01-04-middle-corridor-en.mp4` (51 s, English)
+- Instagram Reel: `2027-01-08-middle-corridor-az.mp4` (63 s, Azerbaijani)
+- LinkedIn video: `2027-01-08-middle-corridor-en.mp4` (51 s, English)
 - Sources: Kazakhstan Ministry of Transport, March 2026 (cargo 2019–2025: 0.8, 0.8, 0.6, 1.5, 2.8, 4.5, 4.1 million tonnes; about 77,000 TEU in 2025); Azerbaijan Railways (ADY), January 2026 (18–25 days by block train, 35–45 days by sea via Suez). Map: Natural Earth.
 
 Instagram caption:
@@ -345,10 +345,10 @@ https://merideladvisory.com/
 #MiddleCorridor #Logistics #SupplyChain #Azerbaijan #Freight
 ```
 
-## Wed 2027-01-06: Freight audit
+## Wed 2027-01-13: Freight audit
 
-- Instagram Reel: `2027-01-06-freight-audit-az.mp4` (58 s, Azerbaijani)
-- LinkedIn video: `2027-01-06-freight-audit-en.mp4` (43 s, English)
+- Instagram Reel: `2027-01-13-freight-audit-az.mp4` (58 s, Azerbaijani)
+- LinkedIn video: `2027-01-13-freight-audit-en.mp4` (43 s, English)
 
 Instagram caption:
 
@@ -404,8 +404,13 @@ One a working day is enough to stay ahead (the Gemini voice allows about 10 line
 
 | Date | Topic | Article to link |
 |---|---|---|
-| Thu 2027-01-07 | True stories 2: the Ever Given blocks the Suez Canal for six days (March 2021). Dark story style, see "True stories" in `../BRAND.md` | `/insights/safety-stock/` |
-| Fri 2027-01-08 | Logistics emissions: how to count CO2 per shipment (tonne-km × emission factor), and why mode and load factor matter most | `/insights/logistics-emissions/` |
-| Thu 2027-01-14 | True stories 3: how taking the legs off a table changed furniture transport (IKEA flat packs); check the facts first | `/insights/ftl-vs-ltl/` |
+| Mon 2026-12-28 | True stories 2: the Ever Given blocks the Suez Canal for six days (March 2021) | `/insights/safety-stock/` |
+| Mon 2027-01-04 | True stories 3: thousands of rubber ducks fall off a container ship in the Pacific (1992) and wash up around the world for years | `/insights/cost-to-serve/`, or the one that fits the lesson |
+| Thu 2027-01-07 | True stories 4: taking the legs off a table, and how flat packs changed furniture transport (IKEA) | `/insights/ftl-vs-ltl/` |
+| Mon 2027-01-11 | True stories 5: a small fire in a chip factory (2000), and why one phone maker recovered and the other did not (Nokia and Ericsson) | `/insights/safety-stock/` |
+| Thu 2027-01-14 | True stories 6: Target in Canada, empty shelves and full warehouses because of wrong data (2013 to 2015) | `/insights/automated-reporting/` |
+| Fri 2027-01-15 | Knowledge: logistics emissions, how to count CO2 per shipment (tonne-km × emission factor), and why mode and load factor matter most | `/insights/logistics-emissions/` |
+
+Every story: check the facts in at least two reliable reports before writing, and see "True stories" in `../BRAND.md`. If a story does not hold up, replace it.
 
 No posts on Thursday 31 December or Friday 1 January (New Year and World Azerbaijanis Solidarity Day).
