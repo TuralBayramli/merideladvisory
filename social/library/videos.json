@@ -1,5 +1,18 @@
 [
  {
+  "id": "freight-audit",
+  "date": "2027-01-06",
+  "title": "Freight audit",
+  "azs": 58,
+  "ens": 43,
+  "ig": "Daşıma fakturalarını sətir-sətir yoxlayırsınız, yoxsa yalnız yekun məbləğə baxırsınız?\n\nAdətən bu, fırıldaq yox, səhvdir:\n⚖️ yanlış çəki dərəcəsi\n⛽ köhnə yanacaq əlavəsi\n➕ heç kimin istəmədiyi xidmət\n📄 iki dəfə hesablanmış eyni yük\n\nNümunə rəqəmlər: daşıyıcı 518 ₼ hesablayır, müqaviləyə görə isə 448 ₼ olmalıdır. Bir fakturada 70 ₼ artıq.\n\nMüqaviləni cədvələ köçürün, hər göndərişin dəyərini hesablayın və ödənişdən əvvəl faktura ilə müqayisə edin. Bir daşıyıcı və üç aylıq faktura ilə başlayın.\n\nƏtraflı: link bioda.\n\n—\nDo you check freight invoices line by line, or just the total? Wrong weight bands, old fuel surcharges and duplicates add up. Compare every invoice with the contract before you pay. Link in bio.\n\n#logistika #daşıma #xərc #təchizatzənciri #freight #supplychain",
+  "li": "Do you check your freight invoices, or just the total?\n\nIt is rarely fraud. It is usually one of four mistakes:\n• the wrong weight band\n• an old fuel surcharge\n• an extra service nobody asked for\n• the same shipment billed twice\n\nAn example, one shipment: the carrier bills $518, the contract says $448. That is $70 too much on a single invoice.\n\nThe check is simple. Put the contract into a table, calculate what every shipment should cost, and compare it with the invoice before you pay.\n\nYou win twice: money back now, and clean lane-by-lane cost data for your next freight tender. Start with one carrier and three months of invoices.\n\nHow to set it up:\nhttps://merideladvisory.com/insights/freight-audit/\n\nWe also build this check as a refreshable model, so every new invoice batch is compared automatically.\n\n#Logistics #Freight #SupplyChain #CostControl",
+  "azFile": "videos/freight-audit-az.mp4",
+  "enFile": "videos/freight-audit-en.mp4",
+  "azName": "Meridel-Freight-audit-AZ.mp4",
+  "enName": "Meridel-Freight-audit-EN.mp4"
+ },
+ {
   "id": "middle-corridor",
   "date": "2027-01-04",
   "title": "The Middle Corridor (data video)",

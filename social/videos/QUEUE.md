@@ -293,13 +293,65 @@ https://merideladvisory.com/
 #MiddleCorridor #Logistics #SupplyChain #Azerbaijan #Freight
 ```
 
+## Wed 2027-01-06: Freight audit
+
+- Instagram Reel: `2027-01-06-freight-audit-az.mp4` (58 s, Azerbaijani)
+- LinkedIn video: `2027-01-06-freight-audit-en.mp4` (43 s, English)
+
+Instagram caption:
+
+```
+Daşıma fakturalarını sətir-sətir yoxlayırsınız, yoxsa yalnız yekun məbləğə baxırsınız?
+
+Adətən bu, fırıldaq yox, səhvdir:
+⚖️ yanlış çəki dərəcəsi
+⛽ köhnə yanacaq əlavəsi
+➕ heç kimin istəmədiyi xidmət
+📄 iki dəfə hesablanmış eyni yük
+
+Nümunə rəqəmlər: daşıyıcı 518 ₼ hesablayır, müqaviləyə görə isə 448 ₼ olmalıdır. Bir fakturada 70 ₼ artıq.
+
+Müqaviləni cədvələ köçürün, hər göndərişin dəyərini hesablayın və ödənişdən əvvəl faktura ilə müqayisə edin. Bir daşıyıcı və üç aylıq faktura ilə başlayın.
+
+Ətraflı: link bioda.
+
+—
+Do you check freight invoices line by line, or just the total? Wrong weight bands, old fuel surcharges and duplicates add up. Compare every invoice with the contract before you pay. Link in bio.
+
+#logistika #daşıma #xərc #təchizatzənciri #freight #supplychain
+```
+
+LinkedIn text:
+
+```
+Do you check your freight invoices, or just the total?
+
+It is rarely fraud. It is usually one of four mistakes:
+• the wrong weight band
+• an old fuel surcharge
+• an extra service nobody asked for
+• the same shipment billed twice
+
+An example, one shipment: the carrier bills $518, the contract says $448. That is $70 too much on a single invoice.
+
+The check is simple. Put the contract into a table, calculate what every shipment should cost, and compare it with the invoice before you pay.
+
+You win twice: money back now, and clean lane-by-lane cost data for your next freight tender. Start with one carrier and three months of invoices.
+
+How to set it up:
+https://merideladvisory.com/insights/freight-audit/
+
+We also build this check as a refreshable model, so every new invoice batch is compared automatically.
+
+#Logistics #Freight #SupplyChain #CostControl
+```
+
 ## Still to make
 
 One a working day is enough to stay ahead (the Gemini voice allows about 10 lines a day). Make them in this order:
 
 | Date | Topic | Article to link |
 |---|---|---|
-| Wed 2027-01-06 | Freight audit: how carriers overcharge (wrong weights, duplicate invoices, fuel surcharges, missed discounts) and how checking every invoice gets money back | `/insights/freight-audit/` |
 | Fri 2027-01-08 | Logistics emissions: how to count CO2 per shipment (tonne-km × emission factor), and why mode and load factor matter most | `/insights/logistics-emissions/` |
 
 No posts on Thursday 31 December or Friday 1 January (New Year and World Azerbaijanis Solidarity Day).
