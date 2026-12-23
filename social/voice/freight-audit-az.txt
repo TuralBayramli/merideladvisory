@@ -1,0 +1,17 @@
+# Voiceover for social/video/freight-audit-az.html (Azerbaijani): freight audit, illustrated style
+# One paragraph per scene, separated by a blank line. Write numbers as words.
+# voice: gemini:Charon
+# lang: az-AZ
+# style: Read this aloud in Azerbaijani as a native speaker from Baku, in a calm, confident and warm voice, like a business presenter, with natural Azerbaijani stress and intonation
+
+Daşıma fakturalarını sətir-sətir yoxlayırsınız, yoxsa yalnız yekun məbləğə baxırsınız? Kiçik səhvlər sətirlərdə gizlənir və yığılıb böyüyür.
+
+Bu, nadir hallarda fırıldaqdır. Səbəb adətən yanlış çəki dərəcəsi, köhnə yanacaq əlavəsi, heç kimin istəmədiyi xidmət və ya iki dəfə hesablanmış eyni yükdür.
+
+Budur, bir göndəriş. Daşıyıcı beş yüz on səkkiz manat hesablayır. Müqaviləyə görə isə dörd yüz qırx səkkiz manat olmalıdır. Yəni bir fakturada yetmiş manat artıq.
+
+Ona görə müqaviləni cədvələ köçürün, hər göndərişin neçəyə başa gəlməli olduğunu hesablayın və ödənişdən əvvəl faktura ilə müqayisə edin.
+
+İki dəfə qazanırsınız: pulunuz geri qayıdır və növbəti daşıma tenderi üçün təmiz məlumatınız olur. Bir daşıyıcı və üç aylıq faktura ilə başlayın.
+
+Meridel Advisory.
