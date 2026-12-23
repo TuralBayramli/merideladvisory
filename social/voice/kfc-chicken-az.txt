@@ -1,0 +1,13 @@
+# Voiceover for social/video/kfc-chicken-az.html (Azerbaijani): "True stories" series, story 1, dark style
+# One paragraph per scene, separated by a blank line. Write numbers as words. Sources: see kfc-chicken-en.txt
+# voice: gemini:Charon
+# lang: az-AZ
+# style: Read this aloud in Azerbaijani as a native speaker from Baku, like a storyteller in a short true-crime documentary: lively, a little dramatic, brisk pace, clear pronunciation, natural Azerbaijani stress and intonation
+
+İki min on səkkizinci ilin fevralında Britaniyadakı KFC restoranlarında toyuq qurtardı. Toyuq restoranı, amma toyuq yoxdur.
+
+Şirkət çatdırılmanı təzəcə yeni logistika şirkətinə vermişdi. Əvvəl məhsul bir neçə anbardan gəlirdi. İndi isə doqquz yüzə yaxın restoran bir anbardan asılı idi. Anbar işin öhdəsindən gələ bilmədi və təzə toyuq restoranlara çatmadı.
+
+Bazar ertəsi artıq beş yüz yetmiş beş restoran bağlı idi. Polis insanlardan xahiş etdi ki, toyuğa görə zəng etməsinlər. KFC isə qəzetlərdə boş toyuq qutusu ilə üzr istədi.
+
+Bir neçə həftə sonra işin bir hissəsi köhnə şirkətə qaytarıldı. Nəticə nədir? Heç vaxt hər şeyi bir gündə dəyişməyin. Bir neçə mağazadan başlayın və köhnə təchizatçını ehtiyatda saxlayın. Bəs sizin şirkət belə bir həftəyə tab gətirərdimi?
