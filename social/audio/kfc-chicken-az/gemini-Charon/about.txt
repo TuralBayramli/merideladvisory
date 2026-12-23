@@ -1,0 +1,2 @@
+gemini:Charon (az-AZ)
+Gemini model gemini-3.1-flash-tts-preview, style: Read this aloud in Azerbaijani as a native speaker from Baku, like a storyteller in a short true-crime documentary: lively, a little dramatic, brisk pace, clear pronunciation, natural Azerbaijani stress and intonation
