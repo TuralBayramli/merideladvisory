@@ -205,6 +205,59 @@ We also build refreshable forecast reports, so the error and the bias update eve
 #Forecasting #SupplyChain #Inventory #Planning
 ```
 
+## Mon 2026-12-28: The Ever Given blocks the Suez Canal
+
+"True stories" / "Olmuş hadisə", story 2 (`../video/story/build_ever.py`). English 48 s, Azerbaijani 61 s. Sources are listed in `../voice/ever-given-en.txt`.
+
+- Instagram Reel: `2026-12-28-ever-given-az.mp4`
+- LinkedIn video: `2026-12-28-ever-given-en.mp4`
+
+Instagram caption:
+
+```
+Bir gəmi, altı gün, 422 gözləyən gəmi. 🚢
+
+Mart 2021. Eyfel qülləsindən uzun olan Ever Given Süveyş kanalında köndələn qaldı. Dünya ticarətinin təxminən 12%-i bu kanaldan keçir. Mebel, qəhvə, hətta bağça cırtdanları da gecikdi. Balaca ekskavator isə internetin ulduzuna çevrildi.
+
+Nəticə: istənilən yol xəbərdarlıqsız bağlana bilər. Yalnız bir yolla gələn malları bilin, onlar üçün sığorta ehtiyatı yaradın və ikinci yolu hazır saxlayın.
+
+Bəs sizdə ilk olaraq nə bitərdi? Şərhdə yazın 👇
+Hər bazar ertəsi və cümə axşamı yeni hadisə. İzləyin.
+
+—
+In March 2021, one ship blocked the Suez Canal for six days and 422 ships had to wait. Any route can close without warning: know what comes only one way, keep safety stock for it, and have a second route ready. What would you run out of first?
+
+#logistika #təchizatzənciri #biznes #EverGiven #supplychain
+```
+
+LinkedIn text:
+
+```
+One ship. Six days. 422 ships waiting.
+
+In March 2021 the Ever Given, 400 metres long, ran aground in the Suez Canal in strong wind and stopped sideways. About 12% of world trade normally passes through that canal.
+
+The photo of one small digger next to a giant hull made the whole internet laugh. For the companies waiting, it was less funny. Furniture, coffee and even garden gnomes arrived late.
+
+Tugboats and a high tide freed the ship on 29 March. The queue took until 3 April to clear.
+
+Nobody could have predicted the date. But any company could have known which of its products depended on that one route.
+
+Three questions worth an hour of your time:
+- Which products reach us by only one route, port or supplier?
+- How many days of stock do we hold for them, and is that longer than a realistic delay?
+- What is the second route, what does it cost, and who decides to use it?
+
+Safety stock for everything is expensive. Safety stock for the few items with no alternative is cheap insurance.
+
+How to calculate it:
+https://merideladvisory.com/insights/safety-stock/
+
+What would you run out of first?
+
+#SupplyChain #Logistics #SafetyStock #RiskManagement
+```
+
 ## Wed 2026-12-30: Centre of gravity
 
 - Instagram Reel: `2026-12-30-centre-of-gravity-az.mp4` (54 s, Azerbaijani)
@@ -404,7 +457,6 @@ One a working day is enough to stay ahead (the Gemini voice allows about 10 line
 
 | Date | Topic | Article to link |
 |---|---|---|
-| Mon 2026-12-28 | True stories 2: the Ever Given blocks the Suez Canal for six days (March 2021) | `/insights/safety-stock/` |
 | Mon 2027-01-04 | True stories 3: thousands of rubber ducks fall off a container ship in the Pacific (1992) and wash up around the world for years | `/insights/cost-to-serve/`, or the one that fits the lesson |
 | Thu 2027-01-07 | True stories 4: taking the legs off a table, and how flat packs changed furniture transport (IKEA) | `/insights/ftl-vs-ltl/` |
 | Mon 2027-01-11 | True stories 5: a small fire in a chip factory (2000), and why one phone maker recovered and the other did not (Nokia and Ericsson) | `/insights/safety-stock/` |

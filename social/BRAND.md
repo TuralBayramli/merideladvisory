@@ -102,7 +102,7 @@ Tural's standard for every new video (8 and 9 December 2026), as in `video/ftl-l
 
 ### True stories (Mondays and Thursdays)
 
-Tural's decision, 23 December 2026: the explainers teach, but followers come for something different, so every Monday and Thursday has a true story ("True stories" / "Olmuş hadisə"). Tural saw the first one, liked it, and asked for two a week. First one: `video/kfc-chicken-en.html`, built by `video/story/build_kfc.py` from `video/story/template.html`.
+Tural's decision, 23 December 2026: the explainers teach, but followers come for something different, so every Monday and Thursday has a true story ("True stories" / "Olmuş hadisə"). Tural saw the first one, liked it, and asked for two a week. First one: `video/kfc-chicken-en.html`, built by `video/story/build_kfc.py` from `video/story/template.html`. For a new story copy `video/story/build_ever.py` and write new drawings in a file like `ever_shots.js`; the shell is `video/story/base.html`.
 
 - Look: the opposite of the explainers. Night, neon red and fryer amber, full-colour screens, Anton in big sizes, hard cuts every 2 to 4 seconds, a caption for every line so it works without sound. The hook is on screen in the first frame.
 - Shape: what happened (hook), why, how bad it got (with one funny true detail), what we take from it, then a question to the viewer and "follow for the next true story".
