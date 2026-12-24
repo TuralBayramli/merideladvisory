@@ -1,0 +1,13 @@
+# Voiceover for social/video/ever-given-az.html (Azerbaijani): "True stories" series, story 2, dark style
+# One paragraph per scene, separated by a blank line. Write numbers as words. Sources: see ever-given-en.txt
+# voice: gemini:Charon
+# lang: az-AZ
+# style: Read this aloud in Azerbaijani as a native speaker from Baku, like a storyteller in a short true-crime documentary: lively, a little dramatic, brisk pace, clear pronunciation, natural Azerbaijani stress and intonation
+
+İki min iyirmi birinci ilin martında bir gəmi Süveyş kanalını altı gün bağladı. Gəmi Eyfel qülləsindən uzun idi və kanalda köndələn qalmışdı.
+
+Ever Given Asiyadan Avropaya konteyner aparırdı. Səhər tezdən, güclü küləkdə sahilə çırpıldı. Dünya ticarətinin təxminən on iki faizi bu kanaldan keçir. İndi isə heç kim keçə bilmirdi.
+
+Kiçik bir ekskavator qazmağa başladı və bütün internet buna güldü. Hər iki tərəfdə növbə böyüdü: dörd yüzdən çox gəmi gözləyirdi. Mebel, qəhvə, hətta bağça cırtdanları da gecikdi.
+
+Altı gündən sonra yedək gəmiləri və dəniz qabarması onu azad etdi. Nəticə nədir? İstənilən yol xəbərdarlıqsız bağlana bilər. Hansı malların yalnız bir yolla gəldiyini bilin. Onlar üçün sığorta ehtiyatı yaradın və ikinci yolu hazır saxlayın. Bəs sizdə ilk olaraq nə bitərdi?
