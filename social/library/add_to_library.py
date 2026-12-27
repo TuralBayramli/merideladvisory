@@ -28,12 +28,12 @@ def captions(heading):
             def block(label):
                 m = re.search(label + r".*?\n```\n(.*?)\n```", part, re.S)
                 return m.group(1) if m else ""
-            return block("Instagram caption"), block("LinkedIn text")
+            return block("Instagram caption"), block("English Instagram caption"), block("LinkedIn text")
     sys.exit(f"No section with '{heading}' in social/videos/QUEUE.md")
 
 vid, date, title, az, en, heading = sys.argv[1:7]
-ig, li = captions(heading)
-if not ig or not li:
+ig, igen, li = captions(heading)
+if not ig or not igen or not li:
     sys.exit("Caption or LinkedIn text missing in the queue section")
 os.makedirs(f"{LIB}/videos", exist_ok=True)
 shutil.copy(az, f"{LIB}/videos/{vid}-az.mp4")
@@ -42,7 +42,7 @@ path = f"{LIB}/videos.json"
 data = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else []
 data = [v for v in data if v["id"] != vid]
 slug = title.replace(" ", "-")
-data.append(dict(id=vid, date=date, title=title, azs=secs(az), ens=secs(en), ig=ig, li=li,
+data.append(dict(id=vid, date=date, title=title, azs=secs(az), ens=secs(en), ig=ig, igen=igen, li=li,
                  azFile=f"videos/{vid}-az.mp4", enFile=f"videos/{vid}-en.mp4",
                  azName=f"Meridel-{slug}-AZ.mp4", enName=f"Meridel-{slug}-EN.mp4"))
 data.sort(key=lambda v: v["date"], reverse=True)

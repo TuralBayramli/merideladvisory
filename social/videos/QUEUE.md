@@ -1,209 +1,12 @@
 # Video queue
 
-Finished videos waiting to be posted, in date order. Each goes out at 09:30 Baku time on its day ("True stories" videos on Monday and Thursday, knowledge videos on Wednesday and Friday, a picture post on Tuesday: Tural's decision of 23 December 2026): the Azerbaijani version as an Instagram Reel, the English version on the LinkedIn company page. Tural posts both by hand. (The English versions go out through Typefully while its free plan has posts left: 10 a month. When none are left, Tural posts them himself.)
+Finished videos waiting to be posted, in date order, at 09:30 Baku time (Tural's schedule of 27 December 2026): true stories on Monday, Wednesday, Friday and Sunday, knowledge videos on Tuesday and Thursday, nothing on Saturday. The Azerbaijani version is a Reel on the Azerbaijani Instagram, the English version a Reel on the English Instagram (new, 27 December) and a video on the LinkedIn company page. Tural posts both Instagram accounts himself. LinkedIn goes out through Typefully while its free plan has posts left (10 a month); after that he posts it too.
 
-The "Meridel daily content" task sends Tural the day's two files and texts at about 07:20 Baku. Files are in this folder, named `<date>-<slug>-az.mp4` and `<date>-<slug>-en.mp4` (1080×1920). The Monday planning run deletes the files and the section of every video whose date has passed; its row in `../CONTENT-LOG.md` stays.
+The "Meridel daily content" task sends Tural the day's files and texts at about 07:20 Baku. Files are in this folder, named `<date>-<slug>-az.mp4` and `<date>-<slug>-en.mp4` (1080×1920). The Monday planning run deletes the files and the section of every video whose date has passed; its row in `../CONTENT-LOG.md` stays.
 
 New videos are made to the standard in `../BRAND.md` ("Videos"), at least a few days before their date. Add each one here with both captions.
 
 Every video also goes into the Meridel video library (Tural's request, 15 December 2026): a private page with all videos and both captions, https://claude.ai/artifact/P8aPM932NnpHnoSGR3UvWt (slug b337d4d2-0a39-423c-990e-25074bb68ed1). After adding a video's section here, run `python3 social/library/add_to_library.py <id> <date> "<Title>" <az.mp4> <en.mp4> "<queue heading>"`, then publish `videos.json` and the two new `videos/<id>-az.mp4` / `-en.mp4` files from /home/claude/library to that artifact with publish_files (mode patch, base_version from get_artifact). The library keeps its own copies, so the Monday clean-up here doesn't remove anything from it.
-
-## Mon 2026-12-21: Reorder point
-
-- Instagram Reel: `2026-12-21-reorder-point-az.mp4` (53 s, Azerbaijani)
-- LinkedIn video: `2026-12-21-reorder-point-en.mp4` (40 s, English)
-
-Instagram caption:
-
-```
-Sifarişi nə vaxt vermək lazımdır? Rəf boşalanda yox: o zaman növbəti yük hələ yolda olur.
-
-Sifariş nöqtəsi = çatdırılma müddətindəki tələb + sığorta ehtiyatı.
-
-Nümunə: gündə 20 qutu satırsınız, çatdırılma 6 gün çəkir. Gözlədiyiniz müddətdə 120 qutu satılır. Üstünə 40 qutu sığorta ehtiyatı: sifariş nöqtəsi 160 qutu.
-
-Ehtiyat 160-a düşəndə sifariş verirsiniz, yük isə düz sığorta ehtiyatına çatanda gəlir.
-
-Satış və ya çatdırılma müddəti dəyişəndə bu rəqəmi yeniləyin.
-
-Ətraflı: link bioda.
-
-—
-When to reorder? Not when the shelf is empty. Reorder point = demand during the delivery time + safety stock. Example: 20 boxes a day × 6 days = 120, plus 40 safety stock = 160. Link in bio.
-
-#logistika #ehtiyat #anbar #təchizatzənciri #inventory #supplychain
-```
-
-LinkedIn text:
-
-```
-When should you reorder? Not when the shelf is empty. By then, the next delivery is still days away.
-
-The reorder point answers it in two steps:
-
-1. Demand during the delivery time. In our example, 20 boxes a day and 6 days to deliver: 120 boxes will sell while you wait.
-2. Safety stock for the days that go wrong. Here, 40 boxes.
-
-Reorder point: 160. When stock falls to 160, you order, and the delivery arrives just as you reach the safety stock.
-
-The number is only as good as its inputs. When sales or delivery times change, update it: last year's reorder point orders too late, or far too early, and both cost money.
-
-How to size the safety stock part:
-https://merideladvisory.com/insights/safety-stock/
-
-#Inventory #SupplyChain #Logistics #Procurement
-```
-
-## Wed 2026-12-23: EOQ
-
-- Instagram Reel: `2026-12-23-eoq-az.mp4` (66 s, Azerbaijani)
-- LinkedIn video: `2026-12-23-eoq-en.mp4` (51 s, English)
-
-Instagram caption:
-
-```
-Bir dəfəyə nə qədər sifariş vermək lazımdır?
-
-Az-az sifariş versəniz, il boyu sifarişlərə pul ödəyirsiniz. Çox sifariş versəniz, ehtiyatı saxlamağa ödəyirsiniz. Optimal sifariş miqdarı (EOQ) bu iki xərcin cəminin ən aşağı olduğu nöqtədir.
-
-Nümunə: ildə 2 400 qutu, bir sifariş 50 ₼, bir qutunu bir il saxlamaq 6 ₼. Hər dəfə 200 qutu: ildə 12 sifariş, cəmi 1 200 ₼. Hər dəfə 50 və ya 800 qutu isə 2 550 ₼.
-
-Əyri dibə yaxın düzdür: təxmini rəqəm də kifayətdir. Pulsuz EOQ kalkulyatorumuz saytımızdadır.
-
-Ətraflı: link bioda.
-
-—
-How much to order at a time? Ordering cost against holding cost: the lowest point of the total is the EOQ. Example: 200 boxes, 12 orders a year, 1,200 in total. Free calculator: link in bio.
-
-#logistika #ehtiyat #təchizatzənciri #satınalma #inventory #supplychain
-```
-
-LinkedIn text:
-
-```
-How much should you order at a time?
-
-Order too little, and you pay for orders all year. Order too much, and you pay to keep the stock. The economic order quantity (EOQ) is the order size where the two costs together are lowest.
-
-An example: 2,400 boxes a year, $50 per order, $6 to keep one box for a year.
-
-• 50 at a time: 48 orders = $2,400 in ordering, $2,550 in total
-• 800 at a time: $2,400 in holding, $2,550 in total
-• 200 at a time: 12 orders a year, $1,200 in total
-
-The total cost curve is flat near the bottom, so 150 or 300 boxes cost only a little more. Close is good enough; far off is expensive.
-
-Try it with your own numbers in our free calculator:
-https://merideladvisory.com/insights/tools/
-
-And if you want the answer to stay current, we build refreshable models that recalculate as demand and costs change.
-
-#Inventory #SupplyChain #Procurement #Logistics
-```
-
-## Thu 2026-12-24: KFC ran out of chicken
-
-"True stories" / "Olmuş hadisə", story 1 (dark style, `../video/story/`). English 45 s, Azerbaijani 57 s. Sources are listed in `../voice/kfc-chicken-en.txt`. The delivery companies are not named, on purpose.
-
-- Instagram Reel: `2026-12-24-kfc-chicken-az.mp4`
-- LinkedIn video: `2026-12-24-kfc-chicken-en.mp4`
-
-Instagram caption:
-
-```
-KFC-də toyuq qurtardı. Zarafat deyil. 🍗
-
-2018-ci ilin fevralı, Britaniya. Şirkət çatdırılmanı yeni logistika şirkətinə verdi. Əvvəl bir neçə anbar işləyirdi, indi isə 900-ə yaxın restoran bir anbardan asılı qaldı. Bir neçə gün sonra 575 restoran bağlı idi. Polis isə insanlardan xahiş etdi ki, toyuğa görə zəng etməsinlər.
-
-Nəticə: hər şeyi bir gündə dəyişməyin. Bir neçə mağazadan başlayın, köhnə təchizatçını ehtiyatda saxlayın.
-
-Sizdə belə hadisə olub? Şərhdə yazın 👇
-Hər bazar ertəsi və cümə axşamı yeni hadisə. İzləyin.
-
-—
-In February 2018, KFC in Britain ran out of chicken. About 900 restaurants depended on one warehouse, and within days 575 were closed. The lesson: never switch everything in one day. A new true story every Monday and Thursday.
-
-#logistika #təchizatzənciri #biznes #KFC #supplychain
-```
-
-LinkedIn text:
-
-```
-In February 2018, KFC in Britain ran out of chicken.
-
-It had just moved its deliveries to a new logistics partner. Before, the food came from several regional warehouses. After the switch, about 900 restaurants depended on one.
-
-The warehouse could not keep up. By Monday 19 February, 575 restaurants were closed. Police in London had to ask people to stop contacting them about chicken. KFC apologised with a full-page newspaper ad showing an empty bucket. A few weeks later, up to 350 restaurants went back to the previous distributor.
-
-The new partner was a large, experienced company. Size does not protect you from a risky switch.
-
-What we take from it:
-- Move a few sites first, then the rest in steps.
-- Run the old and the new network side by side until the new one is stable.
-- Before closing a warehouse, ask what happens if the remaining one stops for three days.
-- Agree in advance who decides to go back, and when.
-
-One warehouse is often cheaper on paper. The saving has to be compared with the cost of the week when it fails.
-
-How to think about warehouse location:
-https://merideladvisory.com/insights/warehouse-location/
-
-A new true story every Monday and Thursday.
-
-#SupplyChain #Logistics #RiskManagement #Warehousing
-```
-
-## Fri 2026-12-25: Forecast accuracy
-
-- Instagram Reel: `2026-12-25-forecast-accuracy-az.mp4` (56 s, Azerbaijani)
-- LinkedIn video: `2026-12-25-forecast-accuracy-en.mp4` (46 s, English)
-
-Instagram caption:
-
-```
-Proqnozunuz nə qədər yaxşıdır? Tək "orta xəta" rəqəmi ən baha problemi gizlədə bilər.
-
-Nümunə: həftədə 100 qutu satırsınız.
-A proqnozu: 110, 90, 110... Orta xəta 10%, amma xətalar bir-birini sıfırlayır.
-B proqnozu: hər həftə 105. Orta xəta 5%, iki dəfə yaxşı görünür.
-
-Amma B həmişə artıq göstərir: hər həftə rəfə 5 artıq qutu, ildə 260 lazımsız qutu.
-
-İki şeyi ölçün: orta xətanı və meyli (həmişə artıq və ya əskik). Əvvəlcə meyli düzəldin.
-
-Ətraflı: link bioda.
-
-—
-Is your forecast any good? Forecast B has half the average error of A, but it is always too high: 260 extra boxes a year. Measure the bias too. Link in bio.
-
-#logistika #proqnoz #ehtiyat #təchizatzənciri #forecasting #supplychain
-```
-
-LinkedIn text:
-
-```
-Forecast B has half the average error of forecast A. It is still the worse forecast.
-
-An example: you sell 100 boxes a week.
-
-• Forecast A says 110, then 90, then 110 again. Average error: 10%. But the errors cancel out over time.
-• Forecast B says 105, every single week. Average error: 5%. It looks twice as good.
-
-B is always too high. Every week, five extra boxes land on the shelf: 260 a year that nobody needed, tying up cash and space.
-
-So measure two things:
-1. The average error: how far off the forecast is.
-2. The bias: whether it is always too high, or always too low.
-
-Fix the bias first. It is usually the cheaper problem to solve, and the more expensive one to ignore.
-
-How to measure both:
-https://merideladvisory.com/insights/forecast-accuracy/
-
-We also build refreshable forecast reports, so the error and the bias update every week without anyone rebuilding them.
-
-#Forecasting #SupplyChain #Inventory #Planning
-```
 
 ## Mon 2026-12-28: The Ever Given blocks the Suez Canal
 
@@ -212,7 +15,7 @@ We also build refreshable forecast reports, so the error and the bias update eve
 - Instagram Reel: `2026-12-28-ever-given-az.mp4`
 - LinkedIn video: `2026-12-28-ever-given-en.mp4`
 
-Instagram caption:
+Instagram caption (Azerbaijani account):
 
 ```
 Bir gəmi, altı gün, 422 gözləyən gəmi. 🚢
@@ -222,12 +25,17 @@ Mart 2021. Eyfel qülləsindən uzun olan Ever Given Süveyş kanalında köndə
 Nəticə: istənilən yol xəbərdarlıqsız bağlana bilər. Yalnız bir yolla gələn malları bilin, onlar üçün sığorta ehtiyatı yaradın və ikinci yolu hazır saxlayın.
 
 Bəs sizdə ilk olaraq nə bitərdi? Şərhdə yazın 👇
-Hər bazar ertəsi və cümə axşamı yeni hadisə. İzləyin.
-
-—
-In March 2021, one ship blocked the Suez Canal for six days and 422 ships had to wait. Any route can close without warning: know what comes only one way, keep safety stock for it, and have a second route ready. What would you run out of first?
+Hər həftə 4 yeni hadisə. İzləyin.
 
 #logistika #təchizatzənciri #biznes #EverGiven #supplychain
+```
+
+English Instagram caption (English account):
+
+```
+In March 2021, one ship blocked the Suez Canal for six days and 422 ships had to wait. Any route can close without warning: know what comes only one way, keep safety stock for it, and have a second route ready. What would you run out of first?
+
+#EverGiven #supplychain #logistics #business
 ```
 
 LinkedIn text:
@@ -258,12 +66,12 @@ What would you run out of first?
 #SupplyChain #Logistics #SafetyStock #RiskManagement
 ```
 
-## Wed 2026-12-30: Centre of gravity
+## Tue 2026-12-29: Centre of gravity
 
-- Instagram Reel: `2026-12-30-centre-of-gravity-az.mp4` (54 s, Azerbaijani)
-- LinkedIn video: `2026-12-30-centre-of-gravity-en.mp4` (40 s, English)
+- Instagram Reel: `2026-12-29-centre-of-gravity-az.mp4` (54 s, Azerbaijani)
+- LinkedIn video: `2026-12-29-centre-of-gravity-en.mp4` (40 s, English)
 
-Instagram caption:
+Instagram caption (Azerbaijani account):
 
 ```
 Anbarınız harada olmalıdır? Xəritənin ortası çox vaxt yanlış yerdir.
@@ -277,10 +85,15 @@ Bu, başlanğıc nöqtəsidir: yolları, tarifləri və real yerləri nəzərə 
 
 Ətraflı: link bioda.
 
-—
+#logistika #anbar #ağırlıqmərkəzi #təchizatzənciri #warehouse #supplychain
+```
+
+English Instagram caption (English account):
+
+```
 Where should your warehouse go? Weight customers by volume and the centre moves: in this example, about a third fewer tonne-kilometres. Then compare real sites on cost and service. Link in bio.
 
-#logistika #anbar #ağırlıqmərkəzi #təchizatzənciri #warehouse #supplychain
+#warehouse #supplychain #logistics #business
 ```
 
 LinkedIn text:
@@ -304,12 +117,78 @@ We also build this as a refreshable model: update the shipments and the rates, a
 #Logistics #SupplyChain #Warehousing #NetworkDesign
 ```
 
-## Wed 2027-01-06: Landed cost
+## Wed 2026-12-30: 28,800 bath toys lost at sea
 
-- Instagram Reel: `2027-01-06-landed-cost-az.mp4` (52 s, Azerbaijani)
-- LinkedIn video: `2027-01-06-landed-cost-en.mp4` (40 s, English)
+"True stories" / "Olmuş hadisə", story 3, the first one in 3D (`../video/story3d/build_ducks.py`). English 60 s, Azerbaijani 58 s. Sources are listed in `../voice/rubber-ducks-en.txt`.
 
-Instagram caption:
+- Azerbaijani Instagram Reel: `2026-12-30-rubber-ducks-az.mp4`
+- English Instagram Reel and LinkedIn video: `2026-12-30-rubber-ducks-en.mp4`
+
+Instagram caption (Azerbaijani account):
+
+```
+28 800 vanna oyuncağı okeanda itdi. 🦆
+
+Yanvar 1992, Sakit okean. Fırtına bir gəmidən 12 konteyneri suya atdı. Birinin içində ördəklər, tısbağalar, qurbağalar və qunduzlar var idi. Oyuncaqlar batmadı: 10 ay sonra ilk dəfə Alyaskada sahilə çıxdılar. Alimlər isə onların köməyi ilə okean axınlarını öyrəndilər.
+
+Bu, indi də baş verir: 2025-ci ildə 1 478 konteyner dənizdə itib (World Shipping Council).
+
+Nəticə: daşıyıcının məsuliyyəti məhduddur. Yük yola çıxmazdan əvvəl soruşun: onu kim sığortalayır?
+
+Sizin yükü kim sığortalayır: siz, yoxsa təchizatçı? Şərhdə yazın 👇
+Hər həftə 4 yeni hadisə. İzləyin.
+
+#logistika #təchizatzənciri #biznes #idxal #sığorta
+```
+
+English Instagram caption (English account):
+
+```
+28,800 bath toys lost at sea. 🦆
+
+January 1992, the Pacific Ocean. A storm threw 12 containers off a ship, and one was full of ducks, turtles, frogs and beavers. They did not sink. Ten months later, the first ones landed in Alaska, and scientists used them to study ocean currents.
+
+It still happens: 1,478 containers were lost at sea in 2025 (World Shipping Council).
+
+The lesson: the carrier's liability is limited. Before you ship, ask who insures the cargo.
+
+Who insures yours, you or your supplier? Tell us below 👇
+Four new true stories every week. Follow for the next one.
+
+#supplychain #logistics #shipping #business #truestory
+```
+
+LinkedIn text:
+
+```
+In January 1992, 28,800 bath toys went overboard in the Pacific.
+
+A storm threw twelve containers off a ship. One of them was full of plastic ducks, turtles, frogs and beavers. The toys had no holes, so they did not sink. Ten months later the first ones washed up in Alaska, and oceanographers used them to study how currents move.
+
+It is a funny story, unless it is your container.
+
+It still happens. The World Shipping Council counted 1,478 containers lost at sea in 2025. That is a tiny share of more than 280 million transported, but for the company waiting for the goods it is 100% of the order.
+
+Three things to check before your next shipment:
+- Who carries the risk at each point of the journey? The Incoterm in your contract decides.
+- Who insures the cargo, and for what value? The carrier's own liability is limited by law, and often far below the value of the goods.
+- What happens to your customers if this one container never arrives?
+
+Insurance pays for the goods. It does not fill the shelf.
+
+https://merideladvisory.com/
+
+Who insures your cargo, you or your supplier?
+
+#SupplyChain #Logistics #CargoInsurance #RiskManagement
+```
+
+## Tue 2027-01-05: Landed cost
+
+- Instagram Reel: `2027-01-05-landed-cost-az.mp4` (52 s, Azerbaijani)
+- LinkedIn video: `2027-01-05-landed-cost-en.mp4` (40 s, English)
+
+Instagram caption (Azerbaijani account):
 
 ```
 Təchizatçı deyir: bir ədədi 10 manat. Amma məhsul sizə bu qiymətə başa gəlmir.
@@ -322,10 +201,15 @@ Nümunə rəqəmlər:
 
 Ucuz qiymət baha məhsul çıxır. Təchizatçıları qiymətə görə yox, çatdırılma dəyərinə görə müqayisə edin və hesablamanı yeniləyin: tariflər və rüsumlar dəyişir.
 
-—
+#logistika #idxal #təchizatzənciri #satınalma #landedcost #supplychain
+```
+
+English Instagram caption (English account):
+
+```
 A $10 product can really cost $15 once freight, duty, fees and storage are added. Compare suppliers on landed cost, not on price.
 
-#logistika #idxal #təchizatzənciri #satınalma #landedcost #supplychain
+#landedcost #supplychain #logistics #business
 ```
 
 LinkedIn text:
@@ -348,15 +232,15 @@ https://merideladvisory.com/
 #Procurement #SupplyChain #Logistics #Import #Sourcing
 ```
 
-## Fri 2027-01-08: The Middle Corridor (data video)
+## Thu 2027-01-07: The Middle Corridor (data video)
 
 First "Supply chain in numbers" video: real figures, a map, sources on screen. One every other week in place of an explainer.
 
-- Instagram Reel: `2027-01-08-middle-corridor-az.mp4` (63 s, Azerbaijani)
-- LinkedIn video: `2027-01-08-middle-corridor-en.mp4` (51 s, English)
+- Instagram Reel: `2027-01-07-middle-corridor-az.mp4` (63 s, Azerbaijani)
+- LinkedIn video: `2027-01-07-middle-corridor-en.mp4` (51 s, English)
 - Sources: Kazakhstan Ministry of Transport, March 2026 (cargo 2019–2025: 0.8, 0.8, 0.6, 1.5, 2.8, 4.5, 4.1 million tonnes; about 77,000 TEU in 2025); Azerbaijan Railways (ADY), January 2026 (18–25 days by block train, 35–45 days by sea via Suez). Map: Natural Earth.
 
-Instagram caption:
+Instagram caption (Azerbaijani account):
 
 ```
 Çindən Avropaya iki yol var: dənizlə, Süveyş kanalından keçərək, və ya Azərbaycandan keçən Orta Dəhlizlə.
@@ -369,10 +253,15 @@ Instagram caption:
 
 Mənbələr: Qazaxıstan Nəqliyyat Nazirliyi (2026), Azərbaycan Dəmir Yolları (yanvar 2026).
 
-—
+#ortadəhliz #logistika #Azərbaycan #Bakı #təchizatzənciri #middlecorridor #supplychain
+```
+
+English Instagram caption (English account):
+
+```
 China to Europe in 18–25 days through Azerbaijan, against 35–45 by sea. Cargo on the Middle Corridor grew from 0.8 to over 4 million tonnes a year. Compare the full landed cost, not just the freight rate.
 
-#ortadəhliz #logistika #Azərbaycan #Bakı #təchizatzənciri #middlecorridor #supplychain
+#middlecorridor #supplychain #logistics #business
 ```
 
 LinkedIn text:
@@ -398,12 +287,12 @@ https://merideladvisory.com/
 #MiddleCorridor #Logistics #SupplyChain #Azerbaijan #Freight
 ```
 
-## Wed 2027-01-13: Freight audit
+## Tue 2027-01-12: Freight audit
 
-- Instagram Reel: `2027-01-13-freight-audit-az.mp4` (58 s, Azerbaijani)
-- LinkedIn video: `2027-01-13-freight-audit-en.mp4` (43 s, English)
+- Instagram Reel: `2027-01-12-freight-audit-az.mp4` (58 s, Azerbaijani)
+- LinkedIn video: `2027-01-12-freight-audit-en.mp4` (43 s, English)
 
-Instagram caption:
+Instagram caption (Azerbaijani account):
 
 ```
 Daşıma fakturalarını sətir-sətir yoxlayırsınız, yoxsa yalnız yekun məbləğə baxırsınız?
@@ -420,10 +309,15 @@ Müqaviləni cədvələ köçürün, hər göndərişin dəyərini hesablayın v
 
 Ətraflı: link bioda.
 
-—
+#logistika #daşıma #xərc #təchizatzənciri #freight #supplychain
+```
+
+English Instagram caption (English account):
+
+```
 Do you check freight invoices line by line, or just the total? Wrong weight bands, old fuel surcharges and duplicates add up. Compare every invoice with the contract before you pay. Link in bio.
 
-#logistika #daşıma #xərc #təchizatzənciri #freight #supplychain
+#freight #supplychain #logistics #business
 ```
 
 LinkedIn text:
@@ -457,12 +351,17 @@ One a working day is enough to stay ahead (the Gemini voice allows about 10 line
 
 | Date | Topic | Article to link |
 |---|---|---|
-| Mon 2027-01-04 | True stories 3: thousands of rubber ducks fall off a container ship in the Pacific (1992) and wash up around the world for years | `/insights/cost-to-serve/`, or the one that fits the lesson |
-| Thu 2027-01-07 | True stories 4: taking the legs off a table, and how flat packs changed furniture transport (IKEA) | `/insights/ftl-vs-ltl/` |
-| Mon 2027-01-11 | True stories 5: a small fire in a chip factory (2000), and why one phone maker recovered and the other did not (Nokia and Ericsson) | `/insights/safety-stock/` |
-| Thu 2027-01-14 | True stories 6: Target in Canada, empty shelves and full warehouses because of wrong data (2013 to 2015) | `/insights/automated-reporting/` |
-| Fri 2027-01-15 | Knowledge: logistics emissions, how to count CO2 per shipment (tonne-km × emission factor), and why mode and load factor matter most | `/insights/logistics-emissions/` |
+| Sun 2027-01-03 | True stories 4: taking the legs off a table, and how flat packs changed furniture transport (IKEA) | `/insights/ftl-vs-ltl/` |
+| Mon 2027-01-04 | True stories 5: a small fire in a chip factory (2000), and why one phone maker recovered and the other did not (Nokia and Ericsson) | `/insights/safety-stock/` |
+| Wed 2027-01-06 | True stories 6: Target in Canada, empty shelves and full warehouses because of wrong data (2013 to 2015) | `/insights/automated-reporting/` |
+| Fri 2027-01-08 | True stories 7: Hershey could not deliver its Halloween sweets after a new computer system (1999) | `/insights/logistics-dashboards/` or the closest |
+| Sun 2027-01-10 | True stories 8: the "Yellow Fleet", ships trapped in the Suez Canal for eight years (1967 to 1975) | `/insights/middle-corridor/` or the closest |
+| Mon 2027-01-11 | True stories 9: McDonald's Japan flew in French fries by plane | `/insights/safety-stock/` |
+| Wed 2027-01-13 | True stories 10: Malcom McLean and the steel box that made shipping cheap (1956) | `/insights/landed-cost/` |
+| Thu 2027-01-14 | Knowledge: logistics emissions, how to count CO2 per shipment (tonne-km × emission factor), and why mode and load factor matter most | `/insights/logistics-emissions/` |
+| Fri 2027-01-15 | True stories 11: the lunchbox carriers of Mumbai and their colour codes | `/insights/otif/` or the closest |
+| Sun 2027-01-17 | True stories 12: the FedEx founder and the blackjack table | `/insights/cost-to-serve/` |
 
-Every story: check the facts in at least two reliable reports before writing, and see "True stories" in `../BRAND.md`. If a story does not hold up, replace it.
+Every story: check the facts in at least two reliable reports before writing, and see "True stories" in `../BRAND.md`. If a story does not hold up, replace it. Check that the article exists before linking it.
 
 No posts on Thursday 31 December or Friday 1 January (New Year and World Azerbaijanis Solidarity Day).

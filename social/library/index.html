@@ -29,7 +29,7 @@ main{max-width:1000px;margin:0 auto;padding:0 16px 40px;display:grid;gap:22px}
 </style>
 <header>
   <h1>Meridel video library</h1>
-  <p>Every explainer video, newest first: the Azerbaijani Reel for Instagram and the English version for LinkedIn, each with its caption ready to copy.</p>
+  <p>Every explainer video, newest first: the Azerbaijani Reel for Instagram and the English version for the English Instagram and LinkedIn, each with its caption ready to copy.</p>
   <nav id="jump"></nav>
 </header>
 
@@ -74,11 +74,11 @@ main{max-width:1000px;margin:0 auto;padding:0 16px 40px;display:grid;gap:22px}
           <figcaption><b>Instagram Reel</b>, Azerbaijani, ${v.azs} s</figcaption>
           <button class="dl" data-file="${esc(v.azFile)}" data-name="${esc(v.azName)}" hidden>Download</button></figure>
         <figure><video controls playsinline preload="metadata" src="${esc(v.enFile)}#t=0.5"></video>
-          <figcaption><b>LinkedIn video</b>, English, ${v.ens} s</figcaption>
+          <figcaption><b>Instagram and LinkedIn</b>, English, ${v.ens} s</figcaption>
           <button class="dl" data-file="${esc(v.enFile)}" data-name="${esc(v.enName)}" hidden>Download</button></figure>
       </div>
       ${v.note ? `<p class="note">${esc(v.note)}</p>` : ''}
-      <div class="caps">${capBox('Instagram caption', v.ig, v.id + '-ig')}${capBox('LinkedIn text', v.li, v.id + '-li')}</div>
+      <div class="caps">${capBox('Instagram caption, Azerbaijani', v.ig, v.id + '-ig')}${v.igen ? capBox('Instagram caption, English', v.igen, v.id + '-igen') : ''}${capBox('LinkedIn text', v.li, v.id + '-li')}</div>
     </section>`;
   };
   let data = [];

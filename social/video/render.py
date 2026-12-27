@@ -36,8 +36,12 @@ MAX_PAUSE = None # with --trim: longest pause kept inside a clip (None keeps the
 TEMPO = 1.0      # with --trim: speed of the voice
 
 
+# Software 3D for the pages that use three.js
+GL = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
+
+
 def open_page(p, page_path):
-    browser = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--allow-file-access-from-files'])
+    browser = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--allow-file-access-from-files'] + GL)
     page = browser.new_page(viewport={'width': W, 'height': H}, device_scale_factor=1)
     page.goto(Path(page_path).resolve().as_uri())
     page.evaluate('document.fonts.ready.then(() => 1)')

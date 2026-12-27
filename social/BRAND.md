@@ -91,48 +91,50 @@ Tural's standard for every new video (8 and 9 December 2026), as in `video/ftl-l
 - Vertical 1080 × 1920. Make both versions of every video: English for LinkedIn, Azerbaijani for Instagram (as a Reel) and WhatsApp.
 - As long as the topic needs, usually 30 to 60 seconds. There is no 30-second limit, and the voice is not sped up.
 - Always a spoken voice-over, with a calm instrumental track quietly underneath (`add_music.py --under-voice`; `elegant.mp3` is the track for the illustrated videos from 21 December 2026: Tural chose this lighter corporate track, kept well under the voice).
-- English voice: Azure `en-US-AndrewMultilingualNeural` at rate +12%. Azerbaijani voice: Google Gemini `gemini:Charon`, with the style line in `voice/xidmet-xerci-30.txt`. Never Azure's Babek for Azerbaijani: Tural found its pronunciation and intonation poor.
-- The Gemini key is free and allows about 10 speech requests a day (one per paragraph), so keep a script to about 5 paragraphs and make one Azerbaijani voice a day. The limit resets at midnight Pacific time (09:00 Warsaw).
+- English voice: Azure `en-US-AndrewMultilingualNeural` at rate +12%, if the key works: since 27 December 2026 Azure answers 401 (key refused), so English uses `gemini:Charon` with an English style line until Tural renews it. Azerbaijani voice: Google Gemini `gemini:Charon`, with the style line in `voice/xidmet-xerci-30.txt`. Never Azure's Babek for Azerbaijani: Tural found its pronunciation and intonation poor.
+- The Gemini key is free and allows about 10 speech requests a day (one per paragraph), so keep a script to about 5 paragraphs and make one video a day (4 or 5 lines in each language). The limit resets at midnight Pacific time (09:00 Warsaw).
 - Look: light and illustrated, not dark navy. Ivory paper, navy ink, gold for "yours", sky and grey-blue for shared or other companies, madder for cost; cartoon people, trucks and pallets drawn in the page; the series label at the top ("Supply chain explained" / "Təchizat zənciri sadə dillə").
 - Teach, don't only sell: explain one supply chain idea simply (FTL and LTL, ABC-XYZ, safety stock, reorder point, OTIF, Incoterms, cross-docking), with a worked example. The Azerbaijani audience comes first.
 - Write the script first, one paragraph per scene, numbers as words. Time the page to the voice with `video/time_to_voice.py` (see `README.md`), so words, rows and figures appear when the voice says them.
 - Label example figures as examples, on screen and in the caption. In the Azerbaijani version, use manat (AZN).
-- Every video comes with its captions: Instagram (Azerbaijani first, "—", then English) and LinkedIn (English), as below.
+- Every video comes with three texts: Azerbaijani Instagram, English Instagram and LinkedIn, as below.
 - Every video also goes on the website: the matching article in `src/content/insights/en/` and `az/` (a new article if there is none) gets a 720p copy and a poster in `public/videos/` through its `video` field.
 
-### True stories (Mondays and Thursdays)
+### True stories (Monday, Wednesday, Friday, Sunday)
 
-Tural's decision, 23 December 2026: the explainers teach, but followers come for something different, so every Monday and Thursday has a true story ("True stories" / "Olmuş hadisə"). Tural saw the first one, liked it, and asked for two a week. First one: `video/kfc-chicken-en.html`, built by `video/story/build_kfc.py` from `video/story/template.html`. For a new story copy `video/story/build_ever.py` and write new drawings in a file like `ever_shots.js`; the shell is `video/story/base.html`.
+Tural's decisions: 23 December 2026, the explainers teach but followers come for something different; 27 December, four stories a week, because the first one (KFC) brought about 2,000 views on Instagram and new followers, and "more cool, 2D or 3D". Series name: "True stories" / "Olmuş hadisə".
 
-- Look: the opposite of the explainers. Night, neon red and fryer amber, full-colour screens, Anton in big sizes, hard cuts every 2 to 4 seconds, a caption for every line so it works without sound. The hook is on screen in the first frame.
+- 3D is the look from story 3 on: `video/story3d/` (`kit.js` has the toys, sea, ship, container, globe, beach, studio and light; `base3d.html` is the shell; copy `build_ducks.py` and write new shots like `ducks_shots.js`). It is drawn with three.js, about half a second a frame here, so a video takes 15 to 25 minutes to render: run it in the background. The 2D stories are in `video/story/` (`build_ever.py`, `ever_shots.js`, `base.html`); use 2D shots where 3D adds nothing.
+- Look: cinematic, saturated, full-colour screens, Anton in big sizes, hard cuts every 2 to 4 seconds, a caption for every line so it works without sound. The hook is on screen in the first frame.
 - Shape: what happened (hook), why, how bad it got (with one funny true detail), what we take from it, then a question to the viewer and "follow for the next true story".
 - Only real, well-documented events. Check every date and number against at least two reliable reports and list them at the top of the voice script. Naming the well-known company in the story is fine; leave out logistics providers' names. Never clients, employers or partners. Neutral and good-humoured, never mocking.
 - Draw no real logos, mascots, packaging or adverts.
-- Voice: same voices. The Azerbaijani style line is the storyteller one in `voice/kfc-chicken-az.txt`. Only 4 paragraphs go to Gemini; the closing "Meridel Advisory." is copied from an earlier video.
-- Check with `video/story/check.py`; after render.py, mix quiet sound effects with `video/story/sfx.py`, then `add_music.py --under-voice` with `digital.mp3`.
+- Voice: the storyteller style lines in `voice/rubber-ducks-az.txt` and `-en.txt`, both `gemini:Charon`. Only 4 paragraphs a language go to Gemini; the closing "Meridel Advisory." is copied from an earlier video.
+- Check with `video/story/check.py` (one small sheet per language); after render.py, mix quiet sound effects with `video/story/sfx.py`, then `add_music.py --under-voice` with `digital.mp3`.
 
 ## Captions
 
-**Instagram:** Azerbaijani text first, then a line with "—", then a short English version. 3 to 6 hashtags, for example `#logistika #təchizatzənciri #anbar #supplychain #logistics`. Links aren't clickable in captions, so say "link bioda" / "link in bio".
+**Instagram, two accounts:** the Azerbaijani account gets an Azerbaijani caption only, the English account an English one (from 27 December 2026; before that one caption held both languages). 3 to 6 hashtags each, for example `#logistika #təchizatzənciri #anbar` and `#supplychain #logistics #business`. Links aren't clickable in captions, so say "link bioda" / "link in bio".
 
 **LinkedIn (company page):** English, 120 to 220 words. The first line has to make people stop scrolling. Use short paragraphs and one concrete example. Link the matching article and add 3 or 4 hashtags (`#SupplyChain #Logistics #Inventory #MiddleCorridor`).
 
 Suggested times (Baku time; Dubai is the same time zone, UTC+4):
 
-The weekly schedule (Tural's decision, 23 December 2026), every slot at 09:30:
+The weekly schedule (Tural's decision, 27 December 2026), every slot at 09:30:
 
-| Day | Instagram (Tural posts) | LinkedIn company page |
-|---|---|---|
-| Monday | Reel: "True stories" (Azerbaijani) | "True stories" video (English) |
-| Tuesday | Picture post (Azerbaijani, English underneath) | Picture post (English), posted by the "Meridel LinkedIn posting" task through Typefully |
-| Wednesday | Reel: knowledge video (Azerbaijani) | Knowledge video (English) |
-| Thursday | Reel: "True stories" (Azerbaijani) | "True stories" video (English) |
-| Friday | Reel: knowledge video (Azerbaijani) | Knowledge video (English) |
+| Day | Azerbaijani Instagram | English Instagram | LinkedIn company page |
+|---|---|---|---|
+| Monday | True story, Reel | True story, Reel | True story (English) |
+| Tuesday | Knowledge video, Reel | Knowledge video, Reel | Knowledge video (English) |
+| Wednesday | True story, Reel | True story, Reel | True story (English) |
+| Thursday | Knowledge video, Reel | Knowledge video, Reel | Knowledge video (English) |
+| Friday | True story, Reel | True story, Reel | True story (English) |
+| Saturday | nothing | nothing | nothing |
+| Sunday | True story, Reel | True story, Reel | True story (English) |
 
-- Four videos a week: two true stories (Monday, Thursday) and two knowledge videos (Wednesday, Friday; one of them a data video every other week). Finished videos and their captions wait in `videos/` (see `videos/QUEUE.md`); make each one at least a few days before its date.
-- One picture post a week, on Tuesday. English videos and pictures go to LinkedIn through Typefully; its free plan allows 10 posts a month, and when they are used up Tural posts the rest himself (his decision, 23 December 2026).
+- Tural posts both Instagram accounts himself (the English one is new, 27 December 2026). LinkedIn goes out through Typefully; its free plan allows 10 posts a month, and when they are used up Tural posts the rest himself (his decision, 23 December 2026).
+- No picture days any more. One knowledge video every other week is a data video. Finished videos and their captions wait in `videos/` (see `videos/QUEUE.md`).
 - No stories for now (Tural, 9 December 2026: not worth it until there are more followers).
-- A week's picture posts and videos are on different topics.
 - No posts on public holidays in Azerbaijan (31 December and 1 January, Novruz, Ramadan and Gurban holidays).
 
 ## Outreach emails
