@@ -1,0 +1,20 @@
+# Voiceover for social/video/rubber-ducks-en.html (English): "True stories" series, story 3, first one in 3D
+# One paragraph per scene, separated by a blank line. Write numbers as words.
+# Sources: 10 January 1992, storm in the North Pacific, twelve containers overboard, one with 28,800 bath toys (ducks, beavers, turtles, frogs), no holes
+# (Wikipedia citing The National and Harper's; NPR 29 March 2011); first finds at Sitka, Alaska, November 1992, used to study currents (Earth Learning Idea PDF; NPR);
+# 1,478 containers lost at sea in 2025 (World Shipping Council, Containers Lost at Sea Report 2026). Carrier liability is limited (Hague-Visby Rules).
+# Not claimed, because it is disputed: that the ducks reached Britain.
+# voice: en-US-AndrewMultilingualNeural
+# lang: en-US
+# rate: +12%
+# pitch: 0%
+
+In January nineteen ninety-two, a storm in the Pacific threw twelve containers off a ship. One of them was full of bath toys. Twenty-eight thousand, eight hundred ducks, turtles, frogs and beavers.
+
+The container opened, but the toys did not sink. They had no holes, so they just floated away. Ten months later, the first ones landed on a beach in Alaska.
+
+Scientists loved it. They used the toys to study how ocean currents move. And for years, people kept finding them on beaches.
+
+It still happens. In twenty twenty-five, almost one thousand five hundred containers fell into the sea. And the carrier pays only a limited amount, if anything. So before you ship, ask one question. Who insures the cargo, you or your supplier?
+
+Meridel Advisory.
