@@ -18,11 +18,16 @@ export const FOUNDER = 'Tural Bayramli';
 export const LINKEDIN = 'https://www.linkedin.com/in/turalbayramli/';
 /** Meridel Advisory's company pages. */
 export const COMPANY_LINKEDIN = 'https://www.linkedin.com/company/145515249/';
+/** Two Instagram accounts: Azerbaijani posts, and English posts. */
 export const INSTAGRAM = 'https://www.instagram.com/merideladvisory/';
-export const SOCIAL = [
+export const INSTAGRAM_EN = 'https://www.instagram.com/merideladvisory.en/';
+/** The links to show on a page: Azerbaijani pages get the Azerbaijani Instagram, the others the English one. */
+export const social = (lang: Lang) => [
   { name: 'LinkedIn', href: COMPANY_LINKEDIN },
-  { name: 'Instagram', href: INSTAGRAM },
+  { name: 'Instagram', href: lang === 'az' ? INSTAGRAM : INSTAGRAM_EN },
 ];
+/** Every company account, for search engines. */
+export const ACCOUNTS = [COMPANY_LINKEDIN, INSTAGRAM, INSTAGRAM_EN];
 
 /** Build a URL for a language-neutral path such as "/services". */
 export function localePath(lang: Lang, path = '/'): string {

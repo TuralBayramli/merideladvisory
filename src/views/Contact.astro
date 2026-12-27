@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { t, EMAIL, LINKEDIN, SOCIAL, type Lang } from '../i18n/ui';
+import { t, EMAIL, LINKEDIN, social, type Lang } from '../i18n/ui';
 import { x } from '../i18n/extra';
 
 interface Props {
@@ -38,7 +38,7 @@ const S = x(lang).social;
         <p>{S.text}</p>
         <ul class="social">
           {
-            SOCIAL.map((s) => (
+            social(lang).map((s) => (
               <li>
                 <a href={s.href} rel="noopener" target="_blank">
                   {s.name}

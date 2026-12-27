@@ -115,7 +115,7 @@ Tural's decisions: 23 December 2026, the explainers teach but followers come for
 
 ## Captions
 
-**Instagram, two accounts:** the Azerbaijani account gets an Azerbaijani caption only, the English account an English one (from 27 December 2026; before that one caption held both languages). 3 to 6 hashtags each, for example `#logistika #təchizatzənciri #anbar` and `#supplychain #logistics #business`. Links aren't clickable in captions, so say "link bioda" / "link in bio".
+**Instagram, two accounts:** the Azerbaijani account (@merideladvisory) gets an Azerbaijani caption only, the English account (@merideladvisory.en) an English one (from 27 December 2026; before that one caption held both languages). 3 to 6 hashtags each, for example `#logistika #təchizatzənciri #anbar` and `#supplychain #logistics #business`. Links aren't clickable in captions, so say "link bioda" / "link in bio".
 
 **LinkedIn (company page):** English, 120 to 220 words. The first line has to make people stop scrolling. Use short paragraphs and one concrete example. Link the matching article and add 3 or 4 hashtags (`#SupplyChain #Logistics #Inventory #MiddleCorridor`).
 

@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import ChatWidget from '../components/ChatWidget.astro';
-import { t, localePath, type Lang, EMAIL, SOCIAL, languages, langList, pageExists, contentLang } from '../i18n/ui';
+import { t, localePath, type Lang, EMAIL, social, ACCOUNTS, languages, langList, pageExists, contentLang } from '../i18n/ui';
 import { x } from '../i18n/extra';
 import { TOPICS, topic, topicPath } from '../i18n/topics';
 import { getArticles } from '../i18n/insights';
@@ -72,7 +72,7 @@ const org = {
   url: site.origin + '/',
   logo: new URL('/brand/meridel-profile-1080.png', site).href,
   email: EMAIL,
-  sameAs: SOCIAL.map((s) => s.href),
+  sameAs: ACCOUNTS,
   description: d.home.description,
   areaServed: [
     { '@type': 'Country', name: 'Azerbaijan' },
@@ -332,7 +332,7 @@ const ld = [org, ...jsonLd];
           <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
           <ul class="social drawer-social">
             {
-              SOCIAL.map((s) => (
+              social(lang).map((s) => (
                 <li>
                   <a href={s.href} rel="noopener" target="_blank">
                     {s.name}
@@ -368,7 +368,7 @@ const ld = [org, ...jsonLd];
           <p class="follow-title">{X.social.title}</p>
           <ul class="social">
             {
-              SOCIAL.map((s) => (
+              social(lang).map((s) => (
                 <li>
                   <a href={s.href} rel="noopener me" target="_blank">
                     {s.name}
