@@ -99,6 +99,7 @@ Tural's standard for every new video (8 and 9 December 2026), as in `video/ftl-l
 - Label example figures as examples, on screen and in the caption. In the Azerbaijani version, use manat (AZN).
 - Every video comes with three texts: Azerbaijani Instagram, English Instagram and LinkedIn, as below.
 - Every video also goes on the website: the matching article in `src/content/insights/en/` and `az/` (a new article if there is none) gets a 720p copy and a poster in `public/videos/` through its `video` field.
+- After each new video, update the notes of Tural's private team room page (artifact 19744851-e570-4ea2-8dbc-fa1816b2b294): db_get then db_write `reports/video` (finished videos with dates, next topics) and `reports/insta` (this week's videos), with today's date in `updated`. Its `decisions` collection holds tasks from his meetings there: start them only when he writes "do the team decisions" in the main chat.
 
 ### True stories (Monday, Wednesday, Friday, Sunday)
 
