@@ -2,6 +2,10 @@
 
 Before making anything, read [`BRAND.md`](BRAND.md) (voice, audiences, rules, formats) and [`CONTENT-LOG.md`](CONTENT-LOG.md) (what is already published). Add every new post to the log.
 
+## Working with less output
+
+Run `sh social/setup-rtk.sh` once in a new workspace, then use `rtk` for `git log`, `ls`, `gh run list` and script outlines. Read long files in parts, and check one small contact sheet per video.
+
 ## Videos
 
 Vertical (1080×1920) animated videos for Instagram Reels and LinkedIn, in the site's colours and fonts. Nothing in this folder is part of the website.
