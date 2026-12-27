@@ -4,10 +4,9 @@
 # (Wikipedia citing The National and Harper's; NPR 29 March 2011); first finds at Sitka, Alaska, November 1992, used to study currents (Earth Learning Idea PDF; NPR);
 # 1,478 containers lost at sea in 2025 (World Shipping Council, Containers Lost at Sea Report 2026). Carrier liability is limited (Hague-Visby Rules).
 # Not claimed, because it is disputed: that the ducks reached Britain.
-# voice: en-US-AndrewMultilingualNeural
+# voice: gemini:Charon
 # lang: en-US
-# rate: +12%
-# pitch: 0%
+# style: Read this aloud in American English, like a storyteller in a short true-crime documentary: lively, a little dramatic, warm humour, brisk pace, clear pronunciation
 
 In January nineteen ninety-two, a storm in the Pacific threw twelve containers off a ship. One of them was full of bath toys. Twenty-eight thousand, eight hundred ducks, turtles, frogs and beavers.
 
@@ -16,5 +15,3 @@ The container opened, but the toys did not sink. They had no holes, so they just
 Scientists loved it. They used the toys to study how ocean currents move. And for years, people kept finding them on beaches.
 
 It still happens. In twenty twenty-five, almost one thousand five hundred containers fell into the sea. And the carrier pays only a limited amount, if anything. So before you ship, ask one question. Who insures the cargo, you or your supplier?
-
-Meridel Advisory.
