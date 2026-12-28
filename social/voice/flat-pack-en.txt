@@ -1,0 +1,17 @@
+# Voiceover for social/video/flat-pack-en.html (English): "True stories" series, story 4, in 3D
+# One paragraph per scene, separated by a blank line. Write numbers as words.
+# Sources: Gillis Lundgren, a table for a catalogue photo shoot, his car, "Why not take off the legs?" (ikea.com, The story of IKEA flatpacks; Fast Company 2016; Guinness World Records, First flatpack furniture);
+# IKEA did not invent flat packs, tables were often damaged in transport, flat boxes stack (IKEA Museum, Flatpacks); "we hate air" (The Hustle; Ernest Packaging);
+# Ektorp sofa, 2010: package 50% smaller, 7,477 fewer trucks a year, EUR 349 to 299, about 14% (IKEA Group Yearly Summary FY11; The Hustle).
+# Reports give 1956 or 1959 for the table, so the video says "the nineteen fifties".
+# voice: gemini:Charon
+# lang: en-US
+# style: Read this aloud in American English, like a storyteller in a short true-crime documentary: lively, a little dramatic, warm humour, brisk pace, clear pronunciation
+
+Sweden, the nineteen fifties. A man from a small furniture company had to take a table to a photo studio. But the table did not fit in his car. So he had a simple idea. Why not take off the legs?
+
+The company was IKEA. It did not invent the flat pack, but it understood the real problem. A table with its legs on is mostly air, and in a truck, you pay for that air too. Flat boxes stack, and fewer tables break on the way. At IKEA they even have a saying. We hate air.
+
+In twenty ten, they did it again, this time with a sofa. The new box was half the size. Seven thousand, four hundred and seventy-seven fewer trucks a year. And the price of the sofa fell by fourteen percent.
+
+So before you ask for a cheaper freight rate, look inside your own truck. A smaller box, or a better way to stack, can save more than a discount. What are you paying for, goods or air?
