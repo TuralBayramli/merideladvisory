@@ -116,3 +116,63 @@ export function stage({ top = '#1a2f6b', mid = '#4a62a8', low = '#0c1430', fog, 
   s.hemi = new THREE.HemisphereLight('#cfe0ff', '#3a2c20', amb); s.add(s.hemi);
   const c = new THREE.PerspectiveCamera(fov, 1080 / 1920, .1, 900); s.cam = c; s.look = (p, q) => { c.position.set(...p); c.lookAt(...q); }; s.show = () => renderer.render(s, c); return s;
 }
+
+// ---- Added for the flat pack story: many copies of any parts, a table, a small car, a person, a truck, cartons, a sofa, a balloon ----
+const at = (g, x, y, z, rx = 0, ry = 0, rz = 0) => { g = g.clone(); if (rx) g.rotateX(rx); if (rz) g.rotateZ(rz); if (ry) g.rotateY(ry); return g.translate(x, y, z); };
+const rbox = (w, h, d, r = .08) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.01, h / 2.01, d / 2.01));
+export const solid = (parts) => { const g = new THREE.Group(); parts.forEach(([geo, m]) => { const o = new THREE.Mesh(geo, m); o.castShadow = o.receiveShadow = !m.transparent; g.add(o); }); return g; };
+// parts: [[geometry, material], ...]; put(i, position, quaternion, scale)
+export function crowd(parts, n) {
+  const grp = new THREE.Group(), ms = parts.map(([g, m]) => { const o = new THREE.InstancedMesh(g, m, n); o.castShadow = o.receiveShadow = !m.transparent; o.frustumCulled = false; grp.add(o); return o; }), M = new THREE.Matrix4(), S = V(1, 1, 1);
+  grp.put = (i, p, q, s) => { if (typeof s === 'number') S.setScalar(s); else S.copy(s); M.compose(p, q, S); ms.forEach((m) => m.setMatrixAt(i, M)); };
+  grp.done = () => ms.forEach((m) => (m.instanceMatrix.needsUpdate = true)); return grp;
+}
+// Low table with a leaf-shaped top, 2.6 x 1.6, feet at y = 0, top at y = 1.25; legs are separate so they can come off
+const leaf = () => { const s = new THREE.Shape(); s.moveTo(-1.3, 0); s.bezierCurveTo(-1.3, .75, -.55, .88, .05, .8); s.bezierCurveTo(.75, .7, 1.1, .4, 1.32, 0); s.bezierCurveTo(1.1, -.42, .75, -.72, .05, -.8); s.bezierCurveTo(-.55, -.88, -1.3, -.75, -1.3, 0); return s; };
+export const LEGS = [[-.75, .42], [-.75, -.42], [.72, 0]];
+const topGeo = () => new THREE.ExtrudeGeometry(leaf(), { depth: .07, bevelEnabled: true, bevelSize: .035, bevelThickness: .035, bevelSegments: 3, curveSegments: 20 }).rotateX(-Math.PI / 2);
+const legGeo = () => new THREE.CylinderGeometry(.075, .045, 1.15, 14);
+export const WOOD = '#b5612a';
+export function tableParts(c = WOOD) { const m = mat(c, { roughness: .38 }), d = mat('#4a2412', { roughness: .4 }); return [[topGeo().translate(0, 1.17, 0), m], ...LEGS.map(([x, z]) => [at(legGeo(), x * 1.09, .585, z * 1.12, z * -.22, 0, x > 0 ? .13 : -.13), d])]; }
+export function table(c = WOOD) {
+  const g = new THREE.Group(), p = tableParts(c); g.top = new THREE.Mesh(p[0][0].clone().translate(0, -1.17, 0), p[0][1]); g.top.position.y = 1.17; g.add(g.top);
+  g.legs = LEGS.map(([x, z]) => { const o = new THREE.Mesh(legGeo(), p[1][1]); o.home = V(x * 1.09, .585, z * 1.12); o.homeR = [z * -.22, 0, x > 0 ? .13 : -.13]; o.position.copy(o.home); o.rotation.set(...o.homeR); g.add(o); return o; });
+  g.children.forEach((o) => (o.castShadow = o.receiveShadow = true)); return g;
+}
+// Small round car, front to +x, about 5.4 long; lid = the boot door at the back
+export function car(c = '#19b5a5') {
+  const g = new THREE.Group(), paint = mat(c, { roughness: .2, envMapIntensity: 1.1 }), cream = mat('#fff1d8', { roughness: .25 }), chrome = mat('#dfe5ea', { metalness: .8, roughness: .2 }), dark = mat('#141821', { roughness: .25 }), glass = mat('#20344f', { roughness: .08, envMapIntensity: 1.5 });
+  const add = (geo, m, x, y, z, p = g) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+  const ex = (pts, w, b) => { const s = new THREE.Shape(); s.moveTo(...pts[0]); pts.slice(1).forEach((q) => (q.length === 2 ? s.lineTo(...q) : s.bezierCurveTo(...q))); return new THREE.ExtrudeGeometry(s, { depth: w - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 5, curveSegments: 16 }).translate(0, 0, -(w - 2 * b) / 2); };
+  add(ex([[-2.4, .55], [-2.4, 1.35], [-2.3, 1.5, -2.1, 1.5, -1.9, 1.5], [1.2, 1.5], [1.9, 1.5, 2.4, 1.25, 2.45, .95], [2.45, .55]], 2.3, .2), paint, 0, 0, 0);
+  add(ex([[-1.85, 1.5], [-1.85, 2.2], [-1.8, 2.5, -1.6, 2.6, -1.2, 2.62], [-.1, 2.62], [.4, 2.6, .6, 2.4, 1.05, 1.5]], 1.95, .16), cream, 0, 0, 0);
+  add(ex([[-1.45, 1.72], [-1.45, 2.32], [-1.35, 2.42, -1.3, 2.42, -1.2, 2.42], [-.62, 2.42], [-.62, 1.72]], 2.02, .05), glass, 0, 0, 0); add(ex([[-.42, 1.72], [-.42, 2.42], [-.1, 2.42], [.2, 2.4, .35, 2.2, .62, 1.72]], 2.02, .05), glass, 0, 0, 0);
+  const ws = add(rbox(.06, .92, 1.6, .03), glass, .98, 2.12, 0); ws.rotation.z = .5;
+  g.wheels = [[-1.5, 1], [-1.5, -1], [1.5, 1], [1.5, -1]].map(([x, z]) => { const w = new THREE.Group(); w.position.set(x, .55, z); g.add(w); add(new THREE.TorusGeometry(.4, .16, 12, 28), dark, 0, 0, 0, w); const h = add(new THREE.CylinderGeometry(.33, .33, .14, 24), chrome, 0, 0, 0, w); h.rotation.x = Math.PI / 2; const f = add(new THREE.SphereGeometry(.72, 24, 14, 0, 6.2832, 0, Math.PI / 2), paint, x, .62, z * .9); f.scale.set(1.1, .95, .5); return w; });
+  for (const z of [-.72, .72]) { const l = add(new THREE.SphereGeometry(.24, 20, 14), mat('#fff6cf', { emissive: '#ffdf8a', emissiveIntensity: .5 }), 2.5, 1.2, z); l.scale.x = .6; add(new THREE.TorusGeometry(.24, .04, 8, 24), chrome, 2.52, 1.2, z).rotation.y = Math.PI / 2; add(new THREE.SphereGeometry(.13, 14, 10), mat('#ff3d2e'), -2.62, 1.1, z * 1.2); }
+  for (const x of [-2.72, 2.75]) add(rbox(.16, .18, 2.3, .08), chrome, x, .62, 0);
+  add(rbox(.1, .95, 1.5, .05), dark, -2.58, 1.12, 0); add(rbox(.8, .06, 1.5, .03), dark, -1.9, 1.62, 0);
+  g.lid = new THREE.Group(); g.lid.position.set(-1.95, 2.45, 0); g.add(g.lid); add(rbox(.1, 1.35, 1.7, .05), paint, -.05, -.65, 0, g.lid); g.lid.rotation.z = -2.0; return g;
+}
+// A person, about 3 tall, facing +x. arms[i].rotation.z: 0 hangs down, 1.57 points forward
+export function person({ top = '#ff7a1a', legs = '#22335f', skin = '#f3bd92', hair = '#6b3a1d' } = {}) {
+  const g = new THREE.Group(), add = (geo, m, x, y, z, p = g) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; }, cap = (r, l) => new THREE.CapsuleGeometry(r, l, 8, 18), sk = mat(skin, { roughness: .5 }), tm = mat(top, { roughness: .6 }), hm = mat(hair, { roughness: .6 }), ink = mat('#1a1210', { roughness: .15 });
+  g.leg = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(0, 1.15, .2 * s); g.add(p); add(cap(.17, .75), mat(legs, { roughness: .6 }), 0, -.5, 0, p); const sh = add(new THREE.SphereGeometry(.2, 16, 12), ink, .09, -1.02, 0, p); sh.scale.set(1.35, .62, .85); return p; });
+  g.body = new THREE.Group(); g.body.position.y = 1.15; g.add(g.body); add(cap(.38, .55), tm, 0, .45, 0, g.body).scale.set(.85, 1, 1);
+  g.arms = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(0, .85, .44 * s); g.body.add(p); add(cap(.12, .6), tm, 0, -.36, 0, p); add(new THREE.SphereGeometry(.145, 14, 10), sk, 0, -.8, 0, p); return p; });
+  g.head = new THREE.Group(); g.head.position.y = 1.5; g.body.add(g.head); add(new THREE.SphereGeometry(.42, 28, 20), sk, 0, 0, 0, g.head); const h = add(new THREE.SphereGeometry(.45, 28, 16, 0, 6.2832, 0, 1.45), hm, -.05, .04, 0, g.head); h.rotation.z = .42; add(new THREE.SphereGeometry(.08, 12, 10), sk, .43, -.04, 0, g.head);
+  for (const s of [-1, 1]) { add(new THREE.SphereGeometry(.055, 12, 10), ink, .385, .08, .15 * s, g.head); add(rbox(.04, .035, .16, .015), hm, .4, .2, .16 * s, g.head); }
+  g.mouth = add(new THREE.TorusGeometry(.1, .022, 8, 18, Math.PI), ink, .385, -.14, 0, g.head); g.mouth.rotation.set(0, Math.PI / 2, 0); g.smile = (k) => { g.mouth.rotation.x = k > 0 ? Math.PI : 0; g.mouth.position.y = k > 0 ? -.13 : -.2; }; g.smile(1); return g;
+}
+// Truck, front to +x: trailer inside x -7..5, y 1.3..5.5, z -1.9..1.9. open: the near side and roof are glass
+export function truckParts({ cab = '#ff3d2e', box = '#fff3dc', open = false } = {}) {
+  const cm = mat(cab, { roughness: .22 }), bm = mat(box, { roughness: .5 }), dk = mat('#1b2030', { roughness: .5 }), gl = mat('#17263f', { roughness: .08 }), wh = mat('#c9ced8', { metalness: .5 }), P = [[at(rbox(12.2, .3, 4, .06), -1, 1.15, 0), dk], [at(rbox(2.6, 3, 3.6, .35), 6.9, 2.5, 0), cm], [at(rbox(2.9, .7, 3.7, .15), 6.95, 1.05, 0), dk], [at(rbox(.12, 1.1, 3.1, .05), 8.2, 3.05, 0), gl], [at(rbox(1.1, 1, 3.66, .05), 7.2, 3.05, 0), gl], [at(rbox(1.8, .8, 3.2, .3), 6.5, 4.3, 0), cm]];
+  if (open) P.push([at(rbox(12.2, 4.3, .12, .04), -1, 3.45, -1.95), bm], [at(rbox(.12, 4.3, 4, .04), 5.05, 3.45, 0), bm], ...[[-7.05, 1.95], [5.05, 1.95], [-7.05, -1.95]].map(([x, z]) => [at(rbox(.16, 4.4, .16, .04), x, 3.45, z), cm]), [at(rbox(12.2, .16, .16, .04), -1, 5.6, 1.95), cm], [at(rbox(12.2, .16, .16, .04), -1, 5.6, -1.95), cm], [at(rbox(.16, .16, 4, .04), -7.05, 5.6, 0), cm]);
+  else P.push([at(rbox(12.2, 4.3, 4, .12), -1, 3.45, 0), bm]);
+  for (const x of [-5.6, -4, -2.4, 6.9]) for (const z of [-1.6, 1.6]) P.push([at(new THREE.CylinderGeometry(.72, .72, .55, 24), x, .72, z, Math.PI / 2), dk], [at(new THREE.CylinderGeometry(.36, .36, .6, 18), x, .72, z, Math.PI / 2), wh]);
+  return P;
+}
+// A flat carton w x h x d with a strip of tape
+export const cartonParts = (w = 2.8, h = .34, d = 1.8, c = '#c98f4e') => [[rbox(w, h, d, .03), mat(c, { roughness: .75 })], [rbox(w + .012, h + .012, .2, .02), mat('#ecd2a0', { roughness: .4 })]];
+export function sofa(c = '#ff5a4a') { const m = mat(c, { roughness: .75, envMapIntensity: .4 }), l = mat(new THREE.Color(c).lerp(new THREE.Color('#fff'), .16), { roughness: .8, envMapIntensity: .4 }); return solid([[at(rbox(4.6, .75, 1.9, .16), 0, .6, 0), m], [at(rbox(4.4, 1.5, .6, .26), 0, 1.35, -.78), m], ...[-1, 1].map((s) => [at(rbox(.62, 1.35, 2, .28), 2.25 * s, .95, 0), m]), ...[-1, 1].map((s) => [at(rbox(1.92, .42, 1.45, .18), .97 * s, 1.12, .18), l]), ...[-1, 1].map((s) => [at(rbox(1.86, 1.05, .42, .2), .96 * s, 1.75, -.38, -.18), l]), ...[[-2, .7], [2, .7], [-2, -.7], [2, -.7]].map(([x, z]) => [at(new THREE.CylinderGeometry(.09, .07, .3, 12), x, .12, z), mat('#4a2412')])]); }
+export function balloon(c = '#ff3d2e') { const p = []; for (let i = 0; i <= 28; i++) { const a = i / 28 * Math.PI, r = Math.sin(a) * (1 - .16 * (1 - Math.cos(a)) * .5); p.push(new THREE.Vector2(Math.max(.0001, r), Math.cos(a) * 1.18)); } const g = solid([[new THREE.LatheGeometry(p.reverse(), 48), mat(c, { roughness: .12, envMapIntensity: 1.3, side: THREE.DoubleSide })], [at(new THREE.ConeGeometry(.12, .18, 14), 0, -1.24, 0), mat(c)], [at(new THREE.CylinderGeometry(.012, .012, 2.6, 6), 0, -2.6, 0), mat('#fff3dc')]]); return g; }

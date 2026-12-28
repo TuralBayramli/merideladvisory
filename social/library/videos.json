@@ -42,6 +42,20 @@
   "igen": "A $10 product can really cost $15 once freight, duty, fees and storage are added. Compare suppliers on landed cost, not on price.\n\n#landedcost #supplychain #logistics #business"
  },
  {
+  "id": "flat-pack",
+  "date": "2027-01-03",
+  "title": "The table that lost its legs",
+  "azs": 69,
+  "ens": 73,
+  "ig": "Masa avtomobilə sığmadı. Ayaqlarını çıxardılar. 🪑\n\nİsveç, 1950-ci illər. Kiçik bir mebel şirkətinin işçisi masanı foto studiyasına aparmalı idi. Şirkətin adı IKEA idi. Yastı qablaşdırmanı o icad etməyib, amma əsas problemi gördü: ayaqları üstündə olan masanın tutduğu yerin çoxu havadır.\n\n2010-cu ildə eyni üsulu divanda sınadılar: qutu iki dəfə kiçildi, ildə 7 477 yük maşını az yola çıxdı, qiymət 349 avrodan 299 avroya düşdü.\n\nNəticə: endirim istəməzdən əvvəl öz yük maşınınızın içinə baxın.\n\nSizin yük maşınınızın neçə faizi havadır? Şərhdə yazın 👇\nHər həftə 4 yeni hadisə. İzləyin.\n\n#logistika #təchizatzənciri #biznes #qablaşdırma #IKEA",
+  "igen": "The table did not fit in the car. So they took off its legs. 🪑\n\nSweden, the 1950s. A man from a small furniture company had to take a table to a photo studio. The company was IKEA. It did not invent the flat pack, but it saw the real problem: a table with its legs on is mostly air.\n\nIn 2010 they did it again with a sofa: half the box, 7,477 fewer trucks a year, and the price went from €349 to €299.\n\nThe lesson: before you ask for a cheaper rate, look inside your own truck.\n\nHow much of your truck is air? Tell us below 👇\nFour new true stories every week. Follow for the next one.\n\n#supplychain #logistics #packaging #business #truestory",
+  "li": "In the 1950s, a table did not fit in a small car. So a man took off its legs.\n\nHe worked for a small Swedish furniture company called IKEA, and the table had to get to a photo studio. IKEA did not invent the flat pack. But it understood what the problem really was: a table with its legs on is mostly air, and the truck charges for that air too.\n\nIn 2010 the company did it again with a sofa. The new package was half the size. By its own figures, that took 7,477 trucks a year off the road, and the price fell from €349 to €299.\n\nMany companies negotiate hard on the freight rate and never measure how full the truck is.\n\nThree things to check this week:\n- How much of the truck's space do your last ten loads really fill?\n- Which products travel in a box much bigger than the product?\n- Can your pallets be stacked, or does every one block the space above it?\n\nA discount lowers the price of each truck. A better box lowers the number of trucks.\n\nMore on paying for a full or a shared truck:\nhttps://merideladvisory.com/insights/ftl-vs-ltl/\n\nWhat are you paying for, goods or air?\n\n#SupplyChain #Logistics #Packaging #Freight",
+  "azFile": "videos/flat-pack-az.mp4",
+  "enFile": "videos/flat-pack-en.mp4",
+  "azName": "Meridel-The-table-that-lost-its-legs-AZ.mp4",
+  "enName": "Meridel-The-table-that-lost-its-legs-EN.mp4"
+ },
+ {
   "id": "rubber-ducks",
   "date": "2026-12-30",
   "title": "28,800 bath toys lost at sea",

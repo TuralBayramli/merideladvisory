@@ -183,6 +183,73 @@ Who insures your cargo, you or your supplier?
 #SupplyChain #Logistics #CargoInsurance #RiskManagement
 ```
 
+## Sun 2027-01-03: The table that lost its legs (IKEA flat packs)
+
+"True stories" / "Olmuş hadisə", story 4, in 3D (`../video/story3d/build_flat.py`). English 73 s, Azerbaijani 69 s. Sources are listed in `../voice/flat-pack-en.txt`.
+
+- Azerbaijani Instagram Reel: `2027-01-03-flat-pack-az.mp4`
+- English Instagram Reel and LinkedIn video: `2027-01-03-flat-pack-en.mp4`
+
+Instagram caption (Azerbaijani account):
+
+```
+Masa avtomobilə sığmadı. Ayaqlarını çıxardılar. 🪑
+
+İsveç, 1950-ci illər. Kiçik bir mebel şirkətinin işçisi masanı foto studiyasına aparmalı idi. Şirkətin adı IKEA idi. Yastı qablaşdırmanı o icad etməyib, amma əsas problemi gördü: ayaqları üstündə olan masanın tutduğu yerin çoxu havadır.
+
+2010-cu ildə eyni üsulu divanda sınadılar: qutu iki dəfə kiçildi, ildə 7 477 yük maşını az yola çıxdı, qiymət 349 avrodan 299 avroya düşdü.
+
+Nəticə: endirim istəməzdən əvvəl öz yük maşınınızın içinə baxın.
+
+Sizin yük maşınınızın neçə faizi havadır? Şərhdə yazın 👇
+Hər həftə 4 yeni hadisə. İzləyin.
+
+#logistika #təchizatzənciri #biznes #qablaşdırma #IKEA
+```
+
+English Instagram caption (English account):
+
+```
+The table did not fit in the car. So they took off its legs. 🪑
+
+Sweden, the 1950s. A man from a small furniture company had to take a table to a photo studio. The company was IKEA. It did not invent the flat pack, but it saw the real problem: a table with its legs on is mostly air.
+
+In 2010 they did it again with a sofa: half the box, 7,477 fewer trucks a year, and the price went from €349 to €299.
+
+The lesson: before you ask for a cheaper rate, look inside your own truck.
+
+How much of your truck is air? Tell us below 👇
+Four new true stories every week. Follow for the next one.
+
+#supplychain #logistics #packaging #business #truestory
+```
+
+LinkedIn text:
+
+```
+In the 1950s, a table did not fit in a small car. So a man took off its legs.
+
+He worked for a small Swedish furniture company called IKEA, and the table had to get to a photo studio. IKEA did not invent the flat pack. But it understood what the problem really was: a table with its legs on is mostly air, and the truck charges for that air too.
+
+In 2010 the company did it again with a sofa. The new package was half the size. By its own figures, that took 7,477 trucks a year off the road, and the price fell from €349 to €299.
+
+Many companies negotiate hard on the freight rate and never measure how full the truck is.
+
+Three things to check this week:
+- How much of the truck's space do your last ten loads really fill?
+- Which products travel in a box much bigger than the product?
+- Can your pallets be stacked, or does every one block the space above it?
+
+A discount lowers the price of each truck. A better box lowers the number of trucks.
+
+More on paying for a full or a shared truck:
+https://merideladvisory.com/insights/ftl-vs-ltl/
+
+What are you paying for, goods or air?
+
+#SupplyChain #Logistics #Packaging #Freight
+```
+
 ## Tue 2027-01-05: Landed cost
 
 - Instagram Reel: `2027-01-05-landed-cost-az.mp4` (52 s, Azerbaijani)
@@ -351,7 +418,6 @@ One a working day is enough to stay ahead (the Gemini voice allows about 10 line
 
 | Date | Topic | Article to link |
 |---|---|---|
-| Sun 2027-01-03 | True stories 4: taking the legs off a table, and how flat packs changed furniture transport (IKEA) | `/insights/ftl-vs-ltl/` |
 | Mon 2027-01-04 | True stories 5: a small fire in a chip factory (2000), and why one phone maker recovered and the other did not (Nokia and Ericsson) | `/insights/safety-stock/` |
 | Wed 2027-01-06 | True stories 6: Target in Canada, empty shelves and full warehouses because of wrong data (2013 to 2015) | `/insights/automated-reporting/` |
 | Fri 2027-01-08 | True stories 7: Hershey could not deliver its Halloween sweets after a new computer system (1999) | `/insights/logistics-dashboards/` or the closest |

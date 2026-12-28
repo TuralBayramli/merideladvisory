@@ -5,7 +5,7 @@ The steps for one run of the daily video job (09:20 Warsaw time, weekends includ
 ## Before you start
 
 1. If every slot of the next 8 days already has a finished video in `QUEUE.md`, stop without a message.
-2. Set up the workspace if it is new: clone `TuralBayramli/merideladvisory` (push access), then `npm ci`, `python3 social/video/build_fonts.py`, `sh social/setup-rtk.sh`. The library script works in `/home/claude/library`: if it is missing, create `/home/claude/library/videos` and copy `index.html` and `videos.json` from `social/library/` into `/home/claude/library`.
+2. Set up the workspace if it is new: clone `TuralBayramli/merideladvisory` (push access), then `npm ci`, `python3 social/video/build_fonts.py`, `sh social/setup-rtk.sh`. If Python has no `playwright`, install the version that `node -e "console.log(require('playwright/package.json').version)"` prints, with `pip install playwright==VERSION` (no browser download). The library script works in `/home/claude/library`: if it is missing, create `/home/claude/library/videos` and copy `index.html` and `videos.json` from `social/library/` into `/home/claude/library`.
 3. Read "Videos" and "True stories" in `social/BRAND.md`, and nothing else that isn't needed. Keep output short.
 4. The topic is the first row of "Still to make" in `QUEUE.md`. Check that the article to link exists.
 
@@ -14,7 +14,7 @@ The steps for one run of the daily video job (09:20 Warsaw time, weekends includ
 1. Check the facts in at least two reliable reports and list them in the voice script. Leave out what is disputed. No real logos, mascots or packaging, and no names of logistics companies.
 2. Write the two scripts in `social/voice/`, with `rubber-ducks-en.txt` and `rubber-ducks-az.txt` as the model: `gemini:Charon`, 4 paragraphs each. Push one, wait for its voiceover run to finish, then push the other.
 3. The closing clip `p05.wav` ("Meridel Advisory.") is copied from `social/audio/kfc-chicken-az/gemini-Charon/`, added to `texts.json` and to the script, and committed with [skip ci].
-4. Copy `social/video/story3d/build_ducks.py` and write new shots with `kit.js`. Add new models to the kit when the story needs them.
+4. Copy `social/video/story3d/build_ducks.py` and write new shots with `kit.js`. `build_flat.py` and `flat_shots.js` (story 4) are a second example, on land: road, truck, car, person, cartons. Add new models to the kit when the story needs them.
 5. `time_to_voice.py`, then `story/check.py` (one small check sheet per language; look at it).
 6. `render.py video PAGE OUT.mp4 AUDIODIR --trim --lead 0.2 --gap 0.1 --hold 1.4 --max-pause 0.4`, in the background, both languages side by side (about 18 minutes).
 7. `story/sfx.py`, then `add_music.py ... social/music/digital.mp3 ... --under-voice`.
