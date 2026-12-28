@@ -1,0 +1,13 @@
+# Voiceover for social/video/flat-pack-az.html (Azerbaijani): "True stories" series, story 4, in 3D
+# One paragraph per scene, separated by a blank line. Write numbers as words. Sources: see flat-pack-en.txt
+# voice: gemini:Charon
+# lang: az-AZ
+# style: Read this aloud in Azerbaijani as a native speaker from Baku, like a storyteller in a short true-crime documentary: lively, a little dramatic, brisk pace, clear pronunciation, natural Azerbaijani stress and intonation
+
+İsveç, min doqquz yüz əllinci illər. Kiçik bir mebel şirkətinin işçisi masanı foto studiyasına aparmalı idi. Amma masa onun avtomobilinə sığmadı. Ağlına sadə bir fikir gəldi: bəlkə ayaqlarını çıxaraq?
+
+Bu şirkət IKEA idi. Yastı qablaşdırmanı o icad etməyib, amma əsas problemi gördü. Ayaqları üstündə olan masanın tutduğu yerin çoxu havadır. Yük maşınında isə siz o havanın da pulunu ödəyirsiniz. Yastı qutular üst-üstə yığılır, masalar da yolda az zədələnir. IKEA-da belə deyirlər: biz havaya nifrət edirik.
+
+İki min onuncu ildə eyni üsulu divanda sınadılar. Yeni qutu iki dəfə kiçik oldu. İldə yeddi min dörd yüz yetmiş yeddi yük maşını az yola çıxdı. Divanın qiyməti isə on dörd faiz ucuzlaşdı.
+
+Ona görə daşıyıcıdan endirim istəməzdən əvvəl öz yük maşınınızın içinə baxın. Daha kiçik qutu və ya daha yaxşı yığım endirimdən çox qənaət edə bilər. Siz nəyin pulunu ödəyirsiniz: malın, yoxsa havanın?
