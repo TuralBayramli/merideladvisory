@@ -12,7 +12,7 @@ BRAND = re.search(r'<div id="brand">(<svg.*?</svg>)</div>', src, re.S).group(1)
 END = re.search(r'<div id="endlogo">(<svg.*?</svg>)</div>', src, re.S).group(1)
 AMB = '#ffc414'
 L = {
- 'en': dict(lang='en', title='28,800 bath toys lost at sea', tape='True stories', follow='Follow for the next true story', place='Pacific Ocean, January 1992',
+ 'en': dict(lang='en', title='28,800 bath toys lost at sea', follow='Follow for more stories', place='Pacific Ocean, January 1992',
   head=[['28,800', 250, AMB], ['bath toys', 190], ['lost at sea', 190]], months='10 months', lost='containers lost at sea', lostd='in 2025, World Shipping Council',
   loss='Your loss', pays=['Carrier', 'pays'], ask=[['Who insures', 196], ['your cargo?', 206]], you='You?', sup=['Your', 'supplier?'],
   cues=dict(fall='1|threw twelve', one='1|One of them', num='1|Twenty-eight', d='1|ducks', tu='1|turtles', fr='1|frogs', be='1|beavers',
@@ -23,7 +23,7 @@ L = {
    ('2|Ten months', 'from the storm to the first beach', ''), ('2|the first ones', 'The first ones landed in Alaska', ''),
    ('3|Scientists', 'Scientists loved it', ''), ('3|They used', 'The toys showed how ocean currents move', ''), ('3|And for years', 'For years, people kept finding them', ''),
    ('4|It still', 'It still happens', ''), ('4|And the carrier', 'The carrier pays only a limited amount', ''), ('4|So before', 'Before you ship, ask:', ''), ('4|Who insures', '', '')]),
- 'az': dict(lang='az', title='28 800 oyuncaq okeanda itdi', tape='Olmuş hadisə', follow='Növbəti hadisə üçün izləyin', place='Sakit okean, yanvar 1992',
+ 'az': dict(lang='az', title='28 800 oyuncaq okeanda itdi', follow='Yeni məlumatlar üçün<br>səhifəmizi izləməyə davam edin', place='Sakit okean, yanvar 1992',
   head=[['28 800', 250, AMB], ['oyuncaq', 196], ['okeanda itdi', 176]], months='10 ay', lost='konteyner dənizdə itdi', lostd='2025-ci ildə, World Shipping Council',
   loss='Zərəriniz', pays=['Daşıyıcı', 'ödəyir'], ask=[['Yükü kim', 220], ['sığortalayır?', 196]], you='Siz?', sup=['Təchizatçı?'],
   cues=dict(fall='1|on iki konteyneri', one='1|Onlardan biri', num='1|iyirmi səkkiz', d='1|ördək', tu='1|tısbağa', fr='1|qurbağa', be='1|qunduz',
@@ -37,7 +37,7 @@ L = {
 }
 tpl = (HERE / 'base3d.html').read_text(encoding='utf-8').replace('%SHOTS%', (HERE / 'ducks_shots.js').read_text(encoding='utf-8')).replace(', D = %DATA%', '')
 for k, d in L.items():
-    h = tpl.replace('%LANG%', d['lang']).replace('%TITLE%', d['title']).replace('%TAPE%', d['tape']).replace('%FOLLOW%', d['follow'])
+    h = tpl.replace('%LANG%', d['lang']).replace('%TITLE%', d['title']).replace('%FOLLOW%', d['follow'])
     h = h.replace('%BRAND%', BRAND).replace('%END%', END.replace('d-in', 'e-in').replace('d-gap', 'e-gap'))
     # Cues must be literal in the page, so time_to_voice.py finds them.
     h = h.replace('%CUES%', ', '.join(f"{n}: T.cue('{c}')" for n, c in d['cues'].items()))

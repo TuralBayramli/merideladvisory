@@ -12,7 +12,7 @@ src = (OUT / 'freight-audit-en.html').read_text(encoding='utf-8')
 BRAND = re.search(r'<div id="brand">(<svg.*?</svg>)</div>', src, re.S).group(1)
 END = re.search(r'<div id="endlogo">(<svg.*?</svg>)</div>', src, re.S).group(1)
 L = {
- 'en': dict(lang='en', title='One ship blocked the Suez Canal', tape='True stories', follow='Follow for the next true story',
+ 'en': dict(lang='en', title='One ship blocked the Suez Canal', follow='Follow for more stories',
   place='Egypt, March 2021', head=[['1 ship', 232], ['blocked the', 178], ['Suez Canal', 196]], tower='Eiffel Tower', ship='Ever Given',
   asia='Asia', eu='Europe', suez='Suez', me='Me', todo=['Everything I have', 'to do today'],
   wait='ships waiting', waitd='both ends of the canal, 29 March 2021', gnome=['Sorry,', "I'm late"], box='CHAIR', bag='COFFEE',
@@ -28,7 +28,7 @@ L = {
    ('3|Furniture', 'Furniture,', ''), ('3|coffee', 'coffee,', 'dark'), ('3|even garden', 'even garden gnomes were late', ''),
    ('4|After six', 'After six days, tugboats and a high tide', ''), ('4|pulled it free', 'pulled it free', ''), ('4|The lesson', '', ''),
    ('4|Know which', 'Know what comes only one way', ''), ('4|Keep safety', 'Keep safety stock for it', ''), ('4|and have a second', 'Have a second route ready', ''), ('4|What would', '', '')]),
- 'az': dict(lang='az', title='Bir gəmi Süveyş kanalını bağladı', tape='Olmuş hadisə', follow='Növbəti hadisə üçün izləyin',
+ 'az': dict(lang='az', title='Bir gəmi Süveyş kanalını bağladı', follow='Yeni məlumatlar üçün<br>səhifəmizi izləməyə davam edin',
   place='Misir, mart 2021', head=[['1 gəmi', 232], ['Süveyş kanalını', 142], ['bağladı', 200]], tower='Eyfel qülləsi', ship='Ever Given',
   asia='Asiya', eu='Avropa', suez='Süveyş', me='Mən', todo=['Bu gün görməli', 'olduğum işlər'],
   wait='gəmi gözləyirdi', waitd='kanalın hər iki tərəfində, 29 mart 2021', gnome=['Bağışlayın,', 'gecikdim'], box='KRESLO', bag='QƏHVƏ',
@@ -47,7 +47,7 @@ L = {
 }
 tpl = (HERE / 'base.html').read_text(encoding='utf-8').replace('%SHOTS%', (HERE / 'ever_shots.js').read_text(encoding='utf-8'))
 for k, d in L.items():
-    h = tpl.replace('%LANG%', d['lang']).replace('%TITLE%', d['title']).replace('%TAPE%', d['tape']).replace('%FOLLOW%', d['follow'])
+    h = tpl.replace('%LANG%', d['lang']).replace('%TITLE%', d['title']).replace('%FOLLOW%', d['follow'])
     h = h.replace('%BRAND%', BRAND).replace('%END%', END.replace('d-in', 'e-in').replace('d-gap', 'e-gap')).replace('%DATA%', (HERE / 'world_map.json').read_text())
     # Cues must be literal in the page, so time_to_voice.py finds them.
     h = h.replace('%CUES%', ', '.join(f"{n}: T.cue('{c}')" for n, c in d['cues'].items()))

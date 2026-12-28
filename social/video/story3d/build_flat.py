@@ -12,7 +12,7 @@ BRAND = re.search(r'<div id="brand">(<svg.*?</svg>)</div>', src, re.S).group(1)
 END = re.search(r'<div id="endlogo">(<svg.*?</svg>)</div>', src, re.S).group(1)
 INK, RED = '#1d1206', '#e3271a'
 L = {
- 'en': dict(lang='en', title='The table that lost its legs', tape='True stories', follow='Follow for the next true story', place='Sweden, the 1950s',
+ 'en': dict(lang='en', title='The table that lost its legs', follow='Follow for more stories', place='Sweden, the 1950s',
   head=[['The table', 200, INK], ['that lost', 200, INK], ['its legs', 240, RED]], noinv="didn't invent the flat pack", noinvz=88, air='Mostly air', airz=200,
   youpay='You pay for', forair='the air too', forairz=176, stack='Flat boxes stack', stackz=150, hate=['We hate', 'AIR', 200, 330], halfn='Half the size', halfz=190, trucks='fewer trucks a year', trucksz=106, pct='−14%',
   ask=[['What are you', 170], ['paying for?', 190]], goods='Goods?', airq='Air?', goodsz=130,
@@ -23,7 +23,7 @@ L = {
    ('2|The company', '', ''), ('2|but it understood', 'but it understood the real problem', ''), ('2|A table with', 'A table with its legs on', ''), ('2|and in a truck', '', ''), ('2|Flat boxes', '', ''), ('2|and fewer', 'and fewer tables break', ''), ('2|At IKEA they', 'A saying at IKEA', ''), ('2|We hate', '', ''),
    ('3|In twenty', '', ''), ('3|they did it', 'They did it again, with a sofa', 'dark'), ('3|The new box', 'The new box', ''), ('3|half the', '', ''), ('3|Seven thousand', '', ''), ('3|And the price', 'The price of the sofa fell', ''),
    ('4|So before', 'Before you ask for a cheaper rate,', ''), ('4|look inside', 'look inside your own truck', ''), ('4|A smaller box', 'A smaller box,', ''), ('4|or a better', 'a better way to stack', ''), ('4|can save', 'can save more than a discount', ''), ('4|What are you', '', '')]),
- 'az': dict(lang='az', title='Ayaqları çıxarılan masa', tape='Olmuş hadisə', follow='Növbəti hadisə üçün izləyin', place='İsveç, 1950-ci illər',
+ 'az': dict(lang='az', title='Ayaqları çıxarılan masa', follow='Yeni məlumatlar üçün<br>səhifəmizi izləməyə davam edin', place='İsveç, 1950-ci illər',
   head=[['Ayaqları', 220, INK], ['çıxarılan', 220, INK], ['masa', 250, RED]], noinv='bunu icad etməyib', noinvz=110, air='Çoxu havadır', airz=180,
   youpay='Siz havanın da', forair='pulunu ödəyirsiniz', forairz=132, stack='Yastı qutular yığılır', stackz=124, hate=['Biz havaya', 'nifrət edirik', 190, 200], halfn='2 dəfə kiçik', halfz=190, trucks='yük maşını az, hər il', trucksz=110, pct='−14%',
   ask=[['Nəyin pulunu', 176], ['ödəyirsiniz?', 190]], goods='Malın?', airq='Havanın?', goodsz=124,
@@ -37,7 +37,7 @@ L = {
 }
 tpl = (HERE / 'base3d.html').read_text(encoding='utf-8').replace('%SHOTS%', (HERE / 'flat_shots.js').read_text(encoding='utf-8')).replace(', D = %DATA%', '')
 for k, d in L.items():
-    h = tpl.replace('%LANG%', d['lang']).replace('%TITLE%', d['title']).replace('%TAPE%', d['tape']).replace('%FOLLOW%', d['follow'])
+    h = tpl.replace('%LANG%', d['lang']).replace('%TITLE%', d['title']).replace('%FOLLOW%', d['follow'])
     h = h.replace('%BRAND%', BRAND).replace('%END%', END.replace('d-in', 'e-in').replace('d-gap', 'e-gap'))
     # Cues must be literal in the page, so time_to_voice.py finds them.
     h = h.replace('%CUES%', ', '.join(f"{n}: T.cue('{c}')" for n, c in d['cues'].items()))

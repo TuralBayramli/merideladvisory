@@ -14,13 +14,11 @@
 <section class="scene" data-fade="0.01" data-keep="1" id="S4"></section>
 <section class="scene" data-fade="0.01" data-keep="1" id="S5">
   <div id="endlogo">%END%</div>
-  <div class="endt" style="top:1120px;font:400 76px/1.15 Anton;color:var(--amber)">%FOLLOW%</div>
-  <div class="endt" style="top:1250px;font:600 52px/1 Barlow">merideladvisory.com</div>
+  <div class="endt" style="top:1110px;font:400 68px/1.2 Anton;color:var(--amber);text-wrap:balance">%FOLLOW%<div style="margin-top:48px;font:600 52px/1 Barlow;color:var(--cream)">merideladvisory.com</div></div>
 </section>
 <div id="vig"></div>
 <div id="caps"></div>
 <div id="mk">%BRAND%</div>
-<div id="tape">%TAPE%</div>
 <div id="cut"></div>
 <script src="engine.js"></script>
 <script src="timing.js"></script>
@@ -41,7 +39,7 @@ const EARLY = 0.08;                    // cut a touch before the word
 const shots = [];
 // A 3D shot: make() builds the stage once and returns a function of the time. over = SVG drawn on top.
 function shot3(sec, from, to, make, over = '', light = false) { shot(sec, from, to, over, () => {}, [1, 1], light); shots[shots.length - 1].make = make; }
-// light: a bright shot, so the logo and the tape turn dark and the vignette is off
+// light: a bright shot, so the logo turns dark and the vignette is off
 function shot(sec, from, to, svg, draw, zoom = [1.0, 1.05], light = false) {
   const el = document.createElement('div'); el.className = 'shot';
   el.innerHTML = `<svg viewBox="0 0 1080 1920">${svg}</svg>`; $(sec).appendChild(el);
@@ -68,8 +66,7 @@ onSeek((t) => {
   $('gl').style.display = gl ? 'block' : 'none';
   for (const c of capEls) { const on = c.s && t >= c.a && t < c.b; c.d.style.display = on ? 'block' : 'none'; if (on) { const p = back(prog(t, c.a, .2)); c.d.style.transform = `scale(${(.82 + .18 * p).toFixed(3)})`; } }
   const e = S(5)[0], light = shots.some((s) => s.light && t >= s.from && t < s.to);
-  $('mk').style.color = light ? '#1d1206' : '#fff'; $('mk').style.setProperty('--logo-gold', light ? '#6b3a00' : '#ffd79a'); $('mk').style.display = $('tape').style.display = t < e ? 'block' : 'none';
-  $('tape').style.background = light ? '#1d1206' : AM; $('tape').style.color = light ? AM : '#1d1206';
+  $('mk').style.color = light ? '#1d1206' : '#fff'; $('mk').style.setProperty('--logo-gold', light ? '#6b3a00' : '#ffd79a'); $('mk').style.display = t < e ? 'block' : 'none';
   $('vig').style.display = light ? 'none' : 'block';
   let fl = 0; for (const c of cuts) if (t >= c && t < c + .1) fl = .22 * (1 - (t - c) / .1); $('cut').style.opacity = fl.toFixed(3);
   const p = ease.out(prog(t, e, .4)); $('endlogo').style.opacity = p; $('endlogo').style.transform = `scale(${.94 + .06 * p})`;

@@ -29,7 +29,7 @@ The same way as `social/video/freight-audit-en.html`, matching its article on th
 1. Save as `social/videos/<date>-<slug>-az.mp4` and `-en.mp4`.
 2. `QUEUE.md`: a section in date order with three texts (Azerbaijani Instagram, English Instagram, LinkedIn), as in the rubber ducks section; take the row out of "Still to make".
 3. `CONTENT-LOG.md`: one row.
-4. Video library: `python3 social/library/add_to_library.py ID DATE "TITLE" AZ EN "QUEUE HEADING"`, then update the private library page (artifact b337d4d2-0a39-423c-990e-25074bb68ed1; at most 64 MB a save, so one language at a time if needed). The whole page holds at most 256 MB, and on 28 December 2026 about 11 MB were left: put smaller copies there (`-b:v 1600k`, about 15 MB each; save them in `social/out/`, because files outside the repo folder can't be sent). Older videos are made smaller there only after Tural's OK.
+4. Video library: `python3 social/library/add_to_library.py ID DATE "TITLE" AZ EN "QUEUE HEADING"`, then update the private library page (artifact b337d4d2-0a39-423c-990e-25074bb68ed1; at most 64 MB a save, so one language at a time if needed). The whole page holds at most 256 MB, and on 28 December 2026 about 85 MB were left: put smaller copies there (`-b:v 1600k`, about 15 MB each; save them in `social/out/`, because files outside the repo folder can't be sent). When it is full, make the older big videos there smaller too (Tural's OK, 28 December 2026); don't delete any without asking him.
 5. Team room notes: see "Videos" in `BRAND.md`.
 6. Commit with [skip ci], push, and send Tural both videos with one short message.
 7. If "Still to make" has fewer than 4 rows, add the next topics and tell Tural in one line.
