@@ -1,0 +1,94 @@
+---
+// How a piece of content is made: AI drafts, a person checks, the client approves.
+import { t, type Lang } from '../../i18n/ui';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const L = t(lang).diagrams.content;
+---
+
+<figure class="figure">
+  <figcaption><strong>{L.title}</strong></figcaption>
+  <ol class="flow">
+    {
+      L.steps.map((s, i) => (
+        <li class:list={{ check: i === 2 }}>
+          <span class="n" aria-hidden="true">{i + 1}</span>
+          <span class="what">
+            <strong>{s.label}</strong>
+            <span>{s.text}</span>
+          </span>
+          <span class="who">{s.who}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="note">{L.note}</p>
+</figure>
+
+<style>
+  .flow {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .flow li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.1rem 1fr auto;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.8rem 0;
+  }
+  .flow li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 1.05rem;
+    top: calc(50% + 1.05rem);
+    height: calc(100% - 2.1rem);
+    width: 1px;
+    background: var(--gold);
+  }
+  .n {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold-ink);
+    font: 500 1rem / 1 var(--serif);
+  }
+  .check .n {
+    background: var(--signal);
+    border-color: var(--signal);
+    color: #ffffff;
+  }
+  .what strong {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .what span {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .who {
+    padding: 0.25rem 0.7rem;
+    border-radius: 1rem;
+    background: var(--signal-soft);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .check .who {
+    background: var(--signal);
+    color: #ffffff;
+  }
+  .note {
+    margin: 0.9rem 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+</style>

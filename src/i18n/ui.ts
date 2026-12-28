@@ -36,7 +36,7 @@ export function localePath(lang: Lang, path = '/'): string {
   return `/${lang}${clean}`;
 }
 
-export type ServiceId = 'transport' | 'network' | 'inventory' | 'cost-to-serve' | 'carbon' | 'data';
+export type ServiceId = 'transport' | 'network' | 'inventory' | 'cost-to-serve' | 'carbon' | 'data' | 'websites' | 'content';
 export type Service = {
   id: ServiceId;
   /** Short name for tabs and menus. */
@@ -146,6 +146,8 @@ export interface Dict {
       failTitle: string;
       fails: string[];
     };
+    web: { title: string; address: string; menu: string[]; headline: string; button: string; cards: string[]; langs: string[] };
+    content: { title: string; steps: { label: string; text: string; who: string }[]; note: string };
   };
   insights: {
     title: string;
@@ -254,7 +256,7 @@ const en: Dict = {
     adviseText:
       'We are not a forwarder or a carrier, so we have nothing to sell you but the answer. We compare every way to move and store your goods on cost, time, risk and carbon, and recommend the one that fits.',
     servicesTitle: 'What we work on',
-    servicesLead: 'Six areas, one method: get the facts straight, model the options, recommend one direction.',
+    servicesLead: 'Six supply chain and data areas come first, with one method: get the facts straight, model the options, recommend one direction. We also build websites and make content with AI.',
     servicesMore: 'All services in detail',
     marketsTitle: 'Who we work with',
     marketsLead:
@@ -440,6 +442,38 @@ const en: Dict = {
         'Workshops and training on your own data',
       ],
     },
+    {
+      id: 'websites',
+      tab: 'Websites',
+      title: 'Websites',
+      text: 'A clear company website that explains what you do and makes it easy to contact you. We plan the pages, write the texts, design and build the site, and put it online. It works well on a phone and can be in more than one language.',
+      questions: [
+        'Does our website explain what we do in a few seconds?',
+        'Can customers find us, read the site on a phone and contact us easily?',
+        'How do we add another language or a new page without starting again?',
+      ],
+      deliverables: [
+        'Website designed and built for phone and computer',
+        'Page texts in English, Azerbaijani or Turkish',
+        'Contact form or WhatsApp link, and basic search engine setup',
+      ],
+    },
+    {
+      id: 'content',
+      tab: 'AI content',
+      title: 'Content made with AI',
+      text: 'Short videos, posts and articles about your company, made faster with AI tools. We agree the topics and the style with you, AI helps with drafts, pictures and voice, and a person checks every fact and every line before you publish.',
+      questions: [
+        'How do we post regularly without a full marketing team?',
+        'How do we explain a technical product in simple words?',
+        'How do we use AI and still sound like ourselves?',
+      ],
+      deliverables: [
+        'Monthly content plan with topics and dates',
+        'Short videos with voice-over, posts and articles, ready to publish',
+        'A short style guide, so everything sounds like your company',
+      ],
+    },
   ],
   questionsLabel: 'Questions we answer',
   deliverablesLabel: 'What you receive',
@@ -528,9 +562,9 @@ const en: Dict = {
   servicesPage: {
     title: 'Services | Meridel Advisory',
     description:
-      'Supply chain and logistics consulting: cost to serve, warehouse location and networks, inventory and ABC-XYZ analysis, transport and corridors, logistics emissions, data analysis and dashboards.',
+      'Supply chain and logistics consulting: cost to serve, warehouse location and networks, inventory and ABC-XYZ analysis, transport and corridors, logistics emissions, data analysis and dashboards. Also websites and content made with AI.',
     h1: 'Services',
-    lead: 'We find where logistics eats your margin and fix it, starting with cost to serve. Each engagement ends with one clear recommendation and tools your team keeps using.',
+    lead: 'We find where logistics eats your margin and fix it, starting with cost to serve. Each engagement ends with one clear recommendation and tools your team keeps using. We also build company websites and make content with AI.',
     independentTitle: 'Independent by design',
     independentText:
       'We do not sell freight, storage or software. That is what lets us compare every option honestly, and it is why our recommendations hold up when finance and operations look at them together.',
@@ -606,6 +640,25 @@ const en: Dict = {
       stages: ['Created', 'Accepted', 'Picked up', 'Delivered'],
       failTitle: 'Where orders fail',
       fails: ['No courier', 'Store delay', 'Customer'],
+    },
+    web: {
+      title: 'A simple company website',
+      address: 'yourcompany.com',
+      menu: ['Products', 'About', 'Contact'],
+      headline: 'What you do, in one clear line',
+      button: 'Contact us',
+      cards: ['Products', 'Delivery', 'Prices'],
+      langs: ['EN', 'AZ', 'TR'],
+    },
+    content: {
+      title: 'From topic to finished post',
+      steps: [
+        { label: 'Topic and style', text: 'We agree them with you', who: 'Together' },
+        { label: 'Draft', text: 'Text, pictures and voice', who: 'With AI' },
+        { label: 'Check', text: 'Every fact and every line', who: 'A person' },
+        { label: 'Publish', text: 'After your approval', who: 'You' },
+      ],
+      note: 'Nothing is published without your approval.',
     },
   },
   insights: {
@@ -768,7 +821,7 @@ const az: Dict = {
     adviseText:
       'Ekspeditor və ya daşıyıcı deyilik, ona görə sizə satacağımız yeganə şey düzgün cavabdır. Mallarınızı daşımağın və saxlamağın hər yolunu xərc, vaxt, risk və karbon baxımından müqayisə edir, sizə uyğun olanı tövsiyə edirik.',
     servicesTitle: 'Nə üzərində işləyirik',
-    servicesLead: 'Altı sahə, bir metod: faktları dəqiqləşdiririk, variantları modelləşdiririk, bir istiqamət tövsiyə edirik.',
+    servicesLead: 'Əsas işimiz təchizat zənciri və məlumat üzrə altı sahədir, metod isə birdir: faktları dəqiqləşdiririk, variantları modelləşdiririk, bir istiqamət tövsiyə edirik. Bundan əlavə, veb-saytlar qurur və süni intellektlə kontent hazırlayırıq.',
     servicesMore: 'Bütün xidmətlər ətraflı',
     marketsTitle: 'Kimlərlə işləyirik',
     marketsLead:
@@ -954,6 +1007,38 @@ const az: Dict = {
         'Sizin məlumatlarınız üzərində seminarlar və təlimlər',
       ],
     },
+    {
+      id: 'websites',
+      tab: 'Veb-saytlar',
+      title: 'Veb-saytlar',
+      text: 'Nə iş gördüyünüzü aydın izah edən və sizinlə əlaqəni asanlaşdıran şirkət saytı. Səhifələri planlaşdırır, mətnləri yazır, saytın dizaynını hazırlayır, qurur və yayıma veririk. Sayt telefonda rahat açılır və bir neçə dildə ola bilər.',
+      questions: [
+        'Saytımız nə iş gördüyümüzü bir neçə saniyəyə izah edirmi?',
+        'Müştərilər bizi asanlıqla tapıb telefondan əlaqə saxlaya bilirmi?',
+        'Hər şeyi yenidən qurmadan yeni dil və ya səhifəni necə əlavə edək?',
+      ],
+      deliverables: [
+        'Telefon və kompüter üçün hazırlanmış sayt',
+        'Azərbaycan, ingilis və ya türk dilində səhifə mətnləri',
+        'Əlaqə forması və ya WhatsApp keçidi, axtarış sistemləri üçün ilkin sazlama',
+      ],
+    },
+    {
+      id: 'content',
+      tab: 'Sİ ilə kontent',
+      title: 'Süni intellektlə kontent',
+      text: 'Şirkətiniz haqqında qısa videolar, paylaşımlar və məqalələr; süni intellekt alətləri ilə daha tez hazırlanır. Mövzuları və üslubu sizinlə razılaşdırırıq, süni intellekt qaralama, şəkil və səsləndirmədə kömək edir, dərcdən əvvəl isə hər faktı və hər cümləni insan yoxlayır.',
+      questions: [
+        'Böyük marketinq komandası olmadan necə müntəzəm paylaşım edək?',
+        'Texniki məhsulu sadə dillə necə izah edək?',
+        'Süni intellektdən istifadə edib öz üslubumuzu necə qoruyaq?',
+      ],
+      deliverables: [
+        'Mövzular və tarixlərlə aylıq kontent planı',
+        'Dərcə hazır səsli qısa videolar, paylaşımlar və məqalələr',
+        'Bütün mətnlərin şirkətinizin üslubunda olması üçün qısa üslub bələdçisi',
+      ],
+    },
   ],
   questionsLabel: 'Cavab verdiyimiz suallar',
   deliverablesLabel: 'Nə əldə edirsiniz',
@@ -1042,9 +1127,9 @@ const az: Dict = {
   servicesPage: {
     title: 'Xidmətlər | Meridel Advisory',
     description:
-      'Təchizat zənciri və logistika üzrə konsaltinq: xidmət xərci, anbar yeri və şəbəkələr, ehtiyat və ABC-XYZ təhlili, daşıma və dəhlizlər, logistika emissiyaları, məlumat təhlili və panellər.',
+      'Təchizat zənciri və logistika üzrə konsaltinq: xidmət xərci, anbar yeri və şəbəkələr, ehtiyat və ABC-XYZ təhlili, daşıma və dəhlizlər, logistika emissiyaları, məlumat təhlili və panellər. Həmçinin veb-saytlar və süni intellektlə kontent.',
     h1: 'Xidmətlər',
-    lead: 'Logistikanın mənfəətinizi harada azaltdığını tapır və bunu düzəldirik, xidmət xərcindən başlayaraq. Hər layihə bir aydın tövsiyə və komandanızın istifadə etməyə davam edəcəyi alətlərlə bitir.',
+    lead: 'Logistikanın mənfəətinizi harada azaltdığını tapır və bunu düzəldirik, xidmət xərcindən başlayaraq. Hər layihə bir aydın tövsiyə və komandanızın istifadə etməyə davam edəcəyi alətlərlə bitir. Həmçinin şirkət saytları qurur və süni intellektlə kontent hazırlayırıq.',
     independentTitle: 'Müstəqil yanaşma',
     independentText:
       'Daşıma, anbar xidməti və ya proqram təminatı satmırıq. Məhz buna görə hər variantı obyektiv müqayisə edə bilirik və tövsiyələrimiz maliyyə ilə əməliyyat birlikdə baxanda da özünü doğruldur.',
@@ -1120,6 +1205,25 @@ const az: Dict = {
       stages: ['Yaradılıb', 'Qəbul edilib', 'Götürülüb', 'Çatdırılıb'],
       failTitle: 'Sifarişlər harada pozulur',
       fails: ['Kuryer yoxdur', 'Mağazada gecikmə', 'Müştəri'],
+    },
+    web: {
+      title: 'Sadə şirkət saytı',
+      address: 'sirketiniz.az',
+      menu: ['Məhsullar', 'Haqqımızda', 'Əlaqə'],
+      headline: 'Nə iş gördüyünüz, bir aydın cümlə ilə',
+      button: 'Bizə yazın',
+      cards: ['Məhsullar', 'Çatdırılma', 'Qiymətlər'],
+      langs: ['AZ', 'EN', 'TR'],
+    },
+    content: {
+      title: 'Mövzudan hazır paylaşıma',
+      steps: [
+        { label: 'Mövzu və üslub', text: 'Sizinlə razılaşdırırıq', who: 'Birlikdə' },
+        { label: 'Qaralama', text: 'Mətn, şəkil və səsləndirmə', who: 'Sİ ilə' },
+        { label: 'Yoxlama', text: 'Hər fakt və hər cümlə', who: 'İnsan' },
+        { label: 'Dərc', text: 'Sizin təsdiqinizdən sonra', who: 'Siz' },
+      ],
+      note: 'Sizin təsdiqiniz olmadan heç nə dərc edilmir.',
     },
   },
   insights: {
@@ -1300,7 +1404,7 @@ const tr: Dict = {
     adviseText:
       'Nakliye organizatörü ya da taşıyıcı değiliz; size satacağımız tek şey doğru cevap. Mallarınızı taşımanın ve depolamanın her yolunu maliyet, süre, risk ve karbon açısından karşılaştırır, size uyanı öneririz.',
     servicesTitle: 'Neler üzerinde çalışıyoruz',
-    servicesLead: 'Altı alan, tek yöntem: gerçekleri netleştir, seçenekleri modelle, tek bir yön öner.',
+    servicesLead: 'Asıl işimiz tedarik zinciri ve veride altı alan, yöntem ise tek: gerçekleri netleştir, seçenekleri modelle, tek bir yön öner. Ayrıca web siteleri kuruyor ve yapay zekâ ile içerik hazırlıyoruz.',
     servicesMore: 'Tüm hizmetlerin ayrıntıları',
     marketsTitle: 'Kimlerle çalışıyoruz',
     marketsLead:
@@ -1486,6 +1590,38 @@ const tr: Dict = {
         'Kendi verileriniz üzerinde atölyeler ve eğitim',
       ],
     },
+    {
+      id: 'websites',
+      tab: 'Web siteleri',
+      title: 'Web siteleri',
+      text: 'Ne yaptığınızı net anlatan ve size ulaşmayı kolaylaştıran bir şirket sitesi. Sayfaları planlıyor, metinleri yazıyor, siteyi tasarlayıp kuruyor ve yayına alıyoruz. Site telefonda rahat açılır ve birden fazla dilde olabilir.',
+      questions: [
+        'Sitemiz ne yaptığımızı birkaç saniyede anlatıyor mu?',
+        'Müşteriler bizi kolayca bulup telefondan iletişime geçebiliyor mu?',
+        'Baştan başlamadan yeni bir dili veya sayfayı nasıl ekleriz?',
+      ],
+      deliverables: [
+        'Telefon ve bilgisayar için tasarlanıp kurulmuş site',
+        'Türkçe, İngilizce veya Azerbaycan Türkçesi sayfa metinleri',
+        'İletişim formu veya WhatsApp bağlantısı ve temel arama motoru ayarları',
+      ],
+    },
+    {
+      id: 'content',
+      tab: 'YZ ile içerik',
+      title: 'Yapay zekâ ile içerik',
+      text: 'Şirketiniz hakkında kısa videolar, paylaşımlar ve yazılar; yapay zekâ araçlarıyla daha hızlı hazırlanır. Konuları ve üslubu sizinle belirliyoruz, yapay zekâ taslak, görsel ve seslendirmede yardımcı oluyor, yayından önce her bilgiyi ve her satırı bir insan kontrol ediyor.',
+      questions: [
+        'Büyük bir pazarlama ekibi olmadan nasıl düzenli paylaşım yaparız?',
+        'Teknik bir ürünü sade bir dille nasıl anlatırız?',
+        'Yapay zekâ kullanırken kendi üslubumuzu nasıl koruruz?',
+      ],
+      deliverables: [
+        'Konuları ve tarihleriyle aylık içerik planı',
+        'Yayına hazır seslendirmeli kısa videolar, paylaşımlar ve yazılar',
+        'Her metnin şirketiniz gibi konuşması için kısa bir üslup rehberi',
+      ],
+    },
   ],
   questionsLabel: 'Cevapladığımız sorular',
   deliverablesLabel: 'Size teslim ettiklerimiz',
@@ -1574,9 +1710,9 @@ const tr: Dict = {
   servicesPage: {
     title: 'Hizmetler | Meridel Advisory',
     description:
-      'Tedarik zinciri ve lojistik danışmanlığı: hizmet maliyeti, depo yeri ve ağlar, stok ve ABC-XYZ analizi, taşıma ve koridorlar, lojistik emisyonları, veri analizi ve panolar.',
+      'Tedarik zinciri ve lojistik danışmanlığı: hizmet maliyeti, depo yeri ve ağlar, stok ve ABC-XYZ analizi, taşıma ve koridorlar, lojistik emisyonları, veri analizi ve panolar. Ayrıca web siteleri ve yapay zekâ ile içerik.',
     h1: 'Hizmetler',
-    lead: 'Lojistiğin kârınızı nerede erittiğini hizmet maliyetinden başlayarak bulup düzeltiyoruz. Her proje net bir öneri ve ekibinizin kullanmaya devam ettiği araçlarla biter.',
+    lead: 'Lojistiğin kârınızı nerede erittiğini hizmet maliyetinden başlayarak bulup düzeltiyoruz. Her proje net bir öneri ve ekibinizin kullanmaya devam ettiği araçlarla biter. Ayrıca şirket siteleri kuruyor ve yapay zekâ ile içerik hazırlıyoruz.',
     independentTitle: 'Bağımsız olmak için kurulduk',
     independentText:
       'Navlun, depolama ya da yazılım satmıyoruz. Her seçeneği dürüstçe karşılaştırabilmemizi sağlayan da bu; finans ve operasyon birlikte baktığında önerilerimizin ayakta kalmasının nedeni de.',
@@ -1652,6 +1788,25 @@ const tr: Dict = {
       stages: ['Oluşturuldu', 'Kabul edildi', 'Teslim alındı', 'Teslim edildi'],
       failTitle: 'Siparişler nerede başarısız oluyor',
       fails: ['Kurye yok', 'Mağaza gecikmesi', 'Müşteri'],
+    },
+    web: {
+      title: 'Sade bir şirket sitesi',
+      address: 'sirketiniz.com',
+      menu: ['Ürünler', 'Hakkımızda', 'İletişim'],
+      headline: 'Ne yaptığınız, tek net cümleyle',
+      button: 'Bize yazın',
+      cards: ['Ürünler', 'Teslimat', 'Fiyatlar'],
+      langs: ['TR', 'EN', 'AZ'],
+    },
+    content: {
+      title: 'Konudan hazır paylaşıma',
+      steps: [
+        { label: 'Konu ve üslup', text: 'Sizinle birlikte belirliyoruz', who: 'Birlikte' },
+        { label: 'Taslak', text: 'Metin, görsel ve seslendirme', who: 'YZ ile' },
+        { label: 'Kontrol', text: 'Her bilgi ve her satır', who: 'Bir insan' },
+        { label: 'Yayın', text: 'Sizin onayınızdan sonra', who: 'Siz' },
+      ],
+      note: 'Onayınız olmadan hiçbir şey yayımlanmaz.',
     },
   },
   insights: en.insights,
