@@ -419,7 +419,7 @@ One a working day is enough to stay ahead (the Gemini voice allows about 10 line
 | Date | Topic | Article to link |
 |---|---|---|
 | Mon 2027-01-04 | True stories 5: McDonald's Japan flew in French fries by plane | `/insights/safety-stock/` |
-| Wed 2027-01-06 | True stories 6: Target in Canada, empty shelves and full warehouses because of wrong data (2013 to 2015) | `/insights/automated-reporting/` |
+| Wed 2027-01-06 | True stories 6: Target in Canada, empty shelves and full warehouses because of wrong data (2013 to 2015); end with the lesson about data | `/insights/automated-reporting/` |
 | Fri 2027-01-08 | True stories 7: Hershey could not deliver its Halloween sweets after a new computer system (1999) | `/insights/logistics-dashboards/` or the closest |
 | Sun 2027-01-10 | True stories 8: the "Yellow Fleet", ships trapped in the Suez Canal for eight years (1967 to 1975) | `/insights/middle-corridor/` or the closest |
 | Mon 2027-01-11 | True stories 9: a small fire in a chip factory (2000), and why one phone maker recovered and the other did not (Nokia and Ericsson) | `/insights/safety-stock/` |
@@ -428,8 +428,12 @@ One a working day is enough to stay ahead (the Gemini voice allows about 10 line
 | Fri 2027-01-15 | True stories 11: the lunchbox carriers of Mumbai and their colour codes | `/insights/otif/` or the closest |
 | Sun 2027-01-17 | True stories 12: the FedEx founder and the blackjack table | `/insights/cost-to-serve/` |
 | Mon 2027-01-18 | True stories 13: Norway runs out of butter before Christmas (2011): a diet trend, a wet summer and an import tariff; a man was caught at the border with about 90 kg. Start from [NPR](https://www.npr.org/sections/money/2011/12/13/143632326/a-rich-country-runs-out-of-butter) and [Life in Norway](https://www.lifeinnorway.net/norwegian-butter-crisis/) | `/insights/forecast-accuracy/` |
+| Tue 2027-01-19 | Knowledge, data analytics: the monthly report made by hand, and how it can build itself (list the sources, automate the import, clean once, one data model, scheduled refresh) | `/insights/automated-reporting/` |
 | Wed 2027-01-20 | True stories 14: 413,793 KitKat bars (12 tonnes) stolen on the way from Italy to Poland (March 2026), and the batch codes used to look for them. Check first whether they were found. Start from [ABC7](https://abc7news.com/post/nestl-says-413793-kitkat-candy-bars-stolen-en-route-italy-poland/18802601/) and [RTÉ](https://www.rte.ie/news/business/2026/0328/1565683-nestle-kitkat) | `/insights/safety-stock/` or the closest |
+| Thu 2027-01-21 | Knowledge, data visualization: why nobody opens your dashboard (one page, one decision, a few numbers with targets) | `/insights/logistics-dashboards/` |
 | Fri 2027-01-22 | True stories 15: no beer, no Marmite (2020): pubs closed, so the yeast left over from brewing ran short. Start from [Food Manufacture](https://foodmanufacture.co.uk/Article/2020/06/12/Brewing-slowdown-hits-Marmite-production) and [NPR](https://www.npr.org/transcripts/879041017) | `/insights/safety-stock/` |
+| Sun 2027-01-24 | True stories 16: an old Excel file ran out of rows, and 15,841 Covid cases in England went unreported (25 September to 2 October 2020). Serious tone, no jokes about the illness. Start from [iTnews](https://www.itnews.com.au/news/file-format-fail-behind-englands-covid-case-underreporting-554318) and [The Conversation](https://theconversation.com/why-you-should-never-use-excel-to-count-coronavirus-cases-147681) | `/insights/automated-reporting/` |
+| Mon 2027-01-25 | True stories 17: one chart shows how Napoleon lost his army in Russia (1812; drawn by Minard in 1869): 422,000 men left and 10,000 came back. These are the chart's own figures; historians' numbers differ. Start from [Linda Hall Library](https://lindahall.org/charles-joseph-minard) and [DataHub](https://datahub.io/commons/napoleon-march) | `/insights/logistics-dashboards/` |
 
 Every story: check the facts in at least two reliable reports before writing, and see "True stories" in `../BRAND.md`. If a story does not hold up, replace it. Check that the article exists before linking it.
 
