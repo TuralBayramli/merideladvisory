@@ -20,6 +20,10 @@ Region wording: "from Europe to Asia and the Gulf" / "Avropadan Asiyaya və Kör
 | Cost to serve | Xidmət xərci |
 | Logistics emissions | Logistika emissiyaları |
 | Refreshable models and dashboards | Yenilənən modellər və panellər |
+| Websites | Veb-saytlar |
+| Content made with AI | Süni intellektlə kontent |
+
+Websites and content made with AI were added by Tural on 28 December 2026. They sit beside the supply chain work and never replace it: supply chain comes first in every introduction. Name no past website or content projects and no results for them. Always say that a person checks AI content and the client approves it before it is published.
 
 Starter offers to mention in posts and messages:
 
