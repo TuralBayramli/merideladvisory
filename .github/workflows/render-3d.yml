@@ -3,6 +3,7 @@ name: Render 3D scene
 # Renders a Blender scene from social/video/blender/ on many machines at once and joins the frames.
 # Starts when social/video/blender/render.json changes on a claude/ branch, or by hand.
 # render.json: {"scene": "port.py", "frames": 180, "size": "720x1280", "samples": 28, "look": "morning", "name": "port-morning"}
+# Several shots: add "shots": {"name": frames} (the scene gets --shot name) and "looks" for shots with another look.
 # The finished clip (no text, no sound) is saved on the same branch in social/video/blender/out/.
 
 on:
@@ -21,7 +22,7 @@ concurrency:
 jobs:
   frames:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 350
     strategy:
       max-parallel: 18
       matrix:
@@ -37,9 +38,7 @@ jobs:
           PART: ${{ matrix.part }}
         run: |
           cd social/video/blender
-          read SCENE N SIZE S LOOK < <(python -c "import json;d=json.load(open('render.json'));print(d['scene'],d['frames'],d['size'],d['samples'],d['look'])")
-          python "$SCENE" /tmp/exr $((N * PART / 18)) $((N * (PART + 1) / 18)) --size "$SIZE" --samples "$S" --look "$LOOK" | grep -E '^frame|Error'
-          python grade.py /tmp/exr /tmp/png --look "$LOOK"
+          python part.py "$PART" 18 /tmp/png
       - uses: actions/upload-artifact@v5
         with: { name: 'png-${{ matrix.part }}', path: /tmp/png, retention-days: 3, compression-level: 0 }
 
@@ -56,8 +55,9 @@ jobs:
       - name: Join and save on this branch
         run: |
           cd social/video/blender; mkdir -p out
-          NAME=$(python3 -c "import json,re;print(re.sub(r'[^a-z0-9-]','',json.load(open('render.json'))['name']))")
-          ffmpeg -v error -y -framerate 30 -i /tmp/png/%04d.png -c:v libx264 -preset slow -crf 21 -maxrate 16M -bufsize 24M -pix_fmt yuv420p "out/$NAME.mp4"
+          for d in /tmp/png/*/; do
+            ffmpeg -v error -y -framerate 30 -i "$d%04d.png" -c:v libx264 -preset slow -crf 17 -maxrate 24M -bufsize 36M -pix_fmt yuv420p "out/$(basename "$d").mp4"
+          done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add out && git commit -m "3D render: $NAME [skip ci]" && git pull -q --rebase && git push
+          git add out && git commit -m "3D render [skip ci]" && git pull -q --rebase && git push

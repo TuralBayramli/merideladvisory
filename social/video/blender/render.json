@@ -1,1 +1,3 @@
-{"scene": "port.py", "frames": 180, "size": "720x1280", "samples": 28, "look": "morning", "name": "port-morning"}
+{"scene": "target.py", "size": "720x1280", "samples": 28, "look": "indoor", "name": "target",
+ "shots": {"aisle": 150, "shelf": 140, "racks": 140, "yard": 190, "screen": 250, "bench": 190, "belt": 240, "misfit": 150, "find": 130, "count": 210, "towels": 210, "closing": 190, "truck": 150, "ten": 200, "rule": 190},
+ "looks": {"yard": "morning", "truck": "morning"}}
