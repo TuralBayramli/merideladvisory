@@ -2,6 +2,8 @@
 
 Finished videos waiting to be posted, in date order (Tural's schedule of 27 December 2026; Baku times since 29 December: Azerbaijani Instagram at 13:00 Monday to Friday and 20:00 on Sunday; English Instagram at 18:30 (new videos at 13:00 up to 11 January 2027, while older ones use 18:30); LinkedIn at 09:30): true stories on Monday, Wednesday, Friday and Sunday, knowledge videos on Tuesday and Thursday, nothing on Saturday. The Azerbaijani version is a Reel on the Azerbaijani Instagram, the English version a Reel on the English Instagram (new, 27 December) and a video on the LinkedIn company page. Claude posts on both Instagram accounts through Buffer (Tural's standing yes, 29 December 2026). LinkedIn goes out through Typefully while its free plan has posts left (10 a month); after that he posts it himself.
 
+The dates in the headings and in "Still to make" are the LinkedIn dates. Instagram takes the finished videos in this order a few days earlier and does not stop on public holidays (Tural, 29 December 2026).
+
 The "Meridel daily video" task schedules every finished video here on both Instagram accounts, with the captions copied exactly, so check a caption before you push it. Files are in this folder, named `<date>-<slug>-az.mp4` and `<date>-<slug>-en.mp4` (1080×1920). The Monday planning run deletes the files and the section of every video whose date has passed; its row in `../CONTENT-LOG.md` stays.
 
 New videos are made to the standard in `../BRAND.md` ("Videos"), at least a few days before their date. Add each one here with both captions.
@@ -503,4 +505,4 @@ One a working day is enough to stay ahead (the Gemini voice allows about 10 line
 
 Every story: check the facts in at least two reliable reports before writing, and see "True stories" in `../BRAND.md`. If a story does not hold up, replace it. Check that the article exists before linking it.
 
-No posts on Thursday 31 December or Friday 1 January (New Year and World Azerbaijanis Solidarity Day).
+No LinkedIn posts on Thursday 31 December or Friday 1 January (New Year and World Azerbaijanis Solidarity Day). Instagram goes on as usual.
