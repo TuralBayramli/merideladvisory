@@ -1,0 +1,2 @@
+gemini:Charon (en-US)
+Gemini model gemini-3.1-flash-tts-preview, style: Read this aloud in American English, like a warm and sincere New Year greeting to friends and customers: smiling, friendly, unhurried but lively, clear pronunciation
