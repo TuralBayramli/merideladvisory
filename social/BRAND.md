@@ -138,10 +138,10 @@ The weekly schedule (Tural's decision, 27 December 2026). Times since 29 Decembe
 | Saturday | nothing | nothing | nothing |
 | Sunday | True story, Reel | True story, Reel | True story (English) |
 
-- Tural posts both Instagram accounts himself (the English one is new, 27 December 2026). LinkedIn goes out through Typefully; its free plan allows 10 posts a month, and when they are used up Tural posts the rest himself (his decision, 23 December 2026).
+- Claude posts every new video on both Instagram accounts through Buffer, without asking each time (Tural's standing yes, 29 December 2026). The "Meridel daily video" task does it, and no other task posts there. Tural posts on Facebook himself. LinkedIn goes out through Typefully; its free plan allows 10 posts a month, and when they are used up Tural posts the rest himself (his decision, 23 December 2026).
 - No picture days any more. One knowledge video every other week is a data video. Finished videos and their captions wait in `videos/` (see `videos/QUEUE.md`).
 - No stories for now (Tural, 9 December 2026: not worth it until there are more followers).
-- No posts on public holidays in Azerbaijan (31 December and 1 January, Novruz, Ramadan and Gurban holidays).
+- No posts on public holidays in Azerbaijan (31 December and 1 January, Novruz, Ramadan and Gurban holidays), and none on 20 January, a day of mourning.
 
 ## Outreach emails
 
