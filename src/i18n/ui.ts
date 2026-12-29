@@ -36,7 +36,7 @@ export function localePath(lang: Lang, path = '/'): string {
   return `/${lang}${clean}`;
 }
 
-export type ServiceId = 'transport' | 'network' | 'inventory' | 'cost-to-serve' | 'carbon' | 'data' | 'websites' | 'content';
+export type ServiceId = 'transport' | 'network' | 'inventory' | 'cost-to-serve' | 'carbon' | 'data' | 'websites';
 export type Service = {
   id: ServiceId;
   /** Short name for tabs and menus. */
@@ -147,7 +147,6 @@ export interface Dict {
       fails: string[];
     };
     web: { title: string; address: string; menu: string[]; headline: string; button: string; cards: string[]; langs: string[] };
-    content: { title: string; steps: { label: string; text: string; who: string }[]; note: string };
   };
   insights: {
     title: string;
@@ -256,7 +255,7 @@ const en: Dict = {
     adviseText:
       'We are not a forwarder or a carrier, so we have nothing to sell you but the answer. We compare every way to move and store your goods on cost, time, risk and carbon, and recommend the one that fits.',
     servicesTitle: 'What we work on',
-    servicesLead: 'Six supply chain and data areas come first, with one method: get the facts straight, model the options, recommend one direction. We also build websites and make content with AI.',
+    servicesLead: 'Six supply chain and data areas come first, with one method: get the facts straight, model the options, recommend one direction. We also build websites.',
     servicesMore: 'All services in detail',
     marketsTitle: 'Who we work with',
     marketsLead:
@@ -458,22 +457,6 @@ const en: Dict = {
         'Contact form or WhatsApp link, and basic search engine setup',
       ],
     },
-    {
-      id: 'content',
-      tab: 'AI content',
-      title: 'Content made with AI',
-      text: 'Short videos, posts and articles about your company, made faster with AI tools. We agree the topics and the style with you, AI helps with drafts, pictures and voice, and a person checks every fact and every line before you publish.',
-      questions: [
-        'How do we post regularly without a full marketing team?',
-        'How do we explain a technical product in simple words?',
-        'How do we use AI and still sound like ourselves?',
-      ],
-      deliverables: [
-        'Monthly content plan with topics and dates',
-        'Short videos with voice-over, posts and articles, ready to publish',
-        'A short style guide, so everything sounds like your company',
-      ],
-    },
   ],
   questionsLabel: 'Questions we answer',
   deliverablesLabel: 'What you receive',
@@ -562,9 +545,9 @@ const en: Dict = {
   servicesPage: {
     title: 'Services | Meridel Advisory',
     description:
-      'Supply chain and logistics consulting: cost to serve, warehouse location and networks, inventory and ABC-XYZ analysis, transport and corridors, logistics emissions, data analysis and dashboards. Also websites and content made with AI.',
+      'Supply chain and logistics consulting: cost to serve, warehouse location and networks, inventory and ABC-XYZ analysis, transport and corridors, logistics emissions, data analysis and dashboards. Also company websites.',
     h1: 'Services',
-    lead: 'We find where logistics eats your margin and fix it, starting with cost to serve. Each engagement ends with one clear recommendation and tools your team keeps using. We also build company websites and make content with AI.',
+    lead: 'We find where logistics eats your margin and fix it, starting with cost to serve. Each engagement ends with one clear recommendation and tools your team keeps using. We also build company websites.',
     independentTitle: 'Independent by design',
     independentText:
       'We do not sell freight, storage or software. That is what lets us compare every option honestly, and it is why our recommendations hold up when finance and operations look at them together.',
@@ -649,16 +632,6 @@ const en: Dict = {
       button: 'Contact us',
       cards: ['Products', 'Delivery', 'Prices'],
       langs: ['EN', 'AZ', 'TR'],
-    },
-    content: {
-      title: 'From topic to finished post',
-      steps: [
-        { label: 'Topic and style', text: 'We agree them with you', who: 'Together' },
-        { label: 'Draft', text: 'Text, pictures and voice', who: 'With AI' },
-        { label: 'Check', text: 'Every fact and every line', who: 'A person' },
-        { label: 'Publish', text: 'After your approval', who: 'You' },
-      ],
-      note: 'Nothing is published without your approval.',
     },
   },
   insights: {
@@ -821,7 +794,7 @@ const az: Dict = {
     adviseText:
       'Ekspeditor və ya daşıyıcı deyilik, ona görə sizə satacağımız yeganə şey düzgün cavabdır. Mallarınızı daşımağın və saxlamağın hər yolunu xərc, vaxt, risk və karbon baxımından müqayisə edir, sizə uyğun olanı tövsiyə edirik.',
     servicesTitle: 'Nə üzərində işləyirik',
-    servicesLead: 'Əsas işimiz təchizat zənciri və məlumat üzrə altı sahədir, metod isə birdir: faktları dəqiqləşdiririk, variantları modelləşdiririk, bir istiqamət tövsiyə edirik. Bundan əlavə, veb-saytlar qurur və süni intellektlə kontent hazırlayırıq.',
+    servicesLead: 'Əsas işimiz təchizat zənciri və məlumat üzrə altı sahədir, metod isə birdir: faktları dəqiqləşdiririk, variantları modelləşdiririk, bir istiqamət tövsiyə edirik. Bundan əlavə, veb-saytlar da qururuq.',
     servicesMore: 'Bütün xidmətlər ətraflı',
     marketsTitle: 'Kimlərlə işləyirik',
     marketsLead:
@@ -1023,22 +996,6 @@ const az: Dict = {
         'Əlaqə forması və ya WhatsApp keçidi, axtarış sistemləri üçün ilkin sazlama',
       ],
     },
-    {
-      id: 'content',
-      tab: 'Sİ ilə kontent',
-      title: 'Süni intellektlə kontent',
-      text: 'Şirkətiniz haqqında qısa videolar, paylaşımlar və məqalələr; süni intellekt alətləri ilə daha tez hazırlanır. Mövzuları və üslubu sizinlə razılaşdırırıq, süni intellekt qaralama, şəkil və səsləndirmədə kömək edir, dərcdən əvvəl isə hər faktı və hər cümləni insan yoxlayır.',
-      questions: [
-        'Böyük marketinq komandası olmadan necə müntəzəm paylaşım edək?',
-        'Texniki məhsulu sadə dillə necə izah edək?',
-        'Süni intellektdən istifadə edib öz üslubumuzu necə qoruyaq?',
-      ],
-      deliverables: [
-        'Mövzular və tarixlərlə aylıq kontent planı',
-        'Dərcə hazır səsli qısa videolar, paylaşımlar və məqalələr',
-        'Bütün mətnlərin şirkətinizin üslubunda olması üçün qısa üslub bələdçisi',
-      ],
-    },
   ],
   questionsLabel: 'Cavab verdiyimiz suallar',
   deliverablesLabel: 'Nə əldə edirsiniz',
@@ -1127,9 +1084,9 @@ const az: Dict = {
   servicesPage: {
     title: 'Xidmətlər | Meridel Advisory',
     description:
-      'Təchizat zənciri və logistika üzrə konsaltinq: xidmət xərci, anbar yeri və şəbəkələr, ehtiyat və ABC-XYZ təhlili, daşıma və dəhlizlər, logistika emissiyaları, məlumat təhlili və panellər. Həmçinin veb-saytlar və süni intellektlə kontent.',
+      'Təchizat zənciri və logistika üzrə konsaltinq: xidmət xərci, anbar yeri və şəbəkələr, ehtiyat və ABC-XYZ təhlili, daşıma və dəhlizlər, logistika emissiyaları, məlumat təhlili və panellər. Həmçinin şirkət saytları.',
     h1: 'Xidmətlər',
-    lead: 'Logistikanın mənfəətinizi harada azaltdığını tapır və bunu düzəldirik, xidmət xərcindən başlayaraq. Hər layihə bir aydın tövsiyə və komandanızın istifadə etməyə davam edəcəyi alətlərlə bitir. Həmçinin şirkət saytları qurur və süni intellektlə kontent hazırlayırıq.',
+    lead: 'Logistikanın mənfəətinizi harada azaltdığını tapır və bunu düzəldirik, xidmət xərcindən başlayaraq. Hər layihə bir aydın tövsiyə və komandanızın istifadə etməyə davam edəcəyi alətlərlə bitir. Həmçinin şirkət saytları qururuq.',
     independentTitle: 'Müstəqil yanaşma',
     independentText:
       'Daşıma, anbar xidməti və ya proqram təminatı satmırıq. Məhz buna görə hər variantı obyektiv müqayisə edə bilirik və tövsiyələrimiz maliyyə ilə əməliyyat birlikdə baxanda da özünü doğruldur.',
@@ -1214,16 +1171,6 @@ const az: Dict = {
       button: 'Bizə yazın',
       cards: ['Məhsullar', 'Çatdırılma', 'Qiymətlər'],
       langs: ['AZ', 'EN', 'TR'],
-    },
-    content: {
-      title: 'Mövzudan hazır paylaşıma',
-      steps: [
-        { label: 'Mövzu və üslub', text: 'Sizinlə razılaşdırırıq', who: 'Birlikdə' },
-        { label: 'Qaralama', text: 'Mətn, şəkil və səsləndirmə', who: 'Sİ ilə' },
-        { label: 'Yoxlama', text: 'Hər fakt və hər cümlə', who: 'İnsan' },
-        { label: 'Dərc', text: 'Sizin təsdiqinizdən sonra', who: 'Siz' },
-      ],
-      note: 'Sizin təsdiqiniz olmadan heç nə dərc edilmir.',
     },
   },
   insights: {
@@ -1404,7 +1351,7 @@ const tr: Dict = {
     adviseText:
       'Nakliye organizatörü ya da taşıyıcı değiliz; size satacağımız tek şey doğru cevap. Mallarınızı taşımanın ve depolamanın her yolunu maliyet, süre, risk ve karbon açısından karşılaştırır, size uyanı öneririz.',
     servicesTitle: 'Neler üzerinde çalışıyoruz',
-    servicesLead: 'Asıl işimiz tedarik zinciri ve veride altı alan, yöntem ise tek: gerçekleri netleştir, seçenekleri modelle, tek bir yön öner. Ayrıca web siteleri kuruyor ve yapay zekâ ile içerik hazırlıyoruz.',
+    servicesLead: 'Asıl işimiz tedarik zinciri ve veride altı alan, yöntem ise tek: gerçekleri netleştir, seçenekleri modelle, tek bir yön öner. Ayrıca web siteleri de kuruyoruz.',
     servicesMore: 'Tüm hizmetlerin ayrıntıları',
     marketsTitle: 'Kimlerle çalışıyoruz',
     marketsLead:
@@ -1606,22 +1553,6 @@ const tr: Dict = {
         'İletişim formu veya WhatsApp bağlantısı ve temel arama motoru ayarları',
       ],
     },
-    {
-      id: 'content',
-      tab: 'YZ ile içerik',
-      title: 'Yapay zekâ ile içerik',
-      text: 'Şirketiniz hakkında kısa videolar, paylaşımlar ve yazılar; yapay zekâ araçlarıyla daha hızlı hazırlanır. Konuları ve üslubu sizinle belirliyoruz, yapay zekâ taslak, görsel ve seslendirmede yardımcı oluyor, yayından önce her bilgiyi ve her satırı bir insan kontrol ediyor.',
-      questions: [
-        'Büyük bir pazarlama ekibi olmadan nasıl düzenli paylaşım yaparız?',
-        'Teknik bir ürünü sade bir dille nasıl anlatırız?',
-        'Yapay zekâ kullanırken kendi üslubumuzu nasıl koruruz?',
-      ],
-      deliverables: [
-        'Konuları ve tarihleriyle aylık içerik planı',
-        'Yayına hazır seslendirmeli kısa videolar, paylaşımlar ve yazılar',
-        'Her metnin şirketiniz gibi konuşması için kısa bir üslup rehberi',
-      ],
-    },
   ],
   questionsLabel: 'Cevapladığımız sorular',
   deliverablesLabel: 'Size teslim ettiklerimiz',
@@ -1710,9 +1641,9 @@ const tr: Dict = {
   servicesPage: {
     title: 'Hizmetler | Meridel Advisory',
     description:
-      'Tedarik zinciri ve lojistik danışmanlığı: hizmet maliyeti, depo yeri ve ağlar, stok ve ABC-XYZ analizi, taşıma ve koridorlar, lojistik emisyonları, veri analizi ve panolar. Ayrıca web siteleri ve yapay zekâ ile içerik.',
+      'Tedarik zinciri ve lojistik danışmanlığı: hizmet maliyeti, depo yeri ve ağlar, stok ve ABC-XYZ analizi, taşıma ve koridorlar, lojistik emisyonları, veri analizi ve panolar. Ayrıca şirket web siteleri.',
     h1: 'Hizmetler',
-    lead: 'Lojistiğin kârınızı nerede erittiğini hizmet maliyetinden başlayarak bulup düzeltiyoruz. Her proje net bir öneri ve ekibinizin kullanmaya devam ettiği araçlarla biter. Ayrıca şirket siteleri kuruyor ve yapay zekâ ile içerik hazırlıyoruz.',
+    lead: 'Lojistiğin kârınızı nerede erittiğini hizmet maliyetinden başlayarak bulup düzeltiyoruz. Her proje net bir öneri ve ekibinizin kullanmaya devam ettiği araçlarla biter. Ayrıca şirket siteleri de kuruyoruz.',
     independentTitle: 'Bağımsız olmak için kurulduk',
     independentText:
       'Navlun, depolama ya da yazılım satmıyoruz. Her seçeneği dürüstçe karşılaştırabilmemizi sağlayan da bu; finans ve operasyon birlikte baktığında önerilerimizin ayakta kalmasının nedeni de.',
@@ -1797,16 +1728,6 @@ const tr: Dict = {
       button: 'Bize yazın',
       cards: ['Ürünler', 'Teslimat', 'Fiyatlar'],
       langs: ['TR', 'EN', 'AZ'],
-    },
-    content: {
-      title: 'Konudan hazır paylaşıma',
-      steps: [
-        { label: 'Konu ve üslup', text: 'Sizinle birlikte belirliyoruz', who: 'Birlikte' },
-        { label: 'Taslak', text: 'Metin, görsel ve seslendirme', who: 'YZ ile' },
-        { label: 'Kontrol', text: 'Her bilgi ve her satır', who: 'Bir insan' },
-        { label: 'Yayın', text: 'Sizin onayınızdan sonra', who: 'Siz' },
-      ],
-      note: 'Onayınız olmadan hiçbir şey yayımlanmaz.',
     },
   },
   insights: en.insights,
