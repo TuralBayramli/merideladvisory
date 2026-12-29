@@ -250,6 +250,73 @@ What are you paying for, goods or air?
 #SupplyChain #Logistics #Packaging #Freight
 ```
 
+## Mon 2027-01-04: McDonald's Japan flew in its fries
+
+"True stories" / "Olmuş hadisə", story 5, in 3D (`../video/story3d/build_fries.py`). English 67 s, Azerbaijani 69 s. Sources are listed in `../voice/fries-by-plane-en.txt`.
+
+- Azerbaijani Instagram Reel: `2027-01-04-fries-by-plane-az.mp4`
+- English Instagram Reel and LinkedIn video: `2027-01-04-fries-by-plane-en.mp4`
+
+Instagram caption (Azerbaijani account):
+
+```
+Yaponiyada böyük kartof fri yoxdur. 🍟
+
+Dekabr 2014. Üç mindən çox McDonald's restoranı yalnız kiçik porsiya satır. Kartof Amerikadan gəmi ilə gəlirdi, amma qərb sahilindəki limanlarda əmək mübahisəsi işi ləngitdi. Şirkət min tondan çox kartofu təyyarə ilə gətirdi. Ən gülməlisi: kiçik porsiyadan istədiyiniz qədər ala bilərdiniz.
+
+2021-ci ilin sonunda hər şey təkrarlandı. Bu dəfə səbəb Kanadadakı daşqınlar idi.
+
+Nəticə: Dünya Bankına görə, təyyarə ilə daşıma adətən gəmidən 12–16 dəfə bahadır. Onsuz satış edə bilmədiyiniz məhsulu tapın və ondan əlavə ehtiyat saxlayın.
+
+Bəs sizin kartof friniz nədir? Şərhdə yazın 👇
+Hər həftə 4 yeni hadisə. İzləyin.
+
+#logistika #təchizatzənciri #biznes #ehtiyat #idxal
+```
+
+English Instagram caption (English account):
+
+```
+No large fries in Japan. 🍟
+
+December 2014. More than 3,000 McDonald's restaurants sold only small fries. The fries came from America by ship, and a labor dispute had slowed the West Coast ports. So the company flew in more than 1,000 tons. The funny part: you could buy as many small ones as you wanted.
+
+At the end of 2021 it happened again, this time after floods in Canada.
+
+The lesson: air freight is typically priced 12 to 16 times higher than sea freight (World Bank). Find the one product you cannot sell without, and keep extra stock of it.
+
+What is your French fry? Tell us below 👇
+Four new true stories every week. Follow for the next one.
+
+#supplychain #logistics #safetystock #business #truestory
+```
+
+LinkedIn text:
+
+```
+In December 2014, you could not buy large fries at McDonald's in Japan.
+
+The fries came from the United States by ship. A labor dispute had slowed the West Coast ports, and transit times to Japan at least doubled. More than 3,000 restaurants switched to small portions only, because some could have run out around New Year.
+
+Then the company did something expensive. It flew in more than 1,000 tons of frozen fries and sent another 1,600 tons by sea from the East Coast. By 5 January, all sizes were back.
+
+Seven years later it happened again, this time after floods near the port of Vancouver.
+
+Air freight is typically priced 12 to 16 times higher than sea freight, according to the World Bank. Sometimes it is still the right decision. It is better to make it before the shelf is empty.
+
+Three things to check this week:
+- Which one product can you not sell without?
+- How many days of stock do you hold, and how many days late could the next delivery be?
+- Which second route or supplier could you use, and at what cost?
+
+How to size the extra stock:
+https://merideladvisory.com/insights/safety-stock/
+
+What is your French fry?
+
+#SupplyChain #Logistics #SafetyStock #RiskManagement
+```
+
 ## Tue 2027-01-05: Landed cost
 
 - Instagram Reel: `2027-01-05-landed-cost-az.mp4` (52 s, Azerbaijani)
@@ -418,7 +485,6 @@ One a working day is enough to stay ahead (the Gemini voice allows about 10 line
 
 | Date | Topic | Article to link |
 |---|---|---|
-| Mon 2027-01-04 | True stories 5: McDonald's Japan flew in French fries by plane | `/insights/safety-stock/` |
 | Wed 2027-01-06 | True stories 6: Target in Canada, empty shelves and full warehouses because of wrong data (2013 to 2015); end with the lesson about data | `/insights/automated-reporting/` |
 | Fri 2027-01-08 | True stories 7: Hershey could not deliver its Halloween sweets after a new computer system (1999) | `/insights/logistics-dashboards/` or the closest |
 | Sun 2027-01-10 | True stories 8: the "Yellow Fleet", ships trapped in the Suez Canal for eight years (1967 to 1975) | `/insights/middle-corridor/` or the closest |

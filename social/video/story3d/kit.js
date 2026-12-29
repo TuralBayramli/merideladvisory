@@ -2,6 +2,7 @@
 // Every update takes the time t, so a frame always looks the same whenever it is drawn.
 import * as THREE from '../../../node_modules/three/build/three.module.js';
 import { RoundedBoxGeometry } from '../../../node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from '../../../node_modules/three/examples/jsm/utils/BufferGeometryUtils.js';
 import TOYS from './toys.js';
 import EARTH from './earth.js';
 export { THREE, RoundedBoxGeometry };
@@ -176,3 +177,31 @@ export function truckParts({ cab = '#ff3d2e', box = '#fff3dc', open = false } = 
 export const cartonParts = (w = 2.8, h = .34, d = 1.8, c = '#c98f4e') => [[rbox(w, h, d, .03), mat(c, { roughness: .75 })], [rbox(w + .012, h + .012, .2, .02), mat('#ecd2a0', { roughness: .4 })]];
 export function sofa(c = '#ff5a4a') { const m = mat(c, { roughness: .75, envMapIntensity: .4 }), l = mat(new THREE.Color(c).lerp(new THREE.Color('#fff'), .16), { roughness: .8, envMapIntensity: .4 }); return solid([[at(rbox(4.6, .75, 1.9, .16), 0, .6, 0), m], [at(rbox(4.4, 1.5, .6, .26), 0, 1.35, -.78), m], ...[-1, 1].map((s) => [at(rbox(.62, 1.35, 2, .28), 2.25 * s, .95, 0), m]), ...[-1, 1].map((s) => [at(rbox(1.92, .42, 1.45, .18), .97 * s, 1.12, .18), l]), ...[-1, 1].map((s) => [at(rbox(1.86, 1.05, .42, .2), .96 * s, 1.75, -.38, -.18), l]), ...[[-2, .7], [2, .7], [-2, -.7], [2, -.7]].map(([x, z]) => [at(new THREE.CylinderGeometry(.09, .07, .3, 12), x, .12, z), mat('#4a2412')])]); }
 export function balloon(c = '#ff3d2e') { const p = []; for (let i = 0; i <= 28; i++) { const a = i / 28 * Math.PI, r = Math.sin(a) * (1 - .16 * (1 - Math.cos(a)) * .5); p.push(new THREE.Vector2(Math.max(.0001, r), Math.cos(a) * 1.18)); } const g = solid([[new THREE.LatheGeometry(p.reverse(), 48), mat(c, { roughness: .12, envMapIntensity: 1.3, side: THREE.DoubleSide })], [at(new THREE.ConeGeometry(.12, .18, 14), 0, -1.24, 0), mat(c)], [at(new THREE.CylinderGeometry(.012, .012, 2.6, 6), 0, -2.6, 0), mat('#fff3dc')]]); return g; }
+
+// ---- Added for the fries story: a pack of fries, a cargo plane, a small shop, a harbour crane, coins ----
+// Our own striped pack, not a real brand's. Base at y = 0, about 2.2 wide and 4 tall
+export function friesParts({ c = '#2d6bff', n = 30, seed = 4, full = true } = {}) {
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; const x = cv.getContext('2d'); x.fillStyle = '#fff3dc'; x.fillRect(0, 0, 256, 64); x.fillStyle = c; for (let i = 0; i < 5; i++) x.fillRect(i * 56, 0, 32, 64);
+  const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
+  const taper = (g, h) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const f = clampK(p.getY(i) / h), a = p.getX(i) / 1.1; p.setX(i, p.getX(i) * (.7 + .3 * f)); p.setZ(i, p.getZ(i) * (.72 + .28 * f)); if (f > .9 && p.getZ(i) > 0) p.setY(i, p.getY(i) - .42 * (1 - a * a)); } g.computeVertexNormals(); return g; };
+  const pack = taper(new THREE.BoxGeometry(2.2, 2.3, 1, 20, 8, 1).translate(0, 1.15, 0), 2.3), s = new THREE.Shape(); s.moveTo(-.77, .02); s.lineTo(-1.1, 2.3); s.quadraticCurveTo(0, 3.35, 1.1, 2.3); s.lineTo(.77, .02);
+  const back = new THREE.ExtrudeGeometry(s, { depth: .05, bevelEnabled: false, curveSegments: 20 }).translate(0, 0, -.55), P = [[pack, [0, 1, 2, 3, 4, 5].map((i) => (i === 2 ? mat('#33100a', { roughness: .9, envMapIntensity: .1 }) : mat('#fff', { map: tx, roughness: .5 })))], [back, mat(c, { roughness: .5 })]];
+  if (full) { const r = rng(seed), G = []; for (let i = 0; i < n; i++) { const u = (i % 8) / 7 - .5, w = Math.floor(i / 8) / 3.4 - .42, h = 2.1 + r() * 1.1; const g = new RoundedBoxGeometry(.21, h, .21, 1, .03); g.rotateZ(-u * .42 + (r() - .5) * .16); g.rotateX((r() - .5) * .08 + w * .1); g.translate(u * 1.85, 1.2 + h / 2 + (.5 - Math.abs(u)) * .55 - w * .3, w * .55); G.push(g); } P.push([mergeGeometries(G), mat('#ffc62e', { roughness: .55, envMapIntensity: .5 })]); }
+  return P;
+}
+const clampK = (v) => Math.max(0, Math.min(1, v));
+// Cargo plane, nose to +x, about 15 long, wings 15 wide, middle of the body at y = 0
+export function plane(c = '#ff3d2e') {
+  const w = mat('#fff6e8', { roughness: .22 }), m = mat(c, { roughness: .25 }), dk = mat('#17263f', { roughness: .1 }), gr = mat('#c9d2de', { roughness: .3, metalness: .3 }), wing = (pts, d) => { const s = new THREE.Shape(); s.moveTo(...pts[0]); pts.slice(1).forEach((p) => s.lineTo(...p)); return new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: .05, bevelThickness: .05, bevelSegments: 2 }); };
+  const prof = [[0, -7.4], [.25, -7.3], [.55, -6], [.95, -3.6], [1.1, -2], [1.1, 4.4], [1.02, 5.6], [.8, 6.5], [.45, 7.1], [0, 7.35]].map(([r, y]) => new THREE.Vector2(r, y)), body = new THREE.LatheGeometry(new THREE.SplineCurve(prof).getPoints(60).map((p) => new THREE.Vector2(Math.max(0, p.x), p.y)), 40).rotateZ(-Math.PI / 2), P = [[body, w]];
+  const W = wing([[1.9, 0], [-.6, 7.4], [-1.6, 7.4], [-1.5, 0]], .12).rotateX(-Math.PI / 2); P.push([W.clone().translate(0, -.45, -.6), gr], [wing([[1.9, 0], [-.6, -7.4], [-1.6, -7.4], [-1.5, 0]], .12).rotateX(-Math.PI / 2).translate(0, -.45, .6), gr]);
+  P.push([wing([[-5.2, .5], [-6.6, 3.3], [-7.5, 3.3], [-7, .4]], .14).translate(0, 0, -.07), m]); for (const s of [1, -1]) P.push([wing([[-5.6, 0], [-6.8, 2.8 * s], [-7.4, 2.8 * s], [-7, 0]], .08).rotateX(-Math.PI / 2).translate(0, .25, 0), m]);
+  for (const [x, z] of [[1.1, 2.6], [.1, 4.9], [1.1, -2.6], [.1, -4.9]]) { P.push([new THREE.CylinderGeometry(.42, .34, 1.5, 24).rotateZ(-Math.PI / 2).translate(x, -.95, z), m], [new THREE.CylinderGeometry(.33, .33, .06, 24).rotateZ(-Math.PI / 2).translate(x + .75, -.95, z), dk]); }
+  P.push([new RoundedBoxGeometry(.5, .32, 1.25, 2, .08).rotateZ(-.45).translate(6.35, .52, 0), dk], [new THREE.CylinderGeometry(1.115, 1.115, 6.6, 40, 1, true, -.12, .24).rotateZ(-Math.PI / 2).translate(1, 0, 0), m]);
+  return solid(P);
+}
+// Small shop, front to +z, 4 wide; the window has its own material so it can go dark
+export function shopParts(c = '#ff3d2e') { const lit = mat('#ffe9a8', { emissive: '#ffc85a', emissiveIntensity: .9 }); return [[new RoundedBoxGeometry(4, 2.4, 3, 2, .08).translate(0, 1.2, 0), mat('#fff3dc', { roughness: .6 })], [new RoundedBoxGeometry(4.4, .7, 3.4, 2, .1).translate(0, 2.6, 0), mat(c, { roughness: .4 })], [new THREE.BoxGeometry(2.2, 1.2, .06).translate(-.6, 1.25, 1.52), lit], [new THREE.BoxGeometry(.85, 1.6, .06).translate(1.3, .8, 1.52), lit]]; }
+// Harbour crane, about 26 tall, its arm out to +z over the water
+export function crane(c = '#ffb21a') { const m = mat(c, { roughness: .4 }), d = mat('#33405e'), b = (w, h, e, x, y, z, rx = 0) => [new THREE.BoxGeometry(w, h, e).rotateX(rx).translate(x, y, z), m], P = []; for (const x of [-4, 4]) { for (const z of [-5, 5]) P.push(b(.9, 18, .9, x, 9, z)); P.push(b(.7, .8, 10, x, 6, 0), b(.7, .8, 40, x * .45, 18.4, 8), b(.6, 8, .6, x * .5, 22, 0), b(.35, .35, 25, x * .45, 22.2, 12.4, .3)); } P.push(b(8.6, .9, .9, 0, 17.6, -5), b(8.6, .9, .9, 0, 17.6, 5), b(8.6, .8, .8, 0, 6, 5), [new THREE.BoxGeometry(4, 3, 5).translate(0, 20.4, -7), d], [new THREE.BoxGeometry(2, 2, 2).translate(0, 17, 12), d]); return solid(P); }
+export const coinParts = () => { const g = mat('#ffb91f', { metalness: .55, roughness: .28, envMapIntensity: 1.3 }); return [[new THREE.CylinderGeometry(1, 1, .24, 48), g], [new THREE.TorusGeometry(.8, .045, 8, 40).rotateX(Math.PI / 2).translate(0, .12, 0), g]]; };
