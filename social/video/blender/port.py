@@ -9,16 +9,20 @@ from mathutils import Vector
 from kit import *
 
 ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('a', type=int); ap.add_argument('b', type=int)
-ap.add_argument('--size', default='720x1280'); ap.add_argument('--samples', type=int, default=40); ap.add_argument('--step', type=int, default=1)
-A = ap.parse_args(); FPS = 30; TOTAL = 180
+ap.add_argument('--size', default='720x1280'); ap.add_argument('--samples', type=int, default=40); ap.add_argument('--step', type=int, default=1); ap.add_argument('--look', default='night', choices=['night', 'morning'])
+A = ap.parse_args(); DAY = A.look == 'morning'; FPS = 30; TOTAL = 180
 sc = reset(); q = random.Random(4)
 here = os.path.dirname(os.path.abspath(__file__))
 font = bpy.data.fonts.load(os.path.join(here, 'hull-font.ttf'))
 
 # materials
-CP = paint('cpaint', None, .36, .6, .42); FR = paint('cframe', '#3a3f45', .5, .6, .6); ST = plain('steel', '#9aa0a6', .35, .9); WH = plain('label', '#d9d6cc', .5)
-HULL = paint('hull', '#2a4f92', .34, .45, .36, plates=(5.2, 1.7)); BOOT = paint('boot', '#7a1d16', .5, .6, .5); GOLD = paint('gold', '#c2a574', .4, .3, 0, streak=False)
-WHITE = paint('white', '#d8d4c8', .4, .35, .25); CRANE = paint('crane', '#b8412a', .4, .45, .3); DARK = plain('dark', '#15181d', .5); RUB = plain('rubber', '#0b0b0c', .7); YEL = paint('yel', '#d9a21b', .45, .5, .3)
+if DAY:                                                      # lamps are off by day
+    _g, _l = glow, light
+    def glow(name, color, power, vary=False): return plain(name, {'lamp': '#e8e6de', 'cool': '#e8e6de', 'win': '#1c2833', 'winb': '#1c2833', 'city': '#6d7c8a', 'txt': '#efe9dd'}[name], .12) if name in ('lamp', 'cool', 'win', 'winb', 'city', 'txt') else _g(name, color, power * (.25 if name == 'red' else 1), vary)
+    def light(kind, *a, **k): o = _l(kind, *a, **k); o.data.energy = 0; o.hide_render = True; return o
+CP = paint('cpaint', None, .5 if DAY else .36, .65, .55 if DAY else .42); FR = paint('cframe', '#3a3f45', .5, .6, .6); ST = plain('steel', '#6f7478' if DAY else '#9aa0a6', .62 if DAY else .35, .5 if DAY else .9); WH = plain('label', '#d9d6cc', .5)
+HULL = paint('hull', '#1b3157' if DAY else '#2a4f92', .34, .55 if DAY else .45, .38 if DAY else .36, plates=(5.2, 1.7)); BOOT = paint('boot', '#7a1d16', .5, .6, .5); GOLD = paint('gold', '#c2a574', .4, .3, 0, streak=False)
+WHITE = paint('white', '#d8d4c8', .4, .35, .25); CRANE = paint('crane', '#8a3524' if DAY else '#b8412a', .5 if DAY else .4, .55, .5 if DAY else .3); DARK = plain('dark', '#15181d', .5); RUB = plain('rubber', '#0b0b0c', .7); YEL = paint('yel', '#d9a21b', .45, .5, .3)
 CONC = paint('conc', '#5c5b58', .7, .5, 0); WIN = glow('win', '#ffc070', 7); WINB = glow('winb', '#ffd9a0', 11); LAMP = glow('lamp', '#ffd2a0', 160); COOL = glow('cool', '#cfe2ff', 120); RED = glow('red', '#ff1a08', 26); CITY = glow('city', '#ffb765', 3.2, True)
 TXT = glow('txt', '#ffcf80', .75); ROPE = plain('rope', '#8a7750', .9)
 CM = container_mesh([CP, FR, ST, WH])
@@ -29,9 +33,9 @@ def cont(x, y, z, c=None, rot=0, parent=None):
     o = link(bpy.data.objects.new('c', CM), parent); o.location = (x, y, z); o.rotation_euler.z = rot; o.color = lin(c or q.choice(COLS)); return o
 
 
-night_sky(2.1)
-m = M(); m.quad((-9, -40, 0), (90, -40, 0), (90, 420, 0), (-9, 420, 0)); m.obj('ground', [wet_ground(FPS)])
-m = M(); m.quad((-500, -60, -3.2), (-9, -60, -3.2), (-9, 900, -3.2), (-500, 900, -3.2)); m.obj('water', [water(FPS)])
+day_sky() if DAY else night_sky(2.1)
+m = M(); m.quad((-9, -40, 0), (90, -40, 0), (90, 420, 0), (-9, 420, 0)); m.obj('ground', [dry_ground() if DAY else wet_ground(FPS)])
+m = M(); m.quad((-500, -60, -3.2), (-9, -60, -3.2), (-9, 900, -3.2), (-500, 900, -3.2)); m.obj('water', [water(FPS, DAY)])
 
 # quay edge, rails, bollards
 m = M(); m.box((-8.85, 190, -.02), (.7, 460, .5)); m.box((-9.3, 190, -2), (.4, 460, 4)); m.obj('kerb', [CONC], bevel=.05)
@@ -188,7 +192,7 @@ m.obj('pallets', [WD])
 # ---- far shore: city lights ----
 CB = plain('citywall', '#0c0f18', .9); wins = []
 for i in range(46):
-    x = -420 + i * 12.5 + q.uniform(-4, 4); w, h, y = q.uniform(9, 20), q.choice([14, 20, 28, 40, 60]) * q.uniform(.7, 1.2), 560 + q.uniform(0, 70)
+    x = -420 + i * 12.5 + q.uniform(-4, 4); w, h, y = q.uniform(9, 20), q.choice([14, 20, 28, 40, 60]) * q.uniform(.7, 1.2) * (.38 if DAY else 1), 560 + q.uniform(0, 70)
     m = M(); m.box((x, y, h / 2 - 3), (w, 12, h)); m.obj('b', [CB]); m = M()
     for a in range(int(w / 2.6)):
         for b in range(int(h / 3.4)):
@@ -206,11 +210,11 @@ def worker(x, y, a):
 worker(-2.6, 27, 2.4); worker(-3.7, 27.5, -1.2)
 
 RM = N('rainm'); RM = RM.out(RM('MixShader', i0=.75, i1=RM('Emission', Color=(.55, .62, .75, 1), Strength=.30), i2=RM('BsdfTransparent')))
-move_rain = rain(((-22, 14), (1.5, 36), (0, 28)), 5400, RM, FPS)
+move_rain = (lambda *a: None) if DAY else rain(((-22, 14), (1.5, 36), (0, 28)), 5400, RM, FPS)
 
 # ---- camera and motion ----
 cam = link(bpy.data.objects.new('cam', bpy.data.cameras.new('cam'))); sc.camera = cam; cam.data.sensor_fit = 'VERTICAL'; cam.data.sensor_height = 36; cam.data.lens = 24; cam.data.clip_end = 2000
-cam.data.dof.use_dof = True; cam.data.dof.focus_distance = 22; cam.data.dof.aperture_fstop = 5.6
+cam.data.dof.use_dof = True; cam.data.dof.focus_distance = 22; cam.data.dof.aperture_fstop = 8 if DAY else 5.6
 def at_frame(s, *_):
     t = s.frame_current_final / FPS; k = t / (TOTAL / FPS); e = k * k * (3 - 2 * k)
     cam.location = (3.6 - 1.6 * e, -9 + 6 * e, 1.3 + .8 * e); tgt = Vector((-9.0 + .6 * e, 38, 12.2 + .9 * e)); cam.rotation_euler = (tgt - cam.location).to_track_quat('-Z', 'Y').to_euler()

@@ -2,7 +2,7 @@ name: Render 3D scene
 
 # Renders a Blender scene from social/video/blender/ on many machines at once and joins the frames.
 # Starts when social/video/blender/render.json changes on a claude/ branch, or by hand.
-# render.json: {"scene": "port.py", "frames": 180, "size": "720x1280", "samples": 40, "name": "port-night"}
+# render.json: {"scene": "port.py", "frames": 180, "size": "720x1280", "samples": 28, "look": "morning", "name": "port-morning"}
 # The finished clip (no text, no sound) is saved on the same branch in social/video/blender/out/.
 
 on:
@@ -15,8 +15,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: render-3d-${{ github.ref }}
-  cancel-in-progress: true
+  group: render-3d-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   frames:
@@ -37,9 +37,9 @@ jobs:
           PART: ${{ matrix.part }}
         run: |
           cd social/video/blender
-          read SCENE N SIZE S < <(python -c "import json;d=json.load(open('render.json'));print(d['scene'],d['frames'],d['size'],d['samples'])")
-          python "$SCENE" /tmp/exr $((N * PART / 18)) $((N * (PART + 1) / 18)) --size "$SIZE" --samples "$S" | grep -E '^frame|Error'
-          python grade.py /tmp/exr /tmp/png
+          read SCENE N SIZE S LOOK < <(python -c "import json;d=json.load(open('render.json'));print(d['scene'],d['frames'],d['size'],d['samples'],d['look'])")
+          python "$SCENE" /tmp/exr $((N * PART / 18)) $((N * (PART + 1) / 18)) --size "$SIZE" --samples "$S" --look "$LOOK" | grep -E '^frame|Error'
+          python grade.py /tmp/exr /tmp/png --look "$LOOK"
       - uses: actions/upload-artifact@v5
         with: { name: 'png-${{ matrix.part }}', path: /tmp/png, retention-days: 3, compression-level: 0 }
 

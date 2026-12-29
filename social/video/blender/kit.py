@@ -178,11 +178,11 @@ def wet_ground(fps=30, slab=(3.2, 2.2)):
     return n.out(n('BsdfPrincipled', Base_Color=c, Roughness=ro, Normal=b2, IOR=1.4))
 
 
-def water(fps=30):
+def water(fps=30, day=False):
     n = N('water'); p = pos(n); t = clock(n, fps); mv = n('CombineXYZ', X=n.math('MULTIPLY', t, .35), Y=n.math('MULTIPLY', t, -.5), Z=n.math('MULTIPLY', t, .3))
     q = n('VectorMath', _set=dict(operation='ADD'), i0=p, i1=mv)
     h = n.math('ADD', n.noise(q, .35, 3), n.math('MULTIPLY', n.noise(q, 1.6, 5), .35))
-    return n.out(n('BsdfPrincipled', Base_Color=(.004, .010, .016, 1), Roughness=.06, IOR=1.33, Normal=n.bump(h, .9, .35)))
+    return n.out(n('BsdfPrincipled', Base_Color=(.018, .050, .055, 1) if day else (.004, .010, .016, 1), Roughness=.06, IOR=1.33, Normal=n.bump(h, .9, .35)))
 
 
 def night_sky(strength=1., glow_dir=(0, 1, 0)):
@@ -193,6 +193,39 @@ def night_sky(strength=1., glow_dir=(0, 1, 0)):
     base = n.ramp(z, (0., (.34, .16, .10, 1)), (.10, (.17, .10, .12, 1)), (.28, (.052, .056, .095, 1)), (.8, (.014, .020, .042, 1)))
     c = n.mix(cl, n.mix(.62, base, (.004, .006, .014, 1)), n.mix(.4, base, (.12, .11, .15, 1)))
     o = n.n.new('ShaderNodeOutputWorld'); n.put(o.inputs[0], n('Background', Color=c, Strength=strength)); bpy.context.scene.world = n.t
+
+
+def dry_ground(slab=(6., 5.)):
+    """Old concrete by day: slabs, joints, oil stains, tyre marks, small damp patches."""
+    n = N('ground'); p = pos(n)
+    br = n.n.new('ShaderNodeTexBrick'); br.offset = 0; n.put(br.inputs['Vector'], p)
+    for k, x in dict(Scale=1., Color1=(.82, .82, .82, 1), Color2=(1.12, 1.12, 1.12, 1), Mortar=(.22, .21, .20, 1)).items(): br.inputs[k].default_value = x
+    br.inputs['Mortar Size'].default_value = .018; br.inputs['Mortar Smooth'].default_value = .3; br.inputs['Brick Width'].default_value = slab[0]; br.inputs['Row Height'].default_value = slab[1]
+    grit = n.noise(p, 30, 9, .8); peb = n.noise(p, 130, 3, .7); mid = n.noise(p, 1.6, 9, .68); low = n.noise(p, .19, 6, .6)
+    c = n.mix(mid, (.115, .110, .100, 1), (.30, .29, .27, 1)); c = n.mix(.95, c, br.outputs[0], 'MULTIPLY'); c = n.mix(.75, c, n.ramp(grit, (.36, .45), (.64, 1.45)), 'MULTIPLY'); c = n.mix(.5, c, n.ramp(peb, (.35, .5), (.65, 1.4)), 'MULTIPLY')
+    crack = n.n.new('ShaderNodeTexVoronoi'); crack.feature = 'DISTANCE_TO_EDGE'; crack.inputs['Scale'].default_value = .33
+    n.put(crack.inputs['Vector'], n('VectorMath', _set=dict(operation='ADD'), i0=p, i1=n('VectorMath', _set=dict(operation='SCALE'), i0=n('TexNoise', 1, Vector=p, Scale=1.3, Detail=8.), Scale=1.3)))
+    ck = n.math('MULTIPLY', n.ramp(crack.outputs[0], (0., 1.), (.007, 0.)), n.ramp(low, (.48, 0.), (.56, 1.))); c = n.mix(n.math('MULTIPLY', ck, .85), c, (.02, .018, .016, 1))
+    oil = n.math('MULTIPLY', n.ramp(n.noise(p, .55, 7, .62), (.56, 0.), (.70, .75)), n.ramp(mid, (.3, .4), (.6, 1.))); c = n.mix(oil, c, (.030, .028, .026, 1))
+    x = n('SeparateXYZ', 0, Vector=p); tr = None                                       # tyre marks along the quay
+    for x0 in (.2, 2.2, 2.65, 4.6, 5.0):
+        d = n.math('ABSOLUTE', n.math('SUBTRACT', n.math('ADD', x, n.math('MULTIPLY', n.noise(p, .05, 1), 1.6)), x0 + .8)); k = n.ramp(d, (.10, 1.), (.30, 0.)); tr = k if tr is None else n.math('MAXIMUM', tr, k)
+    c = n.mix(n.math('MULTIPLY', tr, n.math('MULTIPLY', n.noise(p, 1, 6, .7, (3, .25, 1)), .85)), c, (.035, .034, .033, 1))
+    damp = n.ramp(n.math('ADD', n.math('MULTIPLY', low, .75), n.math('MULTIPLY', mid, .25)), (.565, 0.), (.60, 1.)); c = n.mix(n.math('MULTIPLY', damp, .62), c, (.030, .030, .030, 1))
+    ro = n.math('SUBTRACT', n.math('ADD', .62, n.math('MULTIPLY', grit, .3)), n.math('MULTIPLY', damp, .62), clamp=True)
+    h = n.math('ADD', n.math('ADD', n.math('MULTIPLY', grit, .5), n.math('MULTIPLY', peb, .2)), n.math('ADD', n.math('MULTIPLY', br.outputs[1], -1.6), n.math('MULTIPLY', ck, -1.4)))
+    return n.out(n('BsdfPrincipled', Base_Color=c, Roughness=n.math('MAXIMUM', ro, .05), Normal=n.bump(n.math('MULTIPLY', h, n.math('SUBTRACT', 1, n.math('MULTIPLY', damp, .85))), .7, .02)))
+
+
+def day_sky(elev=17, az=146, sun=9.):
+    """Early morning: physical sky, thin high clouds and a low warm sun. az: degrees from +y towards +x."""
+    n = N('sky', True); g = n('TexCoord'); sk = n.n.new('ShaderNodeTexSky'); sk.sky_type = 'MULTIPLE_SCATTERING'; sk.sun_disc = False; sk.sun_elevation = math.radians(elev); sk.sun_rotation = math.radians(az); sk.aerosol_density = 1.6
+    z = n('SeparateXYZ', 2, Vector=g); k = n.math('ADD', n.math('ABSOLUTE', z), .16); flat = n('VectorMath', _set=dict(operation='DIVIDE'), i0=g, i1=n('CombineXYZ', X=k, Y=k, Z=1.))
+    a = n.noise(flat, 1.1, 10, .60, (1, .55, 1)); b = n.noise(flat, 3.4, 8, .62, (1.6, .5, 1)); d = n.ramp(n.math('ADD', n.math('MULTIPLY', a, .7), n.math('MULTIPLY', b, .3)), (.47, 0.), (.70, .85))
+    base = n.mix(1., sk.outputs[0], (.115, .115, .115, 1), 'MULTIPLY'); c = n.mix(d, base, n.mix(n.ramp(z, (0., 0.), (.45, 1.)), (1.15, .80, .58, 1), (.86, .84, .86, 1)))
+    o = n.n.new('ShaderNodeOutputWorld'); n.put(o.inputs[0], n('Background', Color=c, Strength=.85)); bpy.context.scene.world = n.t
+    d = bpy.data.lights.new('sun', 'SUN'); d.energy = sun; d.angle = math.radians(.6); d.color = (1., .76, .52); o = link(bpy.data.objects.new('sun', d)); e, t = math.radians(elev), math.radians(az)
+    o.rotation_euler = Vector((-math.sin(t) * math.cos(e), -math.cos(t) * math.cos(e), -math.sin(e))).to_track_quat('-Z', 'Y').to_euler()
 
 
 # ---------- models ----------
