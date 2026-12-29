@@ -57,7 +57,7 @@ jobs:
         run: |
           cd social/video/blender; mkdir -p out
           NAME=$(python3 -c "import json,re;print(re.sub(r'[^a-z0-9-]','',json.load(open('render.json'))['name']))")
-          ffmpeg -v error -y -framerate 30 -i /tmp/png/%04d.png -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p "out/$NAME.mp4"
+          ffmpeg -v error -y -framerate 30 -i /tmp/png/%04d.png -c:v libx264 -preset slow -crf 21 -maxrate 16M -bufsize 24M -pix_fmt yuv420p "out/$NAME.mp4"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add out && git commit -m "3D render: $NAME [skip ci]" && git pull -q --rebase && git push
