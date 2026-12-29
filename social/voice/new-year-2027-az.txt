@@ -1,0 +1,9 @@
+# Voiceover for social/video/new-year-2027-az.html (Azerbaijani): New Year greeting for 31 December 2026, in 3D
+# "Yola salmaq" means both to see off the old year and to send off a shipment. 31 December is also World Azerbaijanis Solidarity Day.
+# voice: gemini:Charon
+# lang: az-AZ
+# style: Read this aloud in Azerbaijani as a native speaker from Baku, like a warm and sincere New Year greeting to friends and customers: smiling, friendly, unhurried but lively, clear pronunciation, natural Azerbaijani stress and intonation
+
+Köhnə ili yola salırıq. Bu il bizimlə olduğunuz üçün təşəkkür edirik.
+
+Yeni ildə yükünüz vaxtında çatsın, rəfləriniz dolu, xərcləriniz az olsun. Həmrəylik Gününüz və yeni iliniz mübarək!

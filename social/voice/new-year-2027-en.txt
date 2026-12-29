@@ -1,0 +1,8 @@
+# Voiceover for social/video/new-year-2027-en.html (English): New Year greeting for 31 December 2026, in 3D
+# voice: gemini:Charon
+# lang: en-US
+# style: Read this aloud in American English, like a warm and sincere New Year greeting to friends and customers: smiling, friendly, unhurried but lively, clear pronunciation
+
+Twenty twenty-six is almost delivered. Thank you for being with us this year.
+
+In twenty twenty-seven, may your goods arrive on time, your shelves stay full, and your costs stay low. Happy New Year!
