@@ -126,7 +126,7 @@ Tural's decisions: 23 December 2026, the explainers teach but followers come for
 
 Suggested times (Baku time; Dubai is the same time zone, UTC+4):
 
-The weekly schedule (Tural's decision, 27 December 2026), every slot at 09:30:
+The weekly schedule (Tural's decision, 27 December 2026). Times since 29 December 2026: Azerbaijani Instagram at 13:00 Monday to Friday and 20:00 on Sunday; English Instagram at 18:30 (new videos at 13:00 up to 11 January 2027, while older ones use 18:30); LinkedIn at 09:30.
 
 | Day | Azerbaijani Instagram | English Instagram | LinkedIn company page |
 |---|---|---|---|
