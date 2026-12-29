@@ -1,0 +1,13 @@
+# Voiceover for social/video/fries-by-plane-az.html (Azerbaijani): "True stories" series, story 5, in 3D
+# One paragraph per scene, separated by a blank line. Write numbers as words. Sources: see fries-by-plane-en.txt
+# voice: gemini:Charon
+# lang: az-AZ
+# style: Read this aloud in Azerbaijani as a native speaker from Baku, like a storyteller in a short true-crime documentary: lively, a little dramatic, brisk pace, clear pronunciation, natural Azerbaijani stress and intonation
+
+Yaponiya, iki min on dördüncü ilin dekabrı. McDonald's-a girib böyük kartof fri istəyirsiniz. Cavab: bağışlayın, yalnız kiçik var. Üç mindən çox restoranda kartof tezliklə tükənə bilərdi.
+
+Niyə? Kartof Amerikadan gəmi ilə gəlirdi. Amma qərb sahilindəki limanlarda əmək mübahisəsi işi ləngitdi. Yol iki dəfə, bəzən daha çox uzandı. Onda McDonald's bahalı bir qərar verdi: kartofu təyyarə ilə gətirdi. Min tondan çox.
+
+Ən gülməlisi nə idi? Kiçik kartofdan istədiyiniz qədər ala bilərdiniz. Yanvarda böyük porsiyalar geri qayıtdı. Amma iki min iyirmi birinci ildə hər şey təkrarlandı. Bu dəfə səbəb Kanadadakı daşqınlar idi. Və yenə yalnız kiçik kartof.
+
+Malı təyyarə ilə gətirmək gəmidən on iki dəfə baha başa gələ bilər. Ehtiyat planı olmayanda qiymət belə olur. Ona görə onsuz satış edə bilmədiyiniz məhsulu tapın və ondan əlavə ehtiyat saxlayın. Bəs sizin kartof friniz nədir?
