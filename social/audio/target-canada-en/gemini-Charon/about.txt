@@ -1,0 +1,2 @@
+gemini:Charon (en-US)
+Gemini model gemini-3.1-flash-tts-preview, style: Read this aloud in American English, like a storyteller in a short true-crime documentary: lively, a little dramatic, warm humour, brisk pace, clear pronunciation
