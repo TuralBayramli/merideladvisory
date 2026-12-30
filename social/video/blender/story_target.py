@@ -12,10 +12,10 @@ SOUND = dict(
 TEXT = dict(
     en=dict(
         shots=[('1|', 'aisle', 0), ('1|People walk in', 'shelf', .3), ('1|But the warehouses', 'racks', .4), ('1|that trucks wait', 'yard', .3),
-               ('2|', 'screen', 0), ('2|Inches instead', 'bench', .3), ('2|Then a team', 'belt', 0),
+               ('2|', 'rule', 2.6), ('2|For about', 'screen', 0), ('2|Inches instead', 'bench', .3), ('2|Then a team', 'belt', 0),
                ('3|', 'misfit', .5), ('3|and the system could', 'find', .3), ('3|The funny part', 'count', 0), ('3|So workers', 'towels', .35, 4.95), ('3|In twenty fifteen', 'closing', .6),
-               ('4|', 'truck', 0), ('4|So before you buy', 'screen', 3.6), ('4|Take ten', 'ten', 0), ('4|measure them', 'rule', .4), ('4|How many are', 'belt', 2.9), ('5|', 'ten', 3)],
-        heads=[('1|', '1|People walk in', '<span style="font-size:136px">Empty shelves.<br><b>Full warehouses.</b></span>'), ('2|For about', '2|Inches instead', '<b>75,000</b><br>products'), ('2|Only about', '3|', '<span style="font-size:124px">Only <b>30%</b> correct</span>'), ('3|In twenty fifteen', '4|', '<b>133 stores</b><br>closed'), ('4|How many are', '5|', '<span style="font-size:118px">How many are <b>right?</b></span>')],
+               ('4|', 'truck', 0), ('4|So before you buy', 'screen', 3.6), ('4|Take ten', 'ten', 0), ('4|measure them', 'rule', .4), ('4|How many are', 'belt', 2.9), ('5|', 'ten', 1)],
+        heads=[('1|', '1|People walk in', '<span style="font-size:136px">Empty shelves.<br><b>Full warehouses.</b></span>'), ('2|For about', '2|Inches instead', '<b>75,000</b><br>products'), ('2|Only about', '3|', '<span style="font-size:124px">Only <b>30%</b> correct</span>'), ('3|In twenty fifteen', '4|', '<b>133 stores</b><br>closed'), ('4|How many are', '5|', '<span style="font-size:104px">How many are <b>right?</b></span>')],
         caps=[('1|', 'Canada, 2013'), ('1|Target opens', 'Target opens its new stores'), ('1|People walk in', 'People find <b>empty shelves</b>'), ('1|But the warehouses', 'But the warehouses are <b>so full</b>'), ('1|that trucks wait', 'that trucks <b>wait outside</b>'), ('1|How is that', 'How is that possible?'),
               ('2|', 'The answer was <b>in the data</b>'), ('2|For about', 'People typed it in <b>in a hurry</b>'), ('2|Inches instead', '<b>Inches</b> instead of centimeters'), ('2|Width instead', '<b>Width</b> instead of length'), ('2|Then a team', 'Then a team checked the system'), ('2|Only about', 'by the team’s own estimate'),
               ('3|', 'So boxes <b>did not fit</b> on the shelves'), ('3|and the system could', 'and the system <b>could not find</b> the goods'), ('3|The funny part', 'The funny part?'), ('3|The system says', 'The system says <b>12</b> packs'), ('3|but the box', 'but the box has <b>10</b>'), ('3|So workers', 'So workers put in <b>two more</b>'), ('3|and taped', 'and <b>taped it shut</b>'), ('3|In twenty fifteen', 'In 2015, Target left Canada'),
@@ -23,9 +23,9 @@ TEXT = dict(
         end='Follow for more stories'),
     az=dict(
         shots=[('1|', 'aisle', 0), ('1|İnsanlar içəri', 'shelf', .3), ('1|Anbarlar isə', 'racks', .4), ('1|yük maşınları', 'yard', .3),
-               ('2|', 'screen', 0), ('2|Santimetr əvəzinə', 'bench', .3), ('2|Sonra bir komanda', 'belt', 0),
+               ('2|', 'rule', 2.6), ('2|Təxminən', 'screen', 0), ('2|Santimetr əvəzinə', 'bench', .3), ('2|Sonra bir komanda', 'belt', 0),
                ('3|', 'misfit', .5), ('3|sistem isə malı', 'find', .3), ('3|Ən gülməlisi', 'count', 0), ('3|İşçilər qutunu', 'towels', .35, 4.95), ('3|İki min on beşinci', 'closing', .6),
-               ('4|', 'truck', 0), ('4|Ona görə yeni', 'screen', 3.6), ('4|On məhsul', 'ten', 0), ('4|özünüz ölçün', 'rule', .4), ('4|Onlardan neçəsi', 'belt', 2.9), ('5|', 'ten', 3)],
+               ('4|', 'truck', 0), ('4|Ona görə yeni', 'screen', 3.6), ('4|On məhsul', 'ten', 0), ('4|özünüz ölçün', 'rule', .4), ('4|Onlardan neçəsi', 'belt', 2.9), ('5|', 'ten', 1)],
         heads=[('1|', '1|İnsanlar içəri', 'Rəflər boş.<br><b>Anbarlar dolu.</b>'), ('2|Təxminən', '2|Santimetr əvəzinə', '<b>75 000</b><br>məhsul'), ('2|Məlumatın yalnız', '3|', '<span style="font-size:124px">Yalnız <b>30%</b> düzgün</span>'), ('3|İki min on beşinci', '4|', '<b>133 mağaza</b><br>bağlandı'), ('4|Onlardan neçəsi', '5|', '<span style="font-size:118px">Neçəsi <b>düzgündür?</b></span>')],
         caps=[('1|', 'Kanada, 2013'), ('1|Target yeni', 'Target yeni mağazalarını açır'), ('1|İnsanlar içəri', 'İnsanlar <b>boş rəflər</b> görür'), ('1|Anbarlar isə', 'Anbarlar isə <b>o qədər doludur ki</b>'), ('1|yük maşınları', 'yük maşınları <b>çöldə növbə gözləyir</b>'), ('1|Bu necə', 'Bu necə ola bilər?'),
               ('2|', 'Cavab <b>məlumatlarda</b> idi'), ('2|Təxminən', 'Sistemə <b>tələsik</b>, əl ilə yazmışdılar'), ('2|Santimetr əvəzinə', 'Santimetr əvəzinə <b>düym</b>'), ('2|Uzunluq əvəzinə', 'Uzunluq əvəzinə <b>en</b>'), ('2|Sonra bir komanda', 'Sonra bir komanda sistemi yoxladı'), ('2|Məlumatın yalnız', 'komandanın öz hesablaması ilə'),

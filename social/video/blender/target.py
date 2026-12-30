@@ -191,7 +191,7 @@ def racks(sides=(-1, 1), y0=-4, bays=12, levels=5, gap=2.05, dense=.97):
 
 def hall(power=1.):
     world('#a9bdd6', .10); m = M(); m.quad((-30, -20, 0), (30, -20, 0), (30, 70, 0), (-30, 70, 0)); m.obj('floor', [slab_floor()]); YL = paint('yl', '#d3a01c', .5, .75, 0, streak=False)
-    m = M(); [m.box((s * 1.62, 20, .002), (.10, 80, .003)) for s in (-1, 1)]; m.obj('lines', [YL]); m = M(); m.quad((-30, -20, 12), (-30, 70, 12), (30, 70, 12), (30, -20, 12)); [m.box((0, y, 11.4), (60, .25, .7), 1) for y in range(-16, 66, 6)]; [m.box((x, 25, 11.0), (.12, 90, .12), 1) for x in (-4, 4)]; m.obj('roof', [plain('roof', '#8f9499', .7), plain('truss', '#70757a', .5)]); m = M(); m.box((0, 34, 6), (60, .3, 12)); m.obj('back', [plain('back', '#9aa3aa', .7)])
+    m = M(); [m.box((s * 1.62, 20, .002), (.10, 80, .003)) for s in (-1, 1)]; m.obj('lines', [YL]); m = M(); m.quad((-30, -20, 12), (-30, 70, 12), (30, 70, 12), (30, -20, 12)); [m.box((0, y, 11.4), (60, .25, .7), 1) for y in range(-16, 66, 6)]; [m.box((x, 25, 11.0), (.12, 90, .12), 1) for x in (-4, 4)]; m.obj('roof', [plain('roof', '#8f9499', .7), plain('truss', '#70757a', .5)]); m = M(); m.box((0, 34, 6), (60, .3, 12)); [m.box((s * 11.6, 20, 6), (.3, 90, 12)) for s in (-1, 1)]; m.obj('back', [plain('back', '#9aa3aa', .7)])
     lm = glow('hb', '#fff1dc', 45)
     for i in range(9):
         y = -6 + i * 5; m = M(); m.tube((0, y, 10.2), (0, y, 10.5), .30, 1, 28, .12); m.tube((0, y, 10.5), (0, y, 11.6), .015, 1, 8); m.tube((0, y, 10.19), (0, y, 10.2), .27, 0, 28); m.obj('hbay', [lm, DARKM], True)
@@ -252,8 +252,7 @@ if S in ('aisle', 'closing', 'misfit', 'shelf'):
         c = cart(); c.location = (-.35, 7.5, 0); c.rotation_euler.z = -.7; shoot(23, 4, (.15, .6, 1.5), (.05, -.6, 1.55), (0, 9, 1.6), (0, 9, 1.65), (-.35, 7.5, .8))
         def off(t, k):
             for i, (e, l) in enumerate(rows):
-                on = 1. if t < 1.3 + (8 - i) * .42 else 0.; g = t - 1.3 - (8 - i) * .42
-                if -.16 < g < 0 and int(g * 40) % 2: on = .25
+                on = 1 - sm((t - 1.3 - (8 - i) * .42) / .10)
                 if i == 1: on = max(on, .10)
                 e.inputs[1].default_value = 9 * on + .02; l.data.energy = 95 * on
         updates.append(off); sc.world.node_tree.nodes['Background'].inputs[1].default_value = .035

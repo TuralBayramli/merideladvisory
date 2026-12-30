@@ -66,7 +66,7 @@ class Clip:
         return s.f
 
 
-enc = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '3400k', '-bufsize', '7M', '-pix_fmt', 'yuv420p', str(work / 'picture.mp4')], stdin=subprocess.PIPE)
+enc = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-maxrate', '3400k', '-bufsize', '7M', '-pix_fmt', 'yuv420p', str(work / 'picture.mp4')], stdin=subprocess.PIPE)
 N = round(TOTAL * FPS); want = {}
 for k, s in enumerate(shots): want[int((s[0] + (s[3] - s[0]) * .35) * FPS)] = 1; want[int(s[3] * FPS) - 3] = 1
 want[0] = 1; want[N - 5] = 1; stills = []; k = -1; clip = None

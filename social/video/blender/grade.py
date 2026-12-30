@@ -26,7 +26,7 @@ for p in sorted(glob.glob(os.path.join(A.src, '*.exr'))):
     fog = 1 - np.exp(-np.clip(z, 0, 900) / 260.); fog[z > 5000] = 0; yy = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]
     fogc = np.array([.085, .066, .075], np.float32) * (.55 + .7 * np.exp(-((yy - .60) / .22) ** 2))
     if A.look == 'morning': fogc = np.array([.55, .56, .60], np.float32) * np.ones_like(yy); fog = (1 - np.exp(-np.clip(z, 0, 900) / 1300.)) * (z < 5000)
-    if A.look == 'indoor': fogc = np.array([.30, .31, .32], np.float32) * np.ones_like(yy); fog = (1 - np.exp(-np.clip(z, 0, 200) / 260.)) * (z < 5000)
+    if A.look == 'indoor': fogc = np.array([.30, .31, .32], np.float32) * np.ones_like(yy); fog = cv2.GaussianBlur(1 - np.exp(-np.clip(z, 0, 40) / 420.), (0, 0), h * .008)     # soft: dark gaps between racks must not get hard grey patches
     c = c * (1 - fog[..., None] * .8) + fogc * fog[..., None]
     hot = np.minimum(np.maximum(c - ({'morning': 1.6, 'indoor': 1.3}.get(A.look, .9)), 0), 14); bl = np.zeros_like(c)
     for s, k in ((.003, .22), (.012, .12), (.04, .075), (.11, .045)): bl += cv2.GaussianBlur(hot, (0, 0), s * h) * k * (1 if s < .01 else 1.25)
