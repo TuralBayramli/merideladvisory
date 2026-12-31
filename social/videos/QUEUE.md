@@ -250,9 +250,9 @@ What are you paying for, goods or air?
 #SupplyChain #Logistics #Packaging #Freight
 ```
 
-## Mon 2027-01-04: McDonald's Japan flew in its fries
+## Mon 2027-01-04: McDonald's Japan flew in its fries (new version)
 
-"True stories" / "Olmuş hadisə", story 5, in 3D (`../video/story3d/build_fries.py`). English 67 s, Azerbaijani 69 s. Sources are listed in `../voice/fries-by-plane-en.txt`.
+"True stories" / "Olmuş hadisə", story 5, remade from real filmed clips (`../video/blender/story_fries.py`, clips from Pexels; no AI label needed). English 42 s, Azerbaijani 41 s. Sources are listed in `../voice/fries-by-plane-en.txt`. Approved by Tural on 31 December 2026. Instagram: Friday 1 January, 13:00 Baku, both pages.
 
 - Azerbaijani Instagram Reel: `2027-01-04-fries-by-plane-az.mp4`
 - English Instagram Reel and LinkedIn video: `2027-01-04-fries-by-plane-en.mp4`
@@ -260,35 +260,33 @@ What are you paying for, goods or air?
 Instagram caption (Azerbaijani account):
 
 ```
-Yaponiyada böyük kartof fri yoxdur. 🍟
+McDonald's kartof frini təyyarə ilə gətirdi. Niyə? 🍟
 
-Dekabr 2014. Üç mindən çox McDonald's restoranı yalnız kiçik porsiya satır. Kartof Amerikadan gəmi ilə gəlirdi, amma qərb sahilindəki limanlarda əmək mübahisəsi işi ləngitdi. Şirkət min tondan çox kartofu təyyarə ilə gətirdi. Ən gülməlisi: kiçik porsiyadan istədiyiniz qədər ala bilərdiniz.
+Yaponiya, dekabr 2014. Üç mindən çox restoranda yalnız kiçik porsiya satılırdı. Kartof Amerikadan gəmi ilə gəlirdi, amma qərb sahilindəki limanlarda əmək mübahisəsi işi ləngitdi. Şirkət min tondan çox kartofu təyyarə ilə gətirdi.
 
-2021-ci ilin sonunda hər şey təkrarlandı. Bu dəfə səbəb Kanadadakı daşqınlar idi.
+2021-ci ilin sonunda böyük porsiyalar yenə yoxa çıxdı. Bu dəfə səbəb Kanadadakı daşqınlar idi.
 
-Nəticə: Dünya Bankına görə, təyyarə ilə daşıma adətən gəmidən 12–16 dəfə bahadır. Onsuz satış edə bilmədiyiniz məhsulu tapın və ondan əlavə ehtiyat saxlayın.
+Dünya Bankına görə, təyyarə ilə daşıma adətən gəmidən 12–16 dəfə bahadır.
 
-Bəs sizin kartof friniz nədir? Şərhdə yazın 👇
-Hər həftə 4 yeni hadisə. İzləyin.
+Siz böyük kartof əvəzinə neçə kiçik alardınız? Şərhdə yazın 👇
 
-#logistika #təchizatzənciri #biznes #ehtiyat #idxal
+#McDonalds #kartoffri #Yaponiya #logistika #təchizatzənciri
 ```
 
 English Instagram caption (English account):
 
 ```
-No large fries in Japan. 🍟
+Why did McDonald's put its fries on planes? 🍟
 
-December 2014. More than 3,000 McDonald's restaurants sold only small fries. The fries came from America by ship, and a labor dispute had slowed the West Coast ports. So the company flew in more than 1,000 tons. The funny part: you could buy as many small ones as you wanted.
+Japan, December 2014. More than 3,000 restaurants sold only small fries. The fries came from America by ship, and a labor dispute had slowed the West Coast ports. So the company flew in more than 1,000 tons.
 
-At the end of 2021 it happened again, this time after floods in Canada.
+At the end of 2021 the large ones disappeared again, this time after floods in Canada.
 
-The lesson: air freight is typically priced 12 to 16 times higher than sea freight (World Bank). Find the one product you cannot sell without, and keep extra stock of it.
+Air freight is typically priced 12 to 16 times higher than sea freight (World Bank).
 
-What is your French fry? Tell us below 👇
-Four new true stories every week. Follow for the next one.
+How many small fries would you buy instead of one large? Tell us below 👇
 
-#supplychain #logistics #safetystock #business #truestory
+#McDonalds #fries #Japan #supplychain #truestory
 ```
 
 LinkedIn text:
