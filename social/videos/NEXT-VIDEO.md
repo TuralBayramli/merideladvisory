@@ -20,6 +20,15 @@ The steps for one run of the daily video job (09:20 Warsaw time, weekends includ
 7. `story/sfx.py`, then `add_music.py ... social/music/digital.mp3 ... --under-voice`.
 8. 3D files come out at about 40 MB. Encode once more with `-c:v libx264 -b:v 3800k -maxrate 6000k -bufsize 9000k -c:a copy`, so each file is under 32 MB.
 
+### Real filmed clips instead of 3D
+
+Tural prefers realistic videos to cartoon ones (29 and 30 December 2026) and approved Target in Canada, made from real clips (31 December 2026). Use this when free clips show the story well; otherwise stay with 3D. The files are in `social/video/blender/`.
+
+1. Find clips: read Pexels video search pages, then take each clip from `videos.pexels.com` (free for commercial use). No other company's logo, no recognisable person shown as an employee of the company in the story, and only clips that match the sentence.
+2. Copy `story_target2.py`: `CLIPS` (which clip, from which second, crop) and `TEXT` (cuts, headlines and captions, placed by the words of the voice). `stock.py STORY SRCDIR CLIPDIR` cuts the clips.
+3. `compose.py STORY LANG WORKDIR --shots CLIPDIR --voice VOICEDIR --script SCRIPT --check` makes one check sheet; without `--check` it makes the video (about 5 minutes for both languages side by side). It needs Python with `playwright`, `opencv-python-headless` and `numpy`.
+4. `add_music.py WORKDIR social/music/digital.mp3 OUT.mp4 --under-voice`. No beeps, clicks or tape sounds: Tural found the first version hard on the ear. `voice_cut.py` softens a recorded voice with the filter in `SOFT`, and can drop sentences.
+
 ## A knowledge video (Tuesday, Thursday)
 
 Drawn the same way as `social/video/freight-audit-en.html`, matching its article on the site, but with the opening, length, pace and ending from "Made for Instagram's ranking": no title card, and start from an everyday example. Check with `stills.py`; music `elegant.mp3` with `--under-voice`. Example figures are labelled as examples. One data video every other week.
