@@ -92,7 +92,7 @@ Everything renders with Python Playwright into `social/out/` (git-ignored). New 
 Tural's standard for every new video (8 and 9 December 2026), as in `video/ftl-ltl-en.html` and `video/ftl-ltl-az.html`:
 
 - Vertical 1080 × 1920. Make both versions of every video: English for LinkedIn, Azerbaijani for Instagram (as a Reel) and WhatsApp.
-- As long as the topic needs, usually 30 to 60 seconds. There is no 30-second limit, and the voice is not sped up.
+- Usually 25 to 40 seconds (30 December 2026, see "Made for Instagram's ranking"). The voice is not sped up.
 - Always a spoken voice-over, with a calm instrumental track quietly underneath (`add_music.py --under-voice`; `elegant.mp3` is the track for the illustrated videos from 21 December 2026: Tural chose this lighter corporate track, kept well under the voice).
 - English voice: Azure `en-US-AndrewMultilingualNeural` at rate +12%, if the key works: since 27 December 2026 Azure answers 401 (key refused), so English uses `gemini:Charon` with an English style line until Tural renews it. Azerbaijani voice: Google Gemini `gemini:Charon`, with the style line in `voice/xidmet-xerci-30.txt`. Never Azure's Babek for Azerbaijani: Tural found its pronunciation and intonation poor.
 - The Gemini key is free and allows about 10 speech requests a day (one per paragraph), so keep a script to about 5 paragraphs and make one video a day (4 or 5 lines in each language). The limit resets at midnight Pacific time (09:00 Warsaw).
@@ -104,13 +104,28 @@ Tural's standard for every new video (8 and 9 December 2026), as in `video/ftl-l
 - Every video also goes on the website: the matching article in `src/content/insights/en/` and `az/` (a new article if there is none) gets a 720p copy and a poster in `public/videos/` through its `video` field.
 - After each new video, update the notes of Tural's private team room page (artifact 19744851-e570-4ea2-8dbc-fa1816b2b294): db_get then db_write `reports/video` (finished videos with dates, next topics) and `reports/insta` (this week's videos), with today's date in `updated`. Its `decisions` collection holds tasks from his meetings there: start them only when he writes "do the team decisions" in the main chat.
 
+### Made for Instagram's ranking (every new video)
+
+Tural, 30 December 2026: make the videos the way that works best with Instagram's algorithm. Instagram names watch time, likes and sends as its strongest signals, and sends count most for reaching people who don't follow us. Where an older line in this guide differs, this section wins.
+
+- **First second:** the most surprising sentence is spoken and shown at once, with something moving. No logo, date, series label or title card at the start. The logo comes only at the end.
+- **Hook:** name a thing everybody knows (a food, a shop, a brand, a ship) and leave a question open. "KFC ran out of chicken. The chicken was not the problem." Not "What is OTIF?". It must be true: no invented danger, no health claims, no "they hide this from you".
+- **Length:** 25 to 40 seconds, one idea. About 60 to 90 spoken words in English; cut the script, never speed up the voice. Go longer only when the story really needs it.
+- **Pace:** a new picture every 2 to 3 seconds, and one new fact in every scene. The answer to the hook comes near the end, not in the second scene.
+- **Without sound:** every line is on screen in big letters, inside the safe area (y 250 to 1660).
+- **End:** one line that gives a reason to send it, for example "Send this to a friend who loves KFC" / "Bunu KFC sevən dostunuza göndərin", then the usual last line. No long business lesson: one short sentence is enough, the rest goes in the caption.
+- **Caption:** the first line is a second hook with the words people search for. Then 2 to 4 short lines, one easy question, and 3 to 5 exact hashtags.
+- **Cover:** a clear picture with at most 5 big words.
+- **Honest label:** if a video has realistic scenes that were generated, switch on Instagram's AI label when posting (`isAiGenerated: true` under `metadata.instagram` in Buffer). Realistic AI video without the label is not recommended to new people. Real Pexels clips and cartoon or toy looks don't need it.
+- **Check before rendering:** would someone with no interest in logistics stop in the first second, and who would they send it to? If there is no clear answer, rewrite the hook.
+
 ### True stories (Monday, Wednesday, Friday, Sunday)
 
 Tural's decisions: 23 December 2026, the explainers teach but followers come for something different; 27 December, four stories a week, because the first one (KFC) brought about 2,000 views on Instagram and new followers, and "more cool, 2D or 3D". Series name: "True stories" / "Olmuş hadisə".
 
 - 3D is the look from story 3 on: `video/story3d/` (`kit.js` has the toys, sea, ship, container, globe, beach, studio and light; `base3d.html` is the shell; copy `build_ducks.py` and write new shots like `ducks_shots.js`). It is drawn with three.js, about half a second a frame here, so a video takes 15 to 25 minutes to render: run it in the background. Then re-encode the final once with `-c:v libx264 -b:v 3800k -maxrate 6000k -bufsize 9000k -c:a copy` (3D files come out at about 40 MB; the library takes at most 32 MB a file and 64 MB a save). The 2D stories are in `video/story/` (`build_ever.py`, `ever_shots.js`, `base.html`); use 2D shots where 3D adds nothing.
 - Look: cinematic, saturated, full-colour screens, Anton in big sizes, hard cuts every 2 to 4 seconds, a caption for every line so it works without sound. The hook is on screen in the first frame.
-- Shape: what happened (hook), why, how bad it got (with one funny true detail), what we take from it, then a question to the viewer. The last line is "Follow for more stories" / "Yeni məlumatlar üçün səhifəmizi izləməyə davam edin" (Tural, 28 December 2026; never "Növbəti hadisə üçün izləyin").
+- Shape: what happened (hook), why, how bad it got (with one funny true detail), one short sentence on what we take from it, then a reason to send it. The question to the viewer goes in the caption. The last line is "Follow for more stories" / "Yeni məlumatlar üçün səhifəmizi izləməyə davam edin" (Tural, 28 December 2026; never "Növbəti hadisə üçün izləyin").
 - No series label on the video: "True stories" and "Olmuş hadisə" are only our own name for the series (Tural, 28 December 2026).
 - Only real, well-documented events. Check every date and number against at least two reliable reports and list them at the top of the voice script. Naming the well-known company in the story is fine; leave out logistics providers' names. Never clients, employers or partners. Neutral and good-humoured, never mocking.
 - Draw no real logos, mascots, packaging or adverts.
@@ -119,7 +134,7 @@ Tural's decisions: 23 December 2026, the explainers teach but followers come for
 
 ## Captions
 
-**Instagram, two accounts:** the Azerbaijani account (@merideladvisory) gets an Azerbaijani caption only, the English account (@merideladvisory.en) an English one (from 27 December 2026; before that one caption held both languages). 3 to 6 hashtags each, for example `#logistika #təchizatzənciri #anbar` and `#supplychain #logistics #business`. Links aren't clickable in captions, so say "link bioda" / "link in bio".
+**Instagram, two accounts:** the Azerbaijani account (@merideladvisory) gets an Azerbaijani caption only, the English account (@merideladvisory.en) an English one (from 27 December 2026; before that one caption held both languages). 3 to 5 hashtags each, for example `#logistika #təchizatzənciri #anbar` and `#supplychain #logistics #business`. Links aren't clickable in captions, so say "link bioda" / "link in bio".
 
 **LinkedIn (company page):** English, 120 to 220 words. The first line has to make people stop scrolling. Use short paragraphs and one concrete example. Link the matching article and add 3 or 4 hashtags (`#SupplyChain #Logistics #Inventory #MiddleCorridor`).
 
