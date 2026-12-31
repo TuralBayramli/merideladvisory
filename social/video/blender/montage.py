@@ -42,7 +42,8 @@ def at(c):
     if not c: return 0.
     n, s = c.split('|'); n = int(n); P = [p for p in pieces if p[0] == n]
     if not s: return P[0][3]
-    s = float(s); return next((p[3] + max(0, s - p[1]) for p in P if s < p[2]), P[-1][3] + P[-1][2] - P[-1][1])
+    s = float(s); Q = sorted(P, key=lambda p: p[1])                # sentences may be played in another order than recorded
+    return next((p[3] + max(0, s - p[1]) for p in Q if s < p[2]), Q[-1][3] + Q[-1][2] - Q[-1][1])
 
 
 shots = [[max(0, at(c[0]) - (.05 if k else 0)), *c[1:]] for k, c in enumerate(D['shots'])]; ends = [s[0] for s in shots[1:]] + [TOTAL]
