@@ -1,0 +1,13 @@
+# Voiceover for the Azerbaijani "Kodak and the atomic bomb" video: "True stories" series, made from real clips
+# One paragraph per scene, separated by a blank line. Write numbers as words. Sources: see kodak-box-en.txt
+# voice: gemini:Charon
+# lang: az-AZ
+# style: Read this aloud in Azerbaijani as a native speaker from Baku, like a storyteller in a short documentary: calm, curious, a little mysterious, brisk pace, clear pronunciation, natural Azerbaijani stress and intonation
+
+Bir karton qutu gizli atom bombasını ələ verdi. Amerika, min doqquz yüz qırx beşinci il. İnsanlar Kodakdan yeni rentgen plyonkası alır, amma plyonka artıq xarabdır. Niyə?
+
+Problem plyonkada deyildi. Problem onun kartonunda idi. Karton radioaktiv idi. Onu İndiana ştatında, çay kənarındakı bir kağız fabriki hazırlamışdı.
+
+Bundan üç həftə əvvəl Nyu-Meksikoda ilk atom bombası partladılmışdı. Gizli şəkildə. Külək tozu min altı yüz kilometrdən çox uzağa apardı. Yağış onu çaya yudu. Fabrik isə həmin çayın suyundan istifadə edirdi.
+
+Kodakın alimi bunu yalnız dörd il sonra dərc etdi. Əllinci illərdə isə dövlət plyonka istehsalçılarını radioaktiv tozdan xəbərdar etdi. Orada yaşayan insanları isə yox. Ona görə materialınızın haradan gəldiyini həmişə bilin.
