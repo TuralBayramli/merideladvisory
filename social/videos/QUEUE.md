@@ -480,6 +480,74 @@ https://merideladvisory.com/
 #MiddleCorridor #Logistics #SupplyChain #Azerbaijan #Freight
 ```
 
+## Fri 2027-01-08: A box gave away a secret atomic bomb (Kodak)
+
+"True stories" / "Olmuş hadisə", story 7, the first of the 2-week Instagram test, made from real filmed clips with two drawn shots (`../video/blender/story_kodak.py`, `kodak_shots.py`). English 44 s, Azerbaijani 45 s. Sources are listed in `../voice/kodak-box-en.txt`. Instagram: Tuesday 5 January, 13:00 Baku, both pages. Switch on Instagram's AI label (`isAiGenerated: true`): the atomic explosion is a realistic computer-made clip.
+
+- Azerbaijani Instagram Reel: `2027-01-08-kodak-box-az.mp4`
+- English Instagram Reel and LinkedIn video: `2027-01-08-kodak-box-en.mp4`
+
+Instagram caption (Azerbaijani account):
+
+```
+Bir karton qutu gizli atom bombasını necə ələ verdi? 📦
+
+Amerika, 1945-ci il. Kodakın yeni rentgen plyonkaları ləkəli çıxırdı. Səbəb plyonka yox, onun kartonu idi: karton radioaktiv idi.
+
+Onu İndiana ştatında çay kənarındakı fabrik hazırlamışdı. Üç həftə əvvəl isə Nyu-Meksikoda, 1 600 km-dən çox uzaqda, ilk atom bombası gizli sınaqdan keçirilmişdi. Külək və yağış tozu çaya gətirmişdi.
+
+Kodakın alimi J. H. Webb bunu yalnız 1949-cu ildə dərc etdi.
+
+Evinizdəki qutunun haradan gəldiyini bilirsiniz? Şərhdə yazın 👇
+
+#Kodak #tarix #maraqlıfaktlar #təchizatzənciri #logistika
+```
+
+English Instagram caption (English account):
+
+```
+How did a cardboard box catch a secret atomic bomb? 📦
+
+America, 1945. New Kodak X-ray film came out with spots. The film was not the problem. The cardboard around it was radioactive.
+
+It came from a mill on a river in Indiana. Three weeks earlier, more than 1,000 miles away in New Mexico, the first atomic bomb had been tested in secret. Wind and rain brought the dust to the river.
+
+Kodak's scientist, J. H. Webb, published the story only in 1949.
+
+Do you know where the box in your kitchen comes from? Tell us below 👇
+
+#Kodak #history #truestory #supplychain #atomicbomb
+```
+
+LinkedIn text:
+
+```
+In 1945, a cardboard box caught a secret atomic bomb.
+
+Customers of Kodak complained that new X-ray film was already spoiled. The film was fine when it left the machine. The cardboard around it was radioactive.
+
+That cardboard came from a paper mill in Vincennes, Indiana, on the Wabash River. The bad run was made on 6 August 1945. Three weeks earlier, more than 1,000 miles away in New Mexico, the first atomic bomb had been tested in secret. Wind and rain carried the dust to the river, and the mill used that water.
+
+A Kodak scientist, J. H. Webb, worked it out and published it in 1949. In the 1950s the government warned film makers about expected fallout. The people who lived there were not warned.
+
+Kodak already chose its cardboard with great care. The problem came from the supplier's water, which was on nobody's list.
+
+Three questions for your most important product:
+- Which mill, farm or factory makes the material behind your supplier?
+- What does that place depend on: water, power, one road, one more supplier?
+- If a batch is bad, can you find out which one it was, and where it went?
+
+You can't check everything. Start with the one material you can't sell without.
+
+https://merideladvisory.com/
+
+How far back can you trace your main material?
+
+Sources: Webb, Physical Review, 1949; ORAU Museum of Radiation and Radioactivity; Bulletin of the Atomic Scientists, 1997.
+
+#SupplyChain #Procurement #Traceability #RiskManagement
+```
+
 ## Tue 2027-01-12: Freight audit
 
 - Instagram Reel: `2027-01-12-freight-audit-az.mp4` (58 s, Azerbaijani)
@@ -540,24 +608,41 @@ We also build this check as a refreshable model, so every new invoice batch is c
 
 ## Still to make
 
-One a working day is enough to stay ahead (the Gemini voice allows about 10 lines a day). Make them in this order:
+One a day is enough to stay ahead (the Gemini voice allows about 10 lines a day). Make them in this order. The first ten rows are the 2-week Instagram test (Tural, 31 December 2026): surprising true stories about all our services, one a day on both pages except Saturday; the knowledge videos are paused on Instagram until he decides. The word in brackets is the service that the lesson connects to.
 
-| Date | Topic | Article to link |
-|---|---|---|
-| Fri 2027-01-08 | True stories 7: Hershey could not deliver its Halloween sweets after a new computer system (1999) | `/insights/logistics-dashboards/` or the closest |
-| Sun 2027-01-10 | True stories 8: the "Yellow Fleet", ships trapped in the Suez Canal for eight years (1967 to 1975) | `/insights/middle-corridor/` or the closest |
-| Mon 2027-01-11 | True stories 9: a small fire in a chip factory (2000), and why one phone maker recovered and the other did not (Nokia and Ericsson) | `/insights/safety-stock/` |
-| Wed 2027-01-13 | True stories 10: Malcom McLean and the steel box that made shipping cheap (1956) | `/insights/landed-cost/` |
-| Thu 2027-01-14 | Knowledge: logistics emissions, how to count CO2 per shipment (tonne-km × emission factor), and why mode and load factor matter most | `/insights/logistics-emissions/` |
-| Fri 2027-01-15 | True stories 11: the lunchbox carriers of Mumbai and their colour codes | `/insights/otif/` or the closest |
-| Sun 2027-01-17 | True stories 12: the FedEx founder and the blackjack table | `/insights/cost-to-serve/` |
-| Mon 2027-01-18 | True stories 13: Norway runs out of butter before Christmas (2011): a diet trend, a wet summer and an import tariff; a man was caught at the border with about 90 kg. Start from [NPR](https://www.npr.org/sections/money/2011/12/13/143632326/a-rich-country-runs-out-of-butter) and [Life in Norway](https://www.lifeinnorway.net/norwegian-butter-crisis/) | `/insights/forecast-accuracy/` |
-| Tue 2027-01-19 | Knowledge, data analytics: the monthly report made by hand, and how it can build itself (list the sources, automate the import, clean once, one data model, scheduled refresh) | `/insights/automated-reporting/` |
-| Wed 2027-01-20 | True stories 14: 413,793 KitKat bars (12 tonnes) stolen on the way from Italy to Poland (March 2026), and the batch codes used to look for them. Check first whether they were found. Start from [ABC7](https://abc7news.com/post/nestl-says-413793-kitkat-candy-bars-stolen-en-route-italy-poland/18802601/) and [RTÉ](https://www.rte.ie/news/business/2026/0328/1565683-nestle-kitkat) | `/insights/safety-stock/` or the closest |
-| Thu 2027-01-21 | Knowledge, data visualization: why nobody opens your dashboard (one page, one decision, a few numbers with targets) | `/insights/logistics-dashboards/` |
-| Fri 2027-01-22 | True stories 15: no beer, no Marmite (2020): pubs closed, so the yeast left over from brewing ran short. Start from [Food Manufacture](https://foodmanufacture.co.uk/Article/2020/06/12/Brewing-slowdown-hits-Marmite-production) and [NPR](https://www.npr.org/transcripts/879041017) | `/insights/safety-stock/` |
-| Sun 2027-01-24 | True stories 16: an old Excel file ran out of rows, and 15,841 Covid cases in England went unreported (25 September to 2 October 2020). Serious tone, no jokes about the illness. Start from [iTnews](https://www.itnews.com.au/news/file-format-fail-behind-englands-covid-case-underreporting-554318) and [The Conversation](https://theconversation.com/why-you-should-never-use-excel-to-count-coronavirus-cases-147681) | `/insights/automated-reporting/` |
-| Mon 2027-01-25 | True stories 17: one chart shows how Napoleon lost his army in Russia (1812; drawn by Minard in 1869): 422,000 men left and 10,000 came back. These are the chart's own figures; historians' numbers differ. Start from [Linda Hall Library](https://lindahall.org/charles-joseph-minard) and [DataHub](https://datahub.io/commons/napoleon-march) | `/insights/logistics-dashboards/` |
+| LinkedIn | Instagram | Topic | Article to link |
+|---|---|---|---|
+| Sun 2027-01-10 | Wed 6 Jan | True story: a book about flies cost $23,698,655.93 on Amazon in April 2011, because two sellers' programs copied each other (0.9983 times and about 1.27 times) and nobody was watching. [Models and data analytics] [Scholarly Kitchen](https://scholarlykitchen.sspnet.org/2011/04/25/algorithmic-pricing-on-amazon-is-a-book-about-flies-worth-23698655-93-plus-shipping/), [Techdirt](https://www.techdirt.com/2011/04/25/infinite-loop-algorithmic-pricing-amazon-how-book-flies-cost-2369865593/) | `/insights/automated-reporting/` |
+| Mon 2027-01-11 | Thu 7 Jan | True story: thieves stole about 2,700 tonnes of maple syrup in Quebec (2011 to 2012, about 18 million Canadian dollars) and put water in the barrels, until a stock check found it. [Inventory] [Canadian Encyclopedia](https://thecanadianencyclopedia.ca/en/article/great-canadian-maple-syrup-heist), [Global News](https://globalnews.ca/news/1589998/how-did-18-million-dollars-worth-of-maple-syrup-go-missing-from-a-warehouse-in-quebec) | `/insights/abc-xyz-analysis/` or the closest |
+| Wed 2027-01-13 | Fri 8 Jan | True story: Samoa deleted a Friday: it skipped 30 December 2011 to share working days with Australia and New Zealand; staff were still paid. [Trade and transport] [Irish Times](https://www.irishtimes.com/news/samoa-sacrifices-24-hours-to-boost-trade-with-its-neighbours-1.16576), [RNZ](https://www.rnz.co.nz/international/pacific-news/201742/samoa-to-skip-a-day-tonight) | the closest |
+| Thu 2027-01-14 | Sun 10 Jan | True story: one man, a small cart and 99 phones made a traffic jam on Google Maps in Berlin (Simon Weckert, 2020). Google did not confirm it: write "he says" or "he showed". [Routes and data] [Irish Times](https://www.irishtimes.com/news/world/europe/berlin-artist-hacks-google-maps-to-cause-fake-traffic-alert-1.4161745), [9to5Google](https://9to5google.com/2020/02/04/google-maps-hack/) | `/insights/logistics-dashboards/` or the closest |
+| Fri 2027-01-15 | Mon 11 Jan | True story: he bought unlimited first-class flights for life (American Airlines' AAirpass, more than 10,000 flights); the airline later estimated about $1 million a year. Neutral tone: they disagreed in court. No $21 million without a strong source. [Cost to serve] [The Hustle](https://thehustle.co/aairpass-american-airlines-250k-lifetime-ticket/), [NPR](https://www.npr.org/transcripts/152286127) | `/insights/cost-to-serve/` |
+| Sun 2027-01-17 | Tue 12 Jan | True story: one map found a killer: London 1854, cholera, John Snow and the water pump. Serious tone; don't say the map ended it; no health advice. [Data visualization] [London Museum](https://www.londonmuseum.org.uk/collections/london-stories/john-snow-cholera-broad-street-pump/), [UCLA](https://epi-snow.ph.ucla.edu/Stream2_BSPoutbreak_a.html) | `/insights/logistics-dashboards/` |
+| Mon 2027-01-18 | Wed 13 Jan | True story: a student bought google.com for $12 and had it for about a minute (Sanmay Ved, 2015); Google offered $6,006.13 and doubled it for charity. [Websites] [CNN](https://money.cnn.com/2016/01/29/technology/google-domain-purchase), [NBC News](https://www.nbcnews.com/tech/tech-news/google-gave-much-money-guy-who-owned-google-com-minute-n506216) | the services page |
+| Instagram only | Thu 14 Jan | True story: KFC ran out of chicken, a new short cut with a new opening; facts from the existing KFC script. Heading: "## Instagram only, 2027-01-14: ..." | none |
+| Tue 2027-01-19 | Fri 15 Jan | True story: a bank wanted to send $7.8 million and sent about $900 million, because of a confusing screen; three people had checked it (Citibank, August 2020; ruling for the bank in September 2022 over the roughly $500 million not returned). [Clear dashboards and screens] [CMSWire](https://www.cmswire.com/digital-experience/bad-ux-cost-citibank-500m-what-went-wrong/), [CNBC](https://www.cnbc.com/2022/09/08/citigroup-wins-appeal-over-mistaken-revlon-wire-transfer.html) | `/insights/logistics-dashboards/` |
+| Thu 2027-01-21 | Sun 17 Jan | True story: France ordered 341 new trains that were too wide for about 1,300 platforms; fixing them cost about €50 million (2014). [Data and networks] [RTÉ](https://www.rte.ie/news/2014/0521/618723-france) and one more reliable report | `/insights/automated-reporting/` or the closest |
+| Fri 2027-01-22 | after the test | True story: Hershey could not deliver its Halloween sweets after a new computer system (1999) | `/insights/logistics-dashboards/` or the closest |
+| Sun 2027-01-24 | after the test | True story: the "Yellow Fleet", ships trapped in the Suez Canal for eight years (1967 to 1975) | `/insights/middle-corridor/` or the closest |
+| Mon 2027-01-25 | after the test | True story: a small fire in a chip factory (2000), and why one phone maker recovered and the other did not (Nokia and Ericsson) | `/insights/safety-stock/` |
+| Tue 2027-01-26 | after the test | True story: Malcom McLean and the steel box that made shipping cheap (1956) | `/insights/landed-cost/` |
+| Wed 2027-01-27 | after the test | True story: 413,793 KitKat bars (12 tonnes) stolen on the way from Italy to Poland (March 2026), and the batch codes used to look for them. Check first whether they were found. Start from [ABC7](https://abc7news.com/post/nestl-says-413793-kitkat-candy-bars-stolen-en-route-italy-poland/18802601/) and [RTÉ](https://www.rte.ie/news/business/2026/0328/1565683-nestle-kitkat) | `/insights/safety-stock/` or the closest |
+| Thu 2027-01-28 | after the test | Knowledge: logistics emissions, how to count CO2 per shipment (tonne-km × emission factor), and why mode and load factor matter most | `/insights/logistics-emissions/` |
+| Fri 2027-01-29 | after the test | True story: the lunchbox carriers of Mumbai and their colour codes | `/insights/otif/` or the closest |
+| Sun 2027-01-31 | after the test | True story: the FedEx founder and the blackjack table | `/insights/cost-to-serve/` |
+| Mon 2027-02-01 | after the test | True story: Norway runs out of butter before Christmas (2011): a diet trend, a wet summer and an import tariff; a man was caught at the border with about 90 kg. Start from [NPR](https://www.npr.org/sections/money/2011/12/13/143632326/a-rich-country-runs-out-of-butter) and [Life in Norway](https://www.lifeinnorway.net/norwegian-butter-crisis/) | `/insights/forecast-accuracy/` |
+| Tue 2027-02-02 | after the test | Knowledge, data analytics: the monthly report made by hand, and how it can build itself (list the sources, automate the import, clean once, one data model, scheduled refresh) | `/insights/automated-reporting/` |
+| Wed 2027-02-03 | after the test | Knowledge, data visualization: why nobody opens your dashboard (one page, one decision, a few numbers with targets) | `/insights/logistics-dashboards/` |
+| Thu 2027-02-04 | after the test | True story: no beer, no Marmite (2020): pubs closed, so the yeast left over from brewing ran short. Start from [Food Manufacture](https://foodmanufacture.co.uk/Article/2020/06/12/Brewing-slowdown-hits-Marmite-production) and [NPR](https://www.npr.org/transcripts/879041017) | `/insights/safety-stock/` |
+| Fri 2027-02-05 | after the test | True story: an old Excel file ran out of rows, and 15,841 Covid cases in England went unreported (25 September to 2 October 2020). Serious tone, no jokes about the illness. Start from [iTnews](https://www.itnews.com.au/news/file-format-fail-behind-englands-covid-case-underreporting-554318) and [The Conversation](https://theconversation.com/why-you-should-never-use-excel-to-count-coronavirus-cases-147681) | `/insights/automated-reporting/` |
+| Sun 2027-02-07 | after the test | True story: one chart shows how Napoleon lost his army in Russia (1812; drawn by Minard in 1869): 422,000 men left and 10,000 came back. These are the chart's own figures; historians' numbers differ. Start from [Linda Hall Library](https://lindahall.org/charles-joseph-minard) and [DataHub](https://datahub.io/commons/napoleon-march) | `/insights/logistics-dashboards/` |
+| spare | spare | True story: Excel changed gene names into dates, so scientists renamed about 27 human genes. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC8357140), [Vice](https://www.vice.com/en/article/scientists-rename-human-genes-so-microsoft-excel-spreadsheets-dont-get-confused) | the closest |
+| spare | spare | True story: an airline group said it would fly 18,000 unneeded flights to keep its airport places (winter 2021 to 2022; disputed; for logistics emissions). [Fortune](https://fortune.com/2022/01/13/lufthansa-ryanair-europe-eu-ghost-flights-airport-slots-pandemic/) | the closest |
+| spare | spare | True story: how old a "fresh" apple is | the closest |
+| spare | spare | True story: why bananas travel green | the closest |
+| spare | spare | True story: why milk is at the back of the shop | the closest |
+| spare | spare | True story: how containers fall off ships | the closest |
+| spare | spare | True story: bath toys in a new short cut (Instagram only) | the closest |
 
 Every story: check the facts in at least two reliable reports before writing, and see "True stories" in `../BRAND.md`. If a story does not hold up, replace it. Check that the article exists before linking it.
 

@@ -14,6 +14,20 @@
   "igen": "Do you check freight invoices line by line, or just the total? Wrong weight bands, old fuel surcharges and duplicates add up. Compare every invoice with the contract before you pay. Link in bio.\n\n#freight #supplychain #logistics #business"
  },
  {
+  "id": "kodak-box",
+  "date": "2027-01-08",
+  "title": "A box gave away an atomic bomb",
+  "azs": 45,
+  "ens": 44,
+  "ig": "Bir karton qutu gizli atom bombasını necə ələ verdi? 📦\n\nAmerika, 1945-ci il. Kodakın yeni rentgen plyonkaları ləkəli çıxırdı. Səbəb plyonka yox, onun kartonu idi: karton radioaktiv idi.\n\nOnu İndiana ştatında çay kənarındakı fabrik hazırlamışdı. Üç həftə əvvəl isə Nyu-Meksikoda, 1 600 km-dən çox uzaqda, ilk atom bombası gizli sınaqdan keçirilmişdi. Külək və yağış tozu çaya gətirmişdi.\n\nKodakın alimi J. H. Webb bunu yalnız 1949-cu ildə dərc etdi.\n\nEvinizdəki qutunun haradan gəldiyini bilirsiniz? Şərhdə yazın 👇\n\n#Kodak #tarix #maraqlıfaktlar #təchizatzənciri #logistika",
+  "igen": "How did a cardboard box catch a secret atomic bomb? 📦\n\nAmerica, 1945. New Kodak X-ray film came out with spots. The film was not the problem. The cardboard around it was radioactive.\n\nIt came from a mill on a river in Indiana. Three weeks earlier, more than 1,000 miles away in New Mexico, the first atomic bomb had been tested in secret. Wind and rain brought the dust to the river.\n\nKodak's scientist, J. H. Webb, published the story only in 1949.\n\nDo you know where the box in your kitchen comes from? Tell us below 👇\n\n#Kodak #history #truestory #supplychain #atomicbomb",
+  "li": "In 1945, a cardboard box caught a secret atomic bomb.\n\nCustomers of Kodak complained that new X-ray film was already spoiled. The film was fine when it left the machine. The cardboard around it was radioactive.\n\nThat cardboard came from a paper mill in Vincennes, Indiana, on the Wabash River. The bad run was made on 6 August 1945. Three weeks earlier, more than 1,000 miles away in New Mexico, the first atomic bomb had been tested in secret. Wind and rain carried the dust to the river, and the mill used that water.\n\nA Kodak scientist, J. H. Webb, worked it out and published it in 1949. In the 1950s the government warned film makers about expected fallout. The people who lived there were not warned.\n\nKodak already chose its cardboard with great care. The problem came from the supplier's water, which was on nobody's list.\n\nThree questions for your most important product:\n- Which mill, farm or factory makes the material behind your supplier?\n- What does that place depend on: water, power, one road, one more supplier?\n- If a batch is bad, can you find out which one it was, and where it went?\n\nYou can't check everything. Start with the one material you can't sell without.\n\nhttps://merideladvisory.com/\n\nHow far back can you trace your main material?\n\nSources: Webb, Physical Review, 1949; ORAU Museum of Radiation and Radioactivity; Bulletin of the Atomic Scientists, 1997.\n\n#SupplyChain #Procurement #Traceability #RiskManagement",
+  "azFile": "videos/kodak-box-az.mp4",
+  "enFile": "videos/kodak-box-en.mp4",
+  "azName": "Meridel-A-box-gave-away-an-atomic-bomb-AZ.mp4",
+  "enName": "Meridel-A-box-gave-away-an-atomic-bomb-EN.mp4"
+ },
+ {
   "id": "middle-corridor",
   "date": "2027-01-07",
   "title": "The Middle Corridor (data video)",
