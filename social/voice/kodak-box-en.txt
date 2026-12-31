@@ -1,0 +1,18 @@
+# Voiceover for the English "Kodak and the atomic bomb" video: "True stories" series, made from real clips
+# One paragraph per scene, separated by a blank line. Write numbers as words.
+# Sources: J. H. Webb, Physical Review 76 (1949), 375, abstract at OSTI (osti.gov/biblio/5337490): strawboard for Kodak film from a mill in Vincennes, Indiana, on the Wabash River; radioactive in the run of 6 August 1945, after the test in New Mexico on 16 July 1945 (three weeks).
+# ORAU Museum of Radiation and Radioactivity, "Kodak Film Fogged by the Trinity Test": spots on the film, river water, published only in 1949.
+# Deseret News, 30 Sept 1997, and P. Ortmeyer and A. Makhijani, Bulletin of the Atomic Scientists, Nov/Dec 1997 (ieer.org/latest/iodnart.html): customers complained of fogged X-ray film; Indiana is over 1,000 miles from the test;
+# in the 1950s the government warned film makers about expected fallout, but not the people living there. Business Insider, 25 July 2023: the wind and the rain, the same story.
+# Left out on purpose: health effects, and Kodak's threat to sue (only in the later reports).
+# voice: gemini:Charon
+# lang: en-US
+# style: Read this aloud in American English, like a storyteller in a short documentary: calm, curious, a little mysterious, brisk pace, clear pronunciation
+
+A cardboard box caught a secret atomic bomb. America, nineteen forty-five. People buy new X-ray film from Kodak, and it is already ruined. Why?
+
+The problem was not the film. It was the cardboard around it. The cardboard was radioactive. It came from a paper mill in Indiana, on a river.
+
+Three weeks before that cardboard was made, the first atomic bomb exploded in New Mexico. In secret. The wind carried the dust more than a thousand miles. Rain washed it into the river. And the mill used that water.
+
+Kodak's scientist published it only four years later. Then, in the fifties, the government warned film makers about the fallout. But not the people living there. So always know where your materials come from.
