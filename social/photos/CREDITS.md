@@ -19,3 +19,5 @@ From Pexels, under the Pexels licence (free to use, no attribution required). Pr
 | analytics | https://www.pexels.com/photo/close-up-shot-of-a-laptop-computer-12969403/ |
 
 Downloaded but not used: van-6407559, port-3856440.
+
+Video clips in the IKEA video (flat-pack, January 2027), all from Pexels: [39165495](https://www.pexels.com/video/39165495/) by Ivan Chumak, [31890629](https://www.pexels.com/video/31890629/) by Shuttercraftsman, [4554542](https://www.pexels.com/video/4554542/) by cottonbro studio, [7463951](https://www.pexels.com/video/7463951/) by RDNE Stock project, [5171156](https://www.pexels.com/video/5171156/) by Alex Kad, [18370456](https://www.pexels.com/video/18370456/) by Oleg Pikhalenok, [7749205](https://www.pexels.com/video/7749205/) by Max Vakhtbovych, [6170608](https://www.pexels.com/video/6170608/) by Tima Miroshnichenko, [6169615](https://www.pexels.com/video/6169615/) by Tima Miroshnichenko.

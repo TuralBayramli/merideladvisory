@@ -3,7 +3,7 @@
 python compose.py STORY LANG WORKDIR [--shots out] [--voice DIR]     (STORY = story_target.py; then add_music.py WORKDIR ../../music/digital.mp3 OUT.mp4 --under-voice)
 Leaves picture.mp4, voice.m4a, timing.json and sheet.jpg (two stills per shot) in WORKDIR.
 """
-import argparse, importlib.util, json, re, subprocess, sys, wave
+import argparse, importlib.util, json, multiprocessing as mp, re, subprocess, sys, wave
 from pathlib import Path
 import cv2, numpy as np
 HERE = Path(__file__).resolve().parent; VID = HERE.parent; ROOT = VID.parents[1]; sys.path.insert(0, str(VID))
@@ -11,14 +11,14 @@ import render                                              # noqa: E402
 from time_to_voice import align, paragraphs, segments      # noqa: E402
 from playwright.sync_api import sync_playwright            # noqa: E402
 
-ap = argparse.ArgumentParser(); ap.add_argument('story'); ap.add_argument('lang'); ap.add_argument('work'); ap.add_argument('--shots', default=str(HERE / 'out')); ap.add_argument('--voice'); ap.add_argument('--check', action='store_true', help='only sheet.jpg'); A = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('story'); ap.add_argument('lang'); ap.add_argument('work'); ap.add_argument('--shots', default=str(HERE / 'out')); ap.add_argument('--voice'); ap.add_argument('--script'); ap.add_argument('--check', action='store_true', help='only sheet.jpg'); ap.add_argument('--parts', type=int, default=2); A = ap.parse_args()
 spec = importlib.util.spec_from_file_location('story', A.story); ST = importlib.util.module_from_spec(spec); spec.loader.exec_module(ST)
-W, H, FPS, LEAD, GAP, HOLD = 1080, 1920, 30, .12, .28, 1.7; work = Path(A.work); work.mkdir(parents=True, exist_ok=True); D = ST.TEXT[A.lang]
+G = lambda k, d: getattr(ST, k, d); W, H, FPS, LEAD, GAP, HOLD, MP, ZOOM = 1080, 1920, G('FPS', 30), .12, G('GAP', .28), G('HOLD', 1.7), G('MAXPAUSE', .4), G('ZOOM', 0); work = Path(A.work); work.mkdir(parents=True, exist_ok=True); D = ST.TEXT[A.lang]
 
 # ---- time everything to the voice
-script = (ROOT / f'social/voice/{ST.NAME}-{A.lang}.txt').read_text(encoding='utf-8'); texts = paragraphs(script); lang = re.search(r'^#\s*lang:\s*(\S+)', script, re.M).group(1)
+script = Path(A.script or ROOT / f'social/voice/{ST.NAME}-{A.lang}.txt').read_text(encoding='utf-8'); texts = paragraphs(script); lang = re.search(r'^#\s*lang:\s*(\S+)', script, re.M).group(1)
 clips = sorted(Path(A.voice or ROOT / f'social/audio/{ST.NAME}-{A.lang}/gemini-Charon').glob('p*.wav')); assert len(clips) == len(texts), (len(clips), len(texts))
-segs = [segments(c) for c in clips]; keeps = [render.keep_intervals(c, max_pause=.4) for c in clips]; cut = render.trim_clips(clips, work, max_pause=.4); starts, t = [], LEAD
+segs = [segments(c) for c in clips]; keeps = [render.keep_intervals(c, max_pause=MP) for c in clips]; cut = render.trim_clips(clips, work, max_pause=MP); starts, t = [], LEAD
 for c in cut: starts.append(t); t += render.audio_length(c) + GAP
 TOTAL = round((t - GAP + HOLD) * FPS) / FPS
 
@@ -66,28 +66,41 @@ class Clip:
         return s.f
 
 
-enc = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-maxrate', '3400k', '-bufsize', '7M', '-pix_fmt', 'yuv420p', str(work / 'picture.mp4')], stdin=subprocess.PIPE)
 N = round(TOTAL * FPS); want = {}
 for k, s in enumerate(shots): want[int((s[0] + (s[3] - s[0]) * .35) * FPS)] = 1; want[int(s[3] * FPS) - 3] = 1
-want[0] = 1; want[N - 5] = 1; stills = []; k = -1; clip = None
-for n in range(N):
-    t = n / FPS
-    if A.check and n not in want: continue
-    while k + 1 < len(shots) and t >= shots[k + 1][0] - 1e-6:
-        k += 1; a, name, off, z, rate = shots[k]; clip = Clip(name); last = k == len(shots) - 1
-        if not last: print(f'{a:6.2f} {z - a:5.2f}s  {name} from {off}' + (f'  speed {rate:.2f}' if abs(rate - 1) > .004 else ''))
-    f = clip.at(int(((t - a) * rate + off) * FPS + .5))
-    if last:                                                # end card over the last picture, far out of focus
-        g = cv2.resize(cv2.GaussianBlur(cv2.resize(f, (W // 6, H // 6)), (0, 0), 7), (W, H)).astype(np.float32) / 255; e = min(1, (t - a) / .35); f = g * .30 * np.float32([1.12, .96, .92]); f = over(f, END, e)
-    else:
-        f = f.astype(np.float32) / 255 * low; f = over(f, MK, .92)
-        for (h0, h1, _), im in zip(heads, HD):
-            if h0 <= t < h1: e = 1 if h0 == 0 else min(1, (t - h0) / .15); f = over(f, im, e, 1 if e == 1 else .94 + .06 * e, .22)
-        for (c0, _, c1), im in zip(caps, C):
-            if c0 <= t < c1: e = 1 if c0 == 0 else min(1, (t - c0 + .034) / .14); f = over(f, im, e, 1 if e == 1 else .93 + .07 * e)
-    f = (np.clip(f, 0, 1) * 255 + .5).astype(np.uint8); A.check or enc.stdin.write(f.tobytes())
-    if n in want: g = cv2.resize(f, (270, 480), interpolation=cv2.INTER_AREA); cv2.putText(g, f'{t:.1f}', (6, 472), 0, .5, (0, 255, 0), 1); stills.append(g)
-enc.stdin.close(); assert enc.wait() == 0 or A.check
+want[0] = 1; want[N - 5] = 1
+
+
+def draw(job):                                              # one stretch of the video, so several can be drawn at once
+    q, n0, n1 = job; cv2.setNumThreads(1)
+    enc = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-maxrate', '3400k', '-bufsize', '7M', '-pix_fmt', 'yuv420p', str(work / f'part{q}.mp4')], stdin=subprocess.PIPE)
+    stills = []; k = -1; clip = None
+    for n in range(n0, n1):
+        t = n / FPS
+        if A.check and n not in want: continue
+        while k + 1 < len(shots) and t >= shots[k + 1][0] - 1e-6:
+            k += 1; a, name, off, z, rate = shots[k]; clip = Clip(name) if k + 1 == len(shots) or shots[k + 1][0] > n0 / FPS else None; last = k == len(shots) - 1
+            if not last and a >= n0 / FPS - .04: print(f'{a:6.2f} {z - a:5.2f}s  {name} from {off}' + (f'  speed {rate:.2f}' if abs(rate - 1) > .004 else ''))
+        f = clip.at(int(((t - a) * rate + off) * FPS + .5))
+        if last:                                                # end card over the last picture, far out of focus
+            g = cv2.resize(cv2.GaussianBlur(cv2.resize(f, (W // 6, H // 6)), (0, 0), 7), (W, H)).astype(np.float32) / 255; e = min(1, (t - a) / .35); f = g * .30 * np.float32([1.12, .96, .92]); f = over(f, END, e)
+        else:
+            if ZOOM: m = 1 + ZOOM * (t - a) / max(2.5, z - a); f = cv2.warpAffine(f, np.float32([[m, 0, W / 2 * (1 - m)], [0, m, H / 2 * (1 - m)]]), (W, H), flags=cv2.INTER_CUBIC)
+            f = f.astype(np.float32) / 255 * low; f = over(f, MK, .92)
+            for (h0, h1, _), im in zip(heads, HD):
+                if h0 <= t < h1: e = 1 if h0 == 0 else min(1, (t - h0) / .15); f = over(f, im, e, 1 if e == 1 else .94 + .06 * e, .22)
+            for (c0, _, c1), im in zip(caps, C):
+                if c0 <= t < c1: e = 1 if c0 == 0 else min(1, (t - c0 + .034) / .14); f = over(f, im, e, 1 if e == 1 else .93 + .07 * e)
+        f = (np.clip(f, 0, 1) * 255 + .5).astype(np.uint8); A.check or enc.stdin.write(f.tobytes())
+        if n in want: g = cv2.resize(f, (270, 480), interpolation=cv2.INTER_AREA); cv2.putText(g, f'{t:.1f}', (6, 472), 0, .5, (0, 255, 0), 1); stills.append(g)
+    enc.stdin.close(); assert enc.wait() == 0 or A.check
+    return stills
+
+
+edge = [0] + ([] if A.check else sorted({min((int(np.ceil(s[0] * FPS - 1e-4)) for s in shots[1:]), key=lambda x: abs(x - N * i / A.parts)) for i in range(1, A.parts)})) + [N]
+jobs = [(q, *e) for q, e in enumerate(zip(edge, edge[1:]))]
+with mp.get_context('fork').Pool(len(jobs)) as pool: stills = [g for part in pool.map(draw, jobs) for g in part]
+if not A.check: (work / 'parts.txt').write_text(''.join(f"file 'part{q}.mp4'\n" for q, *_ in jobs)); subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-i', str(work / 'parts.txt'), '-c', 'copy', str(work / 'picture.mp4')], check=True)
 while len(stills) % 8: stills.append(np.zeros_like(stills[0]))
 cv2.imwrite(str(work / 'sheet.jpg'), np.vstack([np.hstack(stills[i:i + 8]) for i in range(0, len(stills), 8)]))
 
@@ -108,8 +121,8 @@ def room(d, kind):
     return {'hum': .4 * np.sin(2 * np.pi * 120 * t) + .2 * np.sin(2 * np.pi * 240 * t) + .15 * noise(d, 60), 'hall': noise(d, 220), 'engine': noise(d, 160) + .6 * np.sin(2 * np.pi * 38 * t) * (1 + .3 * np.sin(2 * np.pi * 11 * t)), 'belt': .7 * noise(d, 40) * (.7 + .3 * np.sin(2 * np.pi * 13 * t))}[kind] * fade
 MADE = dict(beep=beep, thump=thump, click=click, rip=rip)
 for a, name, off, z, rate in shots[:-1]:
-    if a: add(a, thump(48, 13), -15)
-    fx = ST.SOUND.get(name, {}); kind, db = fx.get('room', ('hall', -34)); add(a, room(z - a, kind), db)
+    if a: add(a, thump(48, 13), G('THUD', -15))
+    fx = ST.SOUND.get(name, {}); kind, db = fx.get('room', ('hall', -44)); add(a, room(z - a, kind), db)
     for ts, what, db, *arg in fx.get('hits', []):
         if off <= ts < off + (z - a) * rate: add(a + (ts - off) / rate, MADE[what](*arg), db, z)
 with wave.open(str(work / 'sfx.wav'), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(out, -1, 1) * 32767).astype('<i2').tobytes())

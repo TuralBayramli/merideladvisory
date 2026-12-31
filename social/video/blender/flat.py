@@ -1,7 +1,7 @@
 """Scenes for the IKEA flat-pack story, realistic remake (true story 4): a round table in a sunny room, the inside of a truck, two sofa boxes.
 
 python flat.py OUTDIR START END --shot legs [--size 720x1280] [--samples 32]     then grade.py --look indoor
-Same helpers as target.py. No text and no logos in the pictures. The rest of the video is real footage (see story_flat.py).
+Same helpers as target.py. render.json for GitHub: {"scene":"flat.py","size":"720x1280","samples":24,"look":"indoor","name":"flat","shots":{"hero":90,"legs":130,"air":210,"flat":160,"half":115},"looks":{}} (about 1 hour; finished clips are in the project files, videos/2027-01-03-flat-pack-real/3d-scenes/). No text and no logos in the pictures. The rest of the video is real footage (see story_flat.py).
 """
 import sys, os, math, random, argparse, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

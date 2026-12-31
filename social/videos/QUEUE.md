@@ -185,9 +185,11 @@ Who insures your cargo, you or your supplier?
 #SupplyChain #Logistics #CargoInsurance #RiskManagement
 ```
 
-## Sun 2027-01-03: The table that lost its legs (IKEA flat packs)
+## Sun 2027-01-03: The table that lost its legs (IKEA, new version)
 
-"True stories" / "Olmuş hadisə", story 4, in 3D (`../video/story3d/build_flat.py`). English 73 s, Azerbaijani 69 s. Sources are listed in `../voice/flat-pack-en.txt`.
+"True stories" / "Olmuş hadisə", story 4, realistic remake (Tural approved it on 31 December 2026; the old cartoon version is not posted anywhere). Real Pexels clips and five 3D scenes: `../video/blender/story_flat.py`. English 50 s, Azerbaijani 48 s. Sources are listed in `../voice/flat-pack-en.txt`.
+
+LinkedIn: 3 January. Instagram: scheduled by hand for Monday 4 January, 13:00 Baku, on both pages, so the daily task must not schedule it again. Switch on Instagram's AI label (`isAiGenerated: true`): some scenes are realistic computer-made ones.
 
 - Azerbaijani Instagram Reel: `2027-01-03-flat-pack-az.mp4`
 - English Instagram Reel and LinkedIn video: `2027-01-03-flat-pack-en.mp4`
@@ -197,33 +199,29 @@ Instagram caption (Azerbaijani account):
 ```
 Masa avtomobilə sığmadı. Ayaqlarını çıxardılar. 🪑
 
-İsveç, 1950-ci illər. Kiçik bir mebel şirkətinin işçisi masanı foto studiyasına aparmalı idi. Şirkətin adı IKEA idi. Yastı qablaşdırmanı o icad etməyib, amma əsas problemi gördü: ayaqları üstündə olan masanın tutduğu yerin çoxu havadır.
+İsveç, 1950-ci illər. IKEA işçisi masanı foto studiyasına aparmalı idi. Amma ayaqları üstündə olan masanın tutduğu yerin çoxu havadır.
 
-2010-cu ildə eyni üsulu divanda sınadılar: qutu iki dəfə kiçildi, ildə 7 477 yük maşını az yola çıxdı, qiymət 349 avrodan 299 avroya düşdü.
+2010-cu ildə eyni üsulu divanda sınadılar: qutu iki dəfə kiçildi, qiymət 349 avrodan 299 avroya düşdü.
 
-Nəticə: endirim istəməzdən əvvəl öz yük maşınınızın içinə baxın.
+Evdə mebeli özünüz yığırsınız, yoxsa usta çağırırsınız? 👇
+Bunu mebel yığmağı sevən dostunuza göndərin.
 
-Sizin yük maşınınızın neçə faizi havadır? Şərhdə yazın 👇
-Hər həftə 4 yeni hadisə. İzləyin.
-
-#logistika #təchizatzənciri #biznes #qablaşdırma #IKEA
+#IKEA #mebel #qablaşdırma #logistika #təchizatzənciri
 ```
 
 English Instagram caption (English account):
 
 ```
-The table did not fit in the car. So they took off its legs. 🪑
+The IKEA table that did not fit in the car. So they took off its legs. 🪑
 
-Sweden, the 1950s. A man from a small furniture company had to take a table to a photo studio. The company was IKEA. It did not invent the flat pack, but it saw the real problem: a table with its legs on is mostly air.
+Sweden, the 1950s. A man from IKEA had to take a table to a photo studio. But a table with its legs on is mostly air.
 
 In 2010 they did it again with a sofa: half the box, 7,477 fewer trucks a year, and the price went from €349 to €299.
 
-The lesson: before you ask for a cheaper rate, look inside your own truck.
+Do you build your own furniture, or call someone? 👇
+Send this to a friend who always has one screw left over.
 
-How much of your truck is air? Tell us below 👇
-Four new true stories every week. Follow for the next one.
-
-#supplychain #logistics #packaging #business #truestory
+#IKEA #furniture #packaging #logistics #supplychain
 ```
 
 LinkedIn text:
