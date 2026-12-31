@@ -1,0 +1,3 @@
+{"scene": "target.py", "size": "720x1280", "samples": 28, "look": "indoor", "name": "target",
+ "shots": {"aisle": 155, "shelf": 115, "racks": 95, "screen": 250, "bench": 115, "belt": 195, "misfit": 105, "find": 100, "count": 195, "towels": 160, "closing": 185, "ten": 140, "rule": 155},
+ "looks": {}}

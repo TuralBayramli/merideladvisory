@@ -1,0 +1,63 @@
+name: Render 3D scene
+
+# Renders a Blender scene from social/video/blender/ on many machines at once and joins the frames.
+# Starts when social/video/blender/render.json changes on a claude/ branch, or by hand.
+# render.json: {"scene": "port.py", "frames": 180, "size": "720x1280", "samples": 28, "look": "morning", "name": "port-morning"}
+# Several shots: add "shots": {"name": frames} (the scene gets --shot name) and "looks" for shots with another look.
+# The finished clip (no text, no sound) is saved on the same branch in social/video/blender/out/.
+
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['social/video/blender/render.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-3d-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      max-parallel: 18
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - run: pip install -q bpy==5.3.1 OpenEXR opencv-python-headless numpy
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0
+      - name: Render this part
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          cd social/video/blender
+          python part.py "$PART" 18 /tmp/png
+      - uses: actions/upload-artifact@v5
+        with: { name: 'png-${{ matrix.part }}', path: /tmp/png, retention-days: 3, compression-level: 0 }
+
+  join:
+    needs: frames
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v6
+        with: { path: /tmp/png, merge-multiple: true }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Join and save on this branch
+        run: |
+          cd social/video/blender; mkdir -p out
+          for d in /tmp/png/*/; do
+            ffmpeg -v error -y -framerate 30 -i "$d%04d.png" -c:v libx264 -preset slow -crf 17 -maxrate 24M -bufsize 36M -pix_fmt yuv420p "out/$(basename "$d").mp4"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out && git commit -m "3D render [skip ci]" && git pull -q --rebase && git push

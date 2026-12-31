@@ -1,0 +1,20 @@
+# Voiceover for the English "Target in Canada" video: "True stories" series, story 6, realistic 3D (Blender)
+# One paragraph per scene, separated by a blank line. Write numbers as words.
+# Sources: Canadian Business, "The Last Days of Target Canada" (Jan 2016; also in Maclean's and Canadian Grocer): empty shelves while three distribution centres overflowed and trailers waited in the yards (autumn 2013),
+# about 75,000 products typed in under time pressure, inches instead of centimetres and sizes in the wrong order, data about 30% accurate against 98 to 99% in the US (the company team's own estimate),
+# workers sometimes opened a box with 10 packs of paper towels that should hold 12, added two and taped it shut. MPR News, 29 Jan 2016 (wrong data, items not fitting on shelves, rented storage).
+# Target press release, 15 Jan 2015: 133 stores, about 17,600 employees, leaving Canada. All stores closed by April 2015.
+# Left out on purpose: software makers' names, managers' names and the jobs lost (no jokes next to that).
+# voice: gemini:Charon
+# lang: en-US
+# style: Read this aloud in American English, like a storyteller in a short true-crime documentary: lively, a little dramatic, warm humour, brisk pace, clear pronunciation
+
+Canada, twenty thirteen. Target opens its new stores. People walk in and find empty shelves. But the warehouses are so full that trucks wait outside to unload. How is that possible?
+
+The answer was in the data. For about seventy-five thousand products, people typed in the details in a hurry. Inches instead of centimeters. Width instead of length. Then a team checked the system. Only about thirty percent was correct.
+
+So boxes did not fit on the shelves, and the system could not find the goods. The funny part? The system says twelve packs of paper towels, but the box has ten. So workers opened it, put in two more, and taped it shut. In twenty fifteen, Target closed all one hundred thirty-three stores.
+
+One wrong number can stop a whole truck. So before you buy a new system, check your data. Take ten products and measure them yourself. How many are right in your system?
+
+Meridel Advisory.
