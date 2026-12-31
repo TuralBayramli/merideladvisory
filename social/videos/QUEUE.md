@@ -368,6 +368,67 @@ https://merideladvisory.com/
 #Procurement #SupplyChain #Logistics #Import #Sourcing
 ```
 
+## Wed 2027-01-06: Target in Canada, empty shelves and full warehouses
+
+"True stories" / "Olmuş hadisə", story 6, the first one with real filmed clips (`../video/blender/story_target2.py`, clips from Pexels). English 47 s, Azerbaijani 48 s. Sources are listed in `../voice/target-canada-en.txt`. Approved by Tural on 31 December 2026. Instagram: Sunday 3 January, English 13:00 and Azerbaijani 20:00 Baku.
+
+- Azerbaijani Instagram Reel: `2027-01-06-target-canada-az.mp4`
+- English Instagram Reel and LinkedIn video: `2027-01-06-target-canada-en.mp4`
+
+Instagram caption (Azerbaijani account):
+
+```
+Rəflər boş, anbarlar dolu. Bu necə ola bilər? 🛒
+
+Kanada, 2013-cü il. Target yeni mağazalarını açdı, amma alıcılar boş rəflər gördü. Mal isə anbarda idi. Təxminən 75 000 məhsulun məlumatı sistemə tələsik yazılmışdı və komandanın öz hesablamasına görə, yalnız 30%-ə yaxını düzgün idi.
+
+2015-ci ildə Target 133 mağazanın hamısını bağladı. Səbəb təkcə səhv məlumat deyildi, amma o, səbəblərdən biri idi.
+
+Sizin sistemdə 10 məhsuldan neçəsinin ölçüsü düzgündür? Şərhdə yazın 👇
+
+#Target #təchizatzənciri #logistika #biznes #anbar
+```
+
+English Instagram caption (English account):
+
+```
+Empty shelves, full warehouses. How is that possible? 🛒
+
+Canada, 2013. Target opened its new stores, and shoppers found empty shelves. The goods were in the warehouse. The details of about 75,000 products had been typed in a hurry, and by the team's own estimate only about 30% were correct.
+
+In 2015, Target closed all 133 stores. Bad data was not the only reason, but it was one of them.
+
+Measure ten products yourself. How many are right in your system? Tell us below 👇
+
+#Target #supplychain #logistics #business #truestory
+```
+
+LinkedIn text:
+
+```
+Empty shelves in the stores. Warehouses so full that trucks waited outside.
+
+That was Target in Canada in 2013. The goods were there. The data about them was wrong.
+
+The details of about 75,000 products had been typed in under time pressure. Some sizes were in inches instead of centimetres. By the team's own estimate, only about 30% of the data was correct. So cartons did not fit the shelves, and the system could not find goods that were in the building.
+
+In January 2015 Target announced that it would close all 133 Canadian stores. Data was not the only reason. But it was one of them.
+
+A check that takes one hour:
+- Pick ten products, some fast and some slow.
+- Measure and weigh the carton, and count the units inside.
+- Compare with your system. Count how many are fully right.
+
+If it is fewer than nine, fix the data before you buy the next system.
+
+How to build reports on data you can trust:
+https://merideladvisory.com/insights/automated-reporting/
+
+How many of your ten would be right?
+
+#SupplyChain #Logistics #MasterData #Retail
+```
+
 ## Thu 2027-01-07: The Middle Corridor (data video)
 
 First "Supply chain in numbers" video: real figures, a map, sources on screen. One every other week in place of an explainer.
@@ -487,7 +548,6 @@ One a working day is enough to stay ahead (the Gemini voice allows about 10 line
 
 | Date | Topic | Article to link |
 |---|---|---|
-| Wed 2027-01-06 | True stories 6: Target in Canada, empty shelves and full warehouses because of wrong data (2013 to 2015); end with the lesson about data | `/insights/automated-reporting/` |
 | Fri 2027-01-08 | True stories 7: Hershey could not deliver its Halloween sweets after a new computer system (1999) | `/insights/logistics-dashboards/` or the closest |
 | Sun 2027-01-10 | True stories 8: the "Yellow Fleet", ships trapped in the Suez Canal for eight years (1967 to 1975) | `/insights/middle-corridor/` or the closest |
 | Mon 2027-01-11 | True stories 9: a small fire in a chip factory (2000), and why one phone maker recovered and the other did not (Nokia and Ericsson) | `/insights/safety-stock/` |
