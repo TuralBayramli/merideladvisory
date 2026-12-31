@@ -6,13 +6,13 @@ The steps for one run of the daily video job (09:20 Warsaw time, weekends includ
 
 1. If every slot of the next 8 days already has a finished video in `QUEUE.md`, stop without a message.
 2. Set up the workspace if it is new: clone `TuralBayramli/merideladvisory` (push access), then `npm ci`, `python3 social/video/build_fonts.py`, `sh social/setup-rtk.sh`. If Python has no `playwright`, install the version that `node -e "console.log(require('playwright/package.json').version)"` prints, with `pip install playwright==VERSION` (no browser download). The library script works in `/home/claude/library`: if it is missing, create `/home/claude/library/videos` and copy `index.html` and `videos.json` from `social/library/` into `/home/claude/library`.
-3. Read "Videos" and "True stories" in `social/BRAND.md`, and nothing else that isn't needed. Keep output short.
+3. Read "Videos", "Made for Instagram's ranking" and "True stories" in `social/BRAND.md`, and nothing else that isn't needed. Keep output short.
 4. The topic is the first row of "Still to make" in `QUEUE.md`. Check that the article to link exists.
 
 ## A true story (Monday, Wednesday, Friday, Sunday), in 3D
 
 1. Check the facts in at least two reliable reports and list them in the voice script. Leave out what is disputed. No real logos, mascots or packaging, and no names of logistics companies.
-2. Write the two scripts in `social/voice/`, with `rubber-ducks-en.txt` and `rubber-ducks-az.txt` as the model: `gemini:Charon`, 4 paragraphs each. Push one, wait for its voiceover run to finish, then push the other.
+2. Write the two scripts in `social/voice/`, with `rubber-ducks-en.txt` and `rubber-ducks-az.txt` as the model: `gemini:Charon`, 4 short paragraphs each, 25 to 40 seconds in all, starting with the hook (the older scripts are longer: copy their format, not their length). Push one, wait for its voiceover run to finish, then push the other.
 3. The closing clip `p05.wav` ("Meridel Advisory.") is copied from `social/audio/kfc-chicken-az/gemini-Charon/`, added to `texts.json` and to the script, and committed with [skip ci].
 4. Copy `social/video/story3d/build_ducks.py` and write new shots with `kit.js`. `build_flat.py` and `flat_shots.js` (story 4) are a second example, on land: road, truck, car, person, cartons. Add new models to the kit when the story needs them.
 5. `time_to_voice.py`, then `story/check.py` (one small check sheet per language; look at it).
@@ -22,7 +22,7 @@ The steps for one run of the daily video job (09:20 Warsaw time, weekends includ
 
 ## A knowledge video (Tuesday, Thursday)
 
-The same way as `social/video/freight-audit-en.html`, matching its article on the site. Check with `stills.py`; music `elegant.mp3` with `--under-voice`. Example figures are labelled as examples. One data video every other week.
+Drawn the same way as `social/video/freight-audit-en.html`, matching its article on the site, but with the opening, length, pace and ending from "Made for Instagram's ranking": no title card, and start from an everyday example. Check with `stills.py`; music `elegant.mp3` with `--under-voice`. Example figures are labelled as examples. One data video every other week.
 
 ## When it is finished
 
