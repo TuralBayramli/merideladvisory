@@ -1,0 +1,17 @@
+# Voiceover for the English "book about flies" video: "True stories" series, made from real clips and drawn price counters
+# One paragraph per scene, separated by a blank line. Write numbers as words.
+# Sources: Michael Eisen (biologist, UC Berkeley), republished by Gizmodo, 25 April 2011 (gizmodo.com/amazon-s-23-698-655-93-book-about-flies-30815640): 15 used copies from $35.54, 2 new from $1,730,045.91;
+# one seller set its price once a day at 0.9983 times the other, the other at 1.270589 times the first; peak $23,698,655.93 plus $3.99 shipping on 18 April; the next day one price was $106.23 and the other $134.97.
+# The Scholarly Kitchen, 25 April 2011; Techdirt, 25 April 2011; Digital Trends, April 2011: the same numbers.
+# Left out on purpose: the sellers' names, and why the second one asked more (only Eisen's guess). Nobody is said to have bought the book at that price.
+# voice: gemini:Charon
+# lang: en-US
+# style: Read this aloud in American English, like a storyteller in a short documentary: calm, curious, a little amused, brisk pace, clear pronunciation
+
+A book about flies cost twenty-three million dollars. Plus shipping. Amazon, April twenty eleven. A lab in California wants to buy one, and can't believe the price.
+
+Used copies cost about thirty-five dollars. But two shops sold it new, and computer programs set their prices.
+
+The first program: always a little cheaper than the other shop. The second: always twenty-seven percent more. So every day, they pushed each other up. Again, and again. And nobody was watching.
+
+It reached almost twenty-four million. Then, finally, someone looked. The new price? A hundred and six dollars. So let the computer count. But keep a person watching.
