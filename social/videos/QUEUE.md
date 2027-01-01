@@ -548,6 +548,77 @@ Sources: Webb, Physical Review, 1949; ORAU Museum of Radiation and Radioactivity
 #SupplyChain #Procurement #Traceability #RiskManagement
 ```
 
+## Sun 2027-01-10: A book about flies for $23,698,655.93 (Amazon)
+
+"True stories" / "Olmuş hadisə", story 8, the second of the 2-week Instagram test, made from real filmed clips with drawn price counters (`../video/blender/story_fly.py`, `fly_shots.py`; no AI label needed). English 45 s, Azerbaijani 44 s. Sources are listed in `../voice/fly-book-en.txt`. Instagram: Wednesday 6 January, 13:00 Baku, both pages.
+
+- Azerbaijani Instagram Reel: `2027-01-10-fly-book-az.mp4`
+- English Instagram Reel and LinkedIn video: `2027-01-10-fly-book-en.mp4`
+
+Instagram caption (Azerbaijani account):
+
+```
+Milçəklər haqqında kitab Amazonda niyə 23 milyon dollar idi? 🪰
+
+Aprel 2011. İşlənmiş kitab təxminən 35 dollara satılırdı. Yenisini isə iki mağaza satırdı və qiyməti kompüter proqramları qoyurdu.
+
+Biri həmişə o birindən bir az ucuz olurdu. O biri isə həmişə 27% baha. Beləcə, qiymət hər gün qalxdı və 23 698 655,93 dollara çatdı. Üstəgəl 3,99 dollar çatdırılma.
+
+Kimsə baxanda qiymət 106 dollara düşdü.
+
+İnternetdə gördüyünüz ən qəribə qiymət nə olub? Şərhdə yazın 👇
+
+#Amazon #kitab #maraqlıfaktlar #dataanalitika #biznes
+```
+
+English Instagram caption (English account):
+
+```
+Why did a book about flies cost $23 million on Amazon? 🪰
+
+April 2011. Used copies cost about $35. But two shops sold it new, and computer programs set their prices.
+
+One was always a little cheaper than the other. The other was always 27% more expensive. So the price climbed every day, up to $23,698,655.93. Plus $3.99 shipping.
+
+Then someone looked, and it fell to $106.
+
+What is the strangest price you have seen online? Tell us below 👇
+
+#Amazon #books #truestory #dataanalytics #business
+```
+
+LinkedIn text:
+
+```
+In April 2011, a book about flies cost $23,698,655.93 on Amazon. Plus $3.99 shipping.
+
+It was a respected biology book, out of print. Used copies started at about $35. A scientist at Berkeley wanted one for his lab and noticed that two sellers offered it new, for more than a million dollars each.
+
+He watched the prices and worked out the two rules:
+- Seller one set its price at 0.9983 times the other's.
+- Seller two set its price at about 1.27 times the first one's.
+
+Each rule looks sensible alone. Together, they raise the price by about 27% every round. Nobody had set a maximum, and for days nobody looked. When someone finally did, the price fell to $106.23.
+
+The programs did exactly what they were told. What was missing was a limit and a person.
+
+Three checks for any automatic price, order or report:
+- What is the highest and lowest result we would ever accept?
+- Who gets a message when the result goes outside that range?
+- Who looks at the numbers every week, even when nothing seems wrong?
+
+Automate the calculation. Keep a person responsible for the result.
+
+How we think about reports that build themselves:
+https://merideladvisory.com/insights/automated-reporting/
+
+Which of your numbers has nobody looked at this month?
+
+Sources: Michael Eisen, April 2011; The Scholarly Kitchen; Techdirt.
+
+#DataAnalytics #Automation #Pricing #SupplyChain
+```
+
 ## Tue 2027-01-12: Freight audit
 
 - Instagram Reel: `2027-01-12-freight-audit-az.mp4` (58 s, Azerbaijani)
@@ -608,11 +679,10 @@ We also build this check as a refreshable model, so every new invoice batch is c
 
 ## Still to make
 
-One a day is enough to stay ahead (the Gemini voice allows about 10 lines a day). Make them in this order. The first ten rows are the 2-week Instagram test (Tural, 31 December 2026): surprising true stories about all our services, one a day on both pages except Saturday; the knowledge videos are paused on Instagram until he decides. The word in brackets is the service that the lesson connects to.
+One a day is enough to stay ahead (the Gemini voice allows about 10 lines a day). Make them in this order. The first nine rows are the 2-week Instagram test (Tural, 31 December 2026): surprising true stories about all our services, one a day on both pages except Saturday; the knowledge videos are paused on Instagram until he decides. The word in brackets is the service that the lesson connects to.
 
 | LinkedIn | Instagram | Topic | Article to link |
 |---|---|---|---|
-| Sun 2027-01-10 | Wed 6 Jan | True story: a book about flies cost $23,698,655.93 on Amazon in April 2011, because two sellers' programs copied each other (0.9983 times and about 1.27 times) and nobody was watching. [Models and data analytics] [Scholarly Kitchen](https://scholarlykitchen.sspnet.org/2011/04/25/algorithmic-pricing-on-amazon-is-a-book-about-flies-worth-23698655-93-plus-shipping/), [Techdirt](https://www.techdirt.com/2011/04/25/infinite-loop-algorithmic-pricing-amazon-how-book-flies-cost-2369865593/) | `/insights/automated-reporting/` |
 | Mon 2027-01-11 | Thu 7 Jan | True story: thieves stole about 2,700 tonnes of maple syrup in Quebec (2011 to 2012, about 18 million Canadian dollars) and put water in the barrels, until a stock check found it. [Inventory] [Canadian Encyclopedia](https://thecanadianencyclopedia.ca/en/article/great-canadian-maple-syrup-heist), [Global News](https://globalnews.ca/news/1589998/how-did-18-million-dollars-worth-of-maple-syrup-go-missing-from-a-warehouse-in-quebec) | `/insights/abc-xyz-analysis/` or the closest |
 | Wed 2027-01-13 | Fri 8 Jan | True story: Samoa deleted a Friday: it skipped 30 December 2011 to share working days with Australia and New Zealand; staff were still paid. [Trade and transport] [Irish Times](https://www.irishtimes.com/news/samoa-sacrifices-24-hours-to-boost-trade-with-its-neighbours-1.16576), [RNZ](https://www.rnz.co.nz/international/pacific-news/201742/samoa-to-skip-a-day-tonight) | the closest |
 | Thu 2027-01-14 | Sun 10 Jan | True story: one man, a small cart and 99 phones made a traffic jam on Google Maps in Berlin (Simon Weckert, 2020). Google did not confirm it: write "he says" or "he showed". [Routes and data] [Irish Times](https://www.irishtimes.com/news/world/europe/berlin-artist-hacks-google-maps-to-cause-fake-traffic-alert-1.4161745), [9to5Google](https://9to5google.com/2020/02/04/google-maps-hack/) | `/insights/logistics-dashboards/` or the closest |

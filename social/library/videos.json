@@ -14,6 +14,20 @@
   "igen": "Do you check freight invoices line by line, or just the total? Wrong weight bands, old fuel surcharges and duplicates add up. Compare every invoice with the contract before you pay. Link in bio.\n\n#freight #supplychain #logistics #business"
  },
  {
+  "id": "fly-book",
+  "date": "2027-01-10",
+  "title": "A book about flies for $23 million",
+  "azs": 44,
+  "ens": 45,
+  "ig": "Milçəklər haqqında kitab Amazonda niyə 23 milyon dollar idi? 🪰\n\nAprel 2011. İşlənmiş kitab təxminən 35 dollara satılırdı. Yenisini isə iki mağaza satırdı və qiyməti kompüter proqramları qoyurdu.\n\nBiri həmişə o birindən bir az ucuz olurdu. O biri isə həmişə 27% baha. Beləcə, qiymət hər gün qalxdı və 23 698 655,93 dollara çatdı. Üstəgəl 3,99 dollar çatdırılma.\n\nKimsə baxanda qiymət 106 dollara düşdü.\n\nİnternetdə gördüyünüz ən qəribə qiymət nə olub? Şərhdə yazın 👇\n\n#Amazon #kitab #maraqlıfaktlar #dataanalitika #biznes",
+  "igen": "Why did a book about flies cost $23 million on Amazon? 🪰\n\nApril 2011. Used copies cost about $35. But two shops sold it new, and computer programs set their prices.\n\nOne was always a little cheaper than the other. The other was always 27% more expensive. So the price climbed every day, up to $23,698,655.93. Plus $3.99 shipping.\n\nThen someone looked, and it fell to $106.\n\nWhat is the strangest price you have seen online? Tell us below 👇\n\n#Amazon #books #truestory #dataanalytics #business",
+  "li": "In April 2011, a book about flies cost $23,698,655.93 on Amazon. Plus $3.99 shipping.\n\nIt was a respected biology book, out of print. Used copies started at about $35. A scientist at Berkeley wanted one for his lab and noticed that two sellers offered it new, for more than a million dollars each.\n\nHe watched the prices and worked out the two rules:\n- Seller one set its price at 0.9983 times the other's.\n- Seller two set its price at about 1.27 times the first one's.\n\nEach rule looks sensible alone. Together, they raise the price by about 27% every round. Nobody had set a maximum, and for days nobody looked. When someone finally did, the price fell to $106.23.\n\nThe programs did exactly what they were told. What was missing was a limit and a person.\n\nThree checks for any automatic price, order or report:\n- What is the highest and lowest result we would ever accept?\n- Who gets a message when the result goes outside that range?\n- Who looks at the numbers every week, even when nothing seems wrong?\n\nAutomate the calculation. Keep a person responsible for the result.\n\nHow we think about reports that build themselves:\nhttps://merideladvisory.com/insights/automated-reporting/\n\nWhich of your numbers has nobody looked at this month?\n\nSources: Michael Eisen, April 2011; The Scholarly Kitchen; Techdirt.\n\n#DataAnalytics #Automation #Pricing #SupplyChain",
+  "azFile": "videos/fly-book-az.mp4",
+  "enFile": "videos/fly-book-en.mp4",
+  "azName": "Meridel-A-book-about-flies-for-$23-million-AZ.mp4",
+  "enName": "Meridel-A-book-about-flies-for-$23-million-EN.mp4"
+ },
+ {
   "id": "kodak-box",
   "date": "2027-01-08",
   "title": "A box gave away an atomic bomb",
